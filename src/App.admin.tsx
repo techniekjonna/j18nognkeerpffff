@@ -22,7 +22,7 @@ const AdminApp: React.FC = () => {
           <Route
             path="/admin/dashboard"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requireAdmin={true}>
                 <DashboardPage />
               </ProtectedRoute>
             }
@@ -30,7 +30,7 @@ const AdminApp: React.FC = () => {
           <Route
             path="/admin/beats"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requireAdmin={true}>
                 <BeatsPage />
               </ProtectedRoute>
             }
@@ -38,7 +38,7 @@ const AdminApp: React.FC = () => {
           <Route
             path="/admin/orders"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requireAdmin={true}>
                 <OrdersPage />
               </ProtectedRoute>
             }
@@ -46,7 +46,7 @@ const AdminApp: React.FC = () => {
           <Route
             path="/admin/collaborations"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requireAdmin={true}>
                 <CollaborationsPage />
               </ProtectedRoute>
             }
@@ -55,8 +55,8 @@ const AdminApp: React.FC = () => {
           {/* Redirect /admin to dashboard */}
           <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
 
-          {/* Catch all - redirect to login */}
-          <Route path="*" element={<Navigate to="/home" replace />} />
+          {/* Catch all - redirect to home */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
