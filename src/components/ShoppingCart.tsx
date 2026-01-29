@@ -120,7 +120,7 @@ export default function ShoppingCart({
                 Proceed to Checkout
               </button>
               <p className="text-center text-xs text-gray-500 mt-4">
-                Secure checkout • All license included
+                Secure checkout • All licenses included
               </p>
             </div>
           )}
