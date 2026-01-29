@@ -36,7 +36,7 @@ export default function Hero() {
               <div className="space-y-4">
                 <div className="flex items-center justify-center gap-2 mb-4">
                   <span className="text-sm md:text-base font-semibold text-purple-300 tracking-widest uppercase">
-                    Producer • Designer • Beatmaker
+                    Producer • DJ • Audio Engineer
                   </span>
                 </div>
 
