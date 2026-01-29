@@ -10,7 +10,7 @@ import BeatsPage from './pages/admin/BeatsPage';
 import OrdersPage from './pages/admin/OrdersPage';
 import CollaborationsPage from './pages/admin/CollaborationsPage';
 
-onst AdminApp: React.FC = () => {
+const AdminApp: React.FC = () => {
   return (
     <AuthProvider>
       <BrowserRouter>
