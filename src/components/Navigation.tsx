@@ -39,9 +39,9 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-30 glass border-b border-purple-500/30 backdrop-blur-xl shadow-xl">
-      <div className="w-full px-[10%] py-5">
+      <div className="w-full pl-4 pr-[10%] py-5">
         <div className="flex items-center justify-between">
-          {/* Logo en tekst - helemaal links */}
+          {/* Logo en tekst - helemaal links tegen de rand */}
           <Link to="/" className="flex items-center gap-3 group">
             <img
               src="/Logo.png"
