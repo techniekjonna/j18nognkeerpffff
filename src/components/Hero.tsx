@@ -22,54 +22,51 @@ export default function Hero() {
         <div className="absolute -bottom-32 left-1/4 w-80 h-80 bg-purple-700 rounded-full filter blur-3xl opacity-15" style={{animationDelay: '1s'}}></div>
       </div>
 
-      {/* Content Container */}
-      <div className="relative z-10 w-full h-full flex items-end lg:items-center px-4 sm:px-8 lg:px-16 pb-16 lg:pb-0">
-        <div className="w-full max-w-7xl mx-auto">
-          <div className="flex justify-center items-center">
-            {/* Center Content */}
-            <div className="flex flex-col justify-center items-center space-y-8 animate-fade-in text-center lg:mt-80">
-              {/* Main Title */}
-              <div className="space-y-4">
-                <h1 className="text-6xl sm:text-7xl lg:text-8xl font-black leading-tight tracking-tighter text-center whitespace-nowrap">
-                  <span className="bg-gradient-to-r from-purple-200 via-purple-400 to-pink-400 bg-clip-text text-transparent neon-glow-minimal animate-slide-up" style={{animationDelay: '0s'}}>
-                    JONNA RINCON
-                  </span>
-                </h1>
+      {/* Content Container - Vereenvoudigd voor perfecte centering */}
+      <div className="relative z-10 w-full h-full flex items-center justify-center px-6 sm:px-8 lg:px-16">
+        <div className="flex flex-col items-center text-center space-y-6 sm:space-y-8 animate-fade-in lg:mt-80 max-w-4xl mx-auto">
+          {/* Main Title */}
+          <div className="space-y-4">
+            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-tight tracking-tighter">
+              <span className="bg-gradient-to-r from-purple-200 via-purple-400 to-pink-400 bg-clip-text text-transparent neon-glow-minimal animate-slide-up inline-block" style={{animationDelay: '0s'}}>
+                JONNA RINCON
+              </span>
+            </h1>
 
-                <div className="flex items-center justify-center gap-2 mt-4">
-                  <span className="text-sm md:text-base font-semibold text-purple-300 tracking-widest uppercase">
-                    Producer • DJ • Audio Engineer
-                  </span>
-                </div>
-              </div>
+            <div className="flex items-center justify-center mt-4">
+              <span className="text-xs sm:text-sm md:text-base font-semibold text-purple-300 tracking-widest uppercase">
+                Producer • DJ • Audio Engineer
+              </span>
+            </div>
+          </div>
 
-              {/* Description */}
-              <p className="text-lg md:text-xl text-gray-300 leading-relaxed max-w-lg font-light animate-fade-in" style={{animationDelay: '0.3s'}}>
-                Purchase premium instrumentals, get your track mix and mastered or watch the latest content by Jonna Rincon!
-              </p>
+          {/* Description */}
+          <p className="text-base sm:text-lg md:text-xl text-gray-300 leading-relaxed max-w-2xl font-light animate-fade-in mx-auto" style={{animationDelay: '0.3s'}}>
+            Purchase premium instrumentals, get your track mix and mastered or watch the latest content by Jonna Rincon!
+          </p>
 
-              {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 pt-6 animate-fade-in justify-center" style={{animationDelay: '0.5s'}}>
-                <a
-                  href="#beats"
-                  className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 rounded-lg font-bold text-lg transition-all duration-300 hover:scale-105 active:scale-95 shadow-2xl hover:shadow-purple-500/50 overflow-hidden flex items-center justify-center gap-2 w-full sm:w-auto"
-                >
-                  <span className="relative z-10 flex items-center gap-2">
-                    <Play className="w-5 h-5" fill="currentColor" />
-                    Browse Beats
-                  </span>
-                </a>
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 pt-6 animate-fade-in items-center justify-center" style={{animationDelay: '0.5s'}}>
+            <a
+              href="#beats"
+              className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 rounded-lg font-bold text-lg transition-all duration-300 hover:scale-105 active:scale-95 shadow-2xl hover:shadow-purple-500/50 overflow-hidden flex items-center justify-center gap-2 min-w-[200px]"
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                <Play className="w-5 h-5" fill="currentColor" />
+                Browse Beats
+              </span>
+            </a>
 
-                <a
-                  href="#music"
-                  className="group relative px-8 py-4 border-2 border-purple-500/50 rounded-lg font-bold text-lg transition-all duration-300 hover:border-purple-400 hover:bg-purple-600/20 hover:scale-105 active:scale-95 backdrop-blur-sm bg-white/5 flex items-center justify-center gap-2 w-full sm:w-auto"
-                >
-                  <span className="relative z-10">Listen Now</span>
-                </a>
-              </div>
+            <a
+              href="#music"
+              className="group relative px-8 py-4 border-2 border-purple-500/50 rounded-lg font-bold text-lg transition-all duration-300 hover:border-purple-400 hover:bg-purple-600/20 hover:scale-105 active:scale-95 backdrop-blur-sm bg-white/5 flex items-center justify-center gap-2 min-w-[200px]"
+            >
+              <span className="relative z-10">Listen Now</span>
+            </a>
+          </div>
 
-              {/* Stats */}
-              <div className="grid grid-cols-3 gap-4 pt-12 border-t border-purple-500/20 animate-fade-in max-w-2xl mx-auto" style={{animationDelay: '0.7s'}}>
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-6 sm:gap-8 pt-8 sm:pt-12 border-t border-purple-500/20 animate-fade-in max-w-2xl w-full" style={{animationDelay: '0.7s'}}>
                 <div className="group">
                   <div className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent group-hover:scale-110 transition-transform">
                     500+
