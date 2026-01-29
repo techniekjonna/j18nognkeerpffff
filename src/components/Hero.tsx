@@ -50,10 +50,10 @@ export default function Hero() {
                 </div>
 
                 <h1 className="text-6xl sm:text-7xl lg:text-8xl font-black leading-tight tracking-tighter">
-                  <span className="block bg-gradient-to-r from-purple-200 via-purple-400 to-pink-400 bg-clip-text text-transparent neon-glow-reduced animate-slide-up" style={{animationDelay: '0s'}}>
+                  <span className="block bg-gradient-to-r from-purple-200 via-purple-400 to-pink-400 bg-clip-text text-transparent neon-glow-minimal animate-slide-up" style={{animationDelay: '0s'}}>
                     JONNA
                   </span>
-                  <span className="block bg-gradient-to-r from-purple-300 to-purple-600 bg-clip-text text-transparent neon-glow-reduced animate-slide-up" style={{animationDelay: '0.1s'}}>
+                  <span className="block bg-gradient-to-r from-purple-300 to-purple-600 bg-clip-text text-transparent neon-glow-minimal animate-slide-up" style={{animationDelay: '0.1s'}}>
                     RINCON
                   </span>
                 </h1>
