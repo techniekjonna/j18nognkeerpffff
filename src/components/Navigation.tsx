@@ -228,7 +228,7 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                         </>
                       ) : (
                         <>
-                          Already haven an account?{' '}
+                          Already have an account?{' '}
                           <button
                             onClick={toggleAuthMode}
                             className="text-purple-400 hover:text-purple-300 font-semibold transition-colors"
