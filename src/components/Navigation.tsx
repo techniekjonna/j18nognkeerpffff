@@ -137,9 +137,9 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
         {/* Auth Modal - Login/Signup Pop-up */}
         {isAuthModalOpen && (
           <>
-            {/* Overlay */}
+            {/* Overlay - Lichter met meer blur */}
             <div 
-              className="fixed inset-0 bg-black/90 backdrop-blur-md z-[120] animate-fade-in"
+              className="fixed inset-0 bg-black/30 backdrop-blur-xl z-[120] animate-fade-in"
               onClick={() => setIsAuthModalOpen(false)}
             ></div>
             
@@ -250,9 +250,9 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
           <>
             {/* Desktop Menu - Centraal Pop-up */}
             <div className="hidden md:block">
-              {/* Overlay */}
+              {/* Overlay - Lichter met meer blur */}
               <div 
-                className="fixed inset-0 bg-black/90 backdrop-blur-md z-[100] animate-fade-in"
+                className="fixed inset-0 bg-black/30 backdrop-blur-xl z-[100] animate-fade-in"
                 onClick={() => setIsMenuOpen(false)}
               ></div>
               
@@ -348,9 +348,9 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
 
             {/* Mobile Menu - Ook centraal pop-up */}
             <div className="md:hidden">
-              {/* Overlay */}
+              {/* Overlay - Lichter met meer blur */}
               <div 
-                className="fixed inset-0 bg-black/95 backdrop-blur-lg z-[100] animate-fade-in"
+                className="fixed inset-0 bg-black/25 backdrop-blur-xl z-[100] animate-fade-in"
                 onClick={() => setIsMenuOpen(false)}
               ></div>
               
