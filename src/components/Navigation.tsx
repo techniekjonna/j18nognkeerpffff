@@ -119,86 +119,107 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
           </div>
         </div>
 
-        {/* Menu - Desktop: slide-in van rechts, Mobile: dropdown van boven */}
+        {/* Menu - Desktop: Centraal pop-up, Mobile: dropdown van boven */}
         {isMenuOpen && (
           <>
-            {/* Desktop Menu - Slide-in van rechts */}
+            {/* Desktop Menu - Centraal Pop-up */}
             <div className="hidden md:block">
               {/* Overlay */}
               <div 
-                className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[100]"
+                className="fixed inset-0 bg-black/90 backdrop-blur-md z-[100] animate-fade-in"
                 onClick={() => setIsMenuOpen(false)}
               ></div>
               
-              {/* Slide-in Panel - Transparant en clean */}
-              <div className="fixed top-0 right-0 h-screen w-96 glass border-l-2 border-purple-500/50 shadow-2xl z-[110] animate-slide-in-right overflow-y-auto backdrop-blur-xl">
-                <div className="flex flex-col min-h-full">
-                  {/* Close button - rechts boven */}
-                  <div className="flex justify-end p-6">
-                    <button
-                      onClick={() => setIsMenuOpen(false)}
-                      className="p-3 glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110 hover:rotate-90"
-                    >
-                      <X className="w-6 h-6 text-white" />
-                    </button>
-                  </div>
-
-                  {/* Menu Items */}
-                  <div className="flex-1 px-8 pb-8">
-                    <div className="flex flex-col gap-3">
-                      <Link
-                        to="/"
-                        onClick={() => setIsMenuOpen(false)}
-                        className="text-white hover:text-purple-400 transition-all font-bold py-5 px-6 rounded-xl hover:bg-purple-600/30 text-xl border-2 border-transparent hover:border-purple-500/50"
-                      >
-                        Home
-                      </Link>
-                      <Link
-                        to="/shop/beats"
-                        onClick={() => setIsMenuOpen(false)}
-                        className="text-white hover:text-purple-400 transition-all font-bold py-5 px-6 rounded-xl hover:bg-purple-600/30 text-xl border-2 border-transparent hover:border-purple-500/50"
-                      >
-                        Shop
-                      </Link>
-                      
-                      <div className="border-t-2 border-purple-500/30 my-4"></div>
-                      
-                      {user ? (
-                        <>
-                          <Link
-                            to={getDashboardLink()}
-                            onClick={() => setIsMenuOpen(false)}
-                            className="text-white hover:text-purple-400 transition-all font-bold py-5 px-6 rounded-xl hover:bg-purple-600/30 text-xl border-2 border-transparent hover:border-purple-500/50"
-                          >
-                            Dashboard
-                          </Link>
-                          <button
-                            onClick={() => {
-                              setIsMenuOpen(false);
-                              handleSignOut();
-                            }}
-                            className="text-white hover:text-red-400 transition-all font-bold py-5 px-6 rounded-xl hover:bg-red-600/30 text-xl text-left border-2 border-transparent hover:border-red-500/50"
-                          >
-                            Sign Out
-                          </button>
-                        </>
-                      ) : (
-                        <Link
-                          to="/register"
-                          onClick={() => setIsMenuOpen(false)}
-                          className="text-white hover:text-purple-400 transition-all font-bold py-5 px-6 rounded-xl hover:bg-purple-600/30 text-xl border-2 border-transparent hover:border-purple-500/50"
-                        >
-                          Sign Up
-                        </Link>
-                      )}
+              {/* Centraal Pop-up Menu */}
+              <div className="fixed inset-0 z-[110] flex items-center justify-center p-8 pointer-events-none">
+                <div className="pointer-events-auto bg-black/80 backdrop-blur-xl border-2 border-purple-500/30 rounded-3xl shadow-2xl max-w-5xl w-full animate-scale-in overflow-hidden">
+                  <div className="grid grid-cols-2 min-h-[600px]">
+                    {/* Linkerkant - Afbeelding */}
+                    <div className="relative overflow-hidden bg-gradient-to-br from-purple-900/30 to-black flex items-center justify-center">
+                      {/* Placeholder - vervang dit pad later met jouw afbeelding */}
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="text-center">
+                          <div className="w-48 h-48 mx-auto mb-6 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center">
+                            <span className="text-6xl font-black text-white">JR</span>
+                          </div>
+                          <p className="text-purple-300 text-sm">Upload jouw afbeelding hier</p>
+                        </div>
+                      </div>
+                      {/* Uncomment deze regel als je de afbeelding hebt geüpload:
+                      <img 
+                        src="/menu-artist-image.jpg" 
+                        alt="Jonna Rincon" 
+                        className="w-full h-full object-cover object-center"
+                      />
+                      */}
                     </div>
-                  </div>
 
-                  {/* Menu Footer */}
-                  <div className="p-8 border-t-2 border-purple-500/30 mt-auto">
-                    <p className="text-sm text-gray-400 text-center font-medium">
-                      © 2025 Jonna Rincon
-                    </p>
+                    {/* Rechterkant - Menu Items */}
+                    <div className="flex flex-col p-12 justify-center">
+                      {/* Close Button */}
+                      <button
+                        onClick={() => setIsMenuOpen(false)}
+                        className="absolute top-8 right-8 p-3 glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110 hover:rotate-90"
+                      >
+                        <X className="w-6 h-6 text-white" />
+                      </button>
+
+                      {/* Menu Items */}
+                      <div className="flex flex-col gap-6">
+                        <Link
+                          to="/"
+                          onClick={() => setIsMenuOpen(false)}
+                          className="text-white hover:text-purple-400 transition-all font-black text-4xl hover:translate-x-4 transform duration-300"
+                        >
+                          Home
+                        </Link>
+                        <Link
+                          to="/shop/beats"
+                          onClick={() => setIsMenuOpen(false)}
+                          className="text-white hover:text-purple-400 transition-all font-black text-4xl hover:translate-x-4 transform duration-300"
+                        >
+                          Shop
+                        </Link>
+                        
+                        <div className="border-t-2 border-purple-500/30 my-4"></div>
+                        
+                        {user ? (
+                          <>
+                            <Link
+                              to={getDashboardLink()}
+                              onClick={() => setIsMenuOpen(false)}
+                              className="text-white hover:text-purple-400 transition-all font-black text-4xl hover:translate-x-4 transform duration-300"
+                            >
+                              Dashboard
+                            </Link>
+                            <button
+                              onClick={() => {
+                                setIsMenuOpen(false);
+                                handleSignOut();
+                              }}
+                              className="text-white hover:text-red-400 transition-all font-black text-4xl text-left hover:translate-x-4 transform duration-300"
+                            >
+                              Sign Out
+                            </button>
+                          </>
+                        ) : (
+                          <Link
+                            to="/register"
+                            onClick={() => setIsMenuOpen(false)}
+                            className="text-white hover:text-purple-400 transition-all font-black text-4xl hover:translate-x-4 transform duration-300"
+                          >
+                            Sign Up
+                          </Link>
+                        )}
+                      </div>
+
+                      {/* Footer */}
+                      <div className="mt-auto pt-8">
+                        <p className="text-sm text-gray-500">
+                          © 2025 Jonna Rincon
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
