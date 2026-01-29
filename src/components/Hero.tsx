@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <section className="relative w-full h-screen flex items-center justify-center overflow-hidden -mt-24">
       {/* Background Image with Overlay */}
-      <div className="absolute inset-0 w-full h-full pt-24">
+      <div className="absolute inset-0 w-full h-full">
         <img
           src="/TN-DJSet.jpg"
           alt="Jonna Rincon"
