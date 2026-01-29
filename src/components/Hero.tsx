@@ -35,7 +35,7 @@ export default function Hero() {
 
             <div className="flex items-center justify-center mt-4">
               <span className="text-xs sm:text-sm md:text-base font-semibold text-purple-300 tracking-widest uppercase">
-                Producer • DJ • Audio Engineere
+                Producer • DJ • Audio Engineer
               </span>
             </div>
           </div>
