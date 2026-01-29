@@ -35,7 +35,6 @@ export default function Hero() {
               {/* Main Title */}
               <div className="space-y-4">
                 <div className="flex items-center justify-center gap-2 mb-4">
-                  <Sparkles className="w-4 h-4 text-purple-400 animate-spin" style={{animationDuration: '4s'}} />
                   <span className="text-sm md:text-base font-semibold text-purple-300 tracking-widest uppercase">
                     Producer • Designer • Beatmaker
                   </span>
@@ -63,7 +62,6 @@ export default function Hero() {
                     <Play className="w-5 h-5" fill="currentColor" />
                     Browse Beats
                   </span>
-                  <div className="absolute inset-0 shimmer"></div>
                 </a>
 
                 <a
