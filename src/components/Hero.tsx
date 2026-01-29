@@ -30,17 +30,17 @@ export default function Hero() {
             <div className="flex flex-col justify-center items-center space-y-8 animate-fade-in text-center lg:mt-80">
               {/* Main Title */}
               <div className="space-y-4">
-                <div className="flex items-center justify-center gap-2 mb-4">
-                  <span className="text-sm md:text-base font-semibold text-purple-300 tracking-widest uppercase">
-                    Producer • DJ • Audio Engineer
-                  </span>
-                </div>
-
                 <h1 className="text-6xl sm:text-7xl lg:text-8xl font-black leading-tight tracking-tighter text-center whitespace-nowrap">
                   <span className="bg-gradient-to-r from-purple-200 via-purple-400 to-pink-400 bg-clip-text text-transparent neon-glow-minimal animate-slide-up" style={{animationDelay: '0s'}}>
                     JONNA RINCON
                   </span>
                 </h1>
+
+                <div className="flex items-center justify-center gap-2 mt-4">
+                  <span className="text-sm md:text-base font-semibold text-purple-300 tracking-widest uppercase">
+                    Producer • DJ • Audio Engineer
+                  </span>
+                </div>
               </div>
 
               {/* Description */}
