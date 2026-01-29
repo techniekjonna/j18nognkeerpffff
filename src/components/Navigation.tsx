@@ -126,56 +126,56 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
             <div className="hidden md:block">
               {/* Overlay */}
               <div 
-                className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
+                className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[100]"
                 onClick={() => setIsMenuOpen(false)}
               ></div>
               
-              {/* Slide-in Panel */}
-              <div className="fixed top-0 right-0 h-full w-96 bg-gradient-to-b from-gray-900 to-black border-l border-purple-500/30 shadow-2xl z-50 animate-slide-in-right">
-                <div className="flex flex-col h-full">
+              {/* Slide-in Panel - Moet BOVEN de overlay */}
+              <div className="fixed top-0 right-0 h-screen w-96 bg-gray-900 border-l-2 border-purple-500/50 shadow-2xl z-[110] animate-slide-in-right overflow-y-auto">
+                <div className="flex flex-col min-h-full">
                   {/* Menu Header */}
-                  <div className="flex items-center justify-between p-6 border-b border-purple-500/30">
-                    <h2 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                  <div className="flex items-center justify-between p-8 border-b border-purple-500/30 bg-black/40">
+                    <h2 className="text-3xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent neon-glow-minimal">
                       Menu
                     </h2>
                     <button
                       onClick={() => setIsMenuOpen(false)}
-                      className="p-2 glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110"
+                      className="p-3 glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110 hover:rotate-90"
                     >
-                      <X className="w-6 h-6" />
+                      <X className="w-6 h-6 text-white" />
                     </button>
                   </div>
 
                   {/* Menu Items */}
-                  <div className="flex-1 overflow-y-auto p-6">
-                    <div className="flex flex-col gap-3">
+                  <div className="flex-1 p-8">
+                    <div className="flex flex-col gap-4">
                       <Link
                         to="/"
                         onClick={() => setIsMenuOpen(false)}
-                        className="text-white hover:text-purple-400 transition-all font-medium py-4 px-5 rounded-lg hover:bg-purple-600/20 flex items-center gap-4 text-lg"
+                        className="group text-white hover:text-purple-400 transition-all font-bold py-5 px-6 rounded-xl hover:bg-purple-600/30 flex items-center gap-5 text-xl border-2 border-transparent hover:border-purple-500/50"
                       >
-                        <span className="text-2xl">🏠</span>
+                        <span className="text-3xl">🏠</span>
                         <span>Home</span>
                       </Link>
                       <Link
                         to="/shop/beats"
                         onClick={() => setIsMenuOpen(false)}
-                        className="text-white hover:text-purple-400 transition-all font-medium py-4 px-5 rounded-lg hover:bg-purple-600/20 flex items-center gap-4 text-lg"
+                        className="group text-white hover:text-purple-400 transition-all font-bold py-5 px-6 rounded-xl hover:bg-purple-600/30 flex items-center gap-5 text-xl border-2 border-transparent hover:border-purple-500/50"
                       >
-                        <span className="text-2xl">🛍️</span>
+                        <span className="text-3xl">🛍️</span>
                         <span>Shop</span>
                       </Link>
                       
-                      <div className="border-t border-purple-500/20 my-3"></div>
+                      <div className="border-t-2 border-purple-500/30 my-4"></div>
                       
                       {user ? (
                         <>
                           <Link
                             to={getDashboardLink()}
                             onClick={() => setIsMenuOpen(false)}
-                            className="text-white hover:text-purple-400 transition-all font-medium py-4 px-5 rounded-lg hover:bg-purple-600/20 flex items-center gap-4 text-lg"
+                            className="group text-white hover:text-purple-400 transition-all font-bold py-5 px-6 rounded-xl hover:bg-purple-600/30 flex items-center gap-5 text-xl border-2 border-transparent hover:border-purple-500/50"
                           >
-                            <span className="text-2xl">📊</span>
+                            <span className="text-3xl">📊</span>
                             <span>Dashboard</span>
                           </Link>
                           <button
@@ -183,9 +183,9 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                               setIsMenuOpen(false);
                               handleSignOut();
                             }}
-                            className="text-white hover:text-red-400 transition-all font-medium py-4 px-5 rounded-lg hover:bg-red-600/20 flex items-center gap-4 text-lg text-left"
+                            className="group text-white hover:text-red-400 transition-all font-bold py-5 px-6 rounded-xl hover:bg-red-600/30 flex items-center gap-5 text-xl text-left border-2 border-transparent hover:border-red-500/50"
                           >
-                            <span className="text-2xl">🚪</span>
+                            <span className="text-3xl">🚪</span>
                             <span>Sign Out</span>
                           </button>
                         </>
@@ -193,9 +193,9 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                         <Link
                           to="/register"
                           onClick={() => setIsMenuOpen(false)}
-                          className="text-white hover:text-purple-400 transition-all font-medium py-4 px-5 rounded-lg hover:bg-purple-600/20 flex items-center gap-4 text-lg"
+                          className="group text-white hover:text-purple-400 transition-all font-bold py-5 px-6 rounded-xl hover:bg-purple-600/30 flex items-center gap-5 text-xl border-2 border-transparent hover:border-purple-500/50"
                         >
-                          <span className="text-2xl">✨</span>
+                          <span className="text-3xl">✨</span>
                           <span>Sign Up</span>
                         </Link>
                       )}
@@ -203,8 +203,8 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                   </div>
 
                   {/* Menu Footer */}
-                  <div className="p-6 border-t border-purple-500/30">
-                    <p className="text-sm text-gray-400 text-center">
+                  <div className="p-8 border-t-2 border-purple-500/30 bg-black/40 mt-auto">
+                    <p className="text-base text-gray-400 text-center font-medium">
                       © 2025 Jonna Rincon
                     </p>
                   </div>
