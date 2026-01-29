@@ -45,7 +45,7 @@ export default function Hero() {
                 <div className="flex items-center gap-2 mb-4">
                   <Sparkles className="w-4 h-4 text-purple-400 animate-spin" style={{animationDuration: '4s'}} />
                   <span className="text-sm md:text-base font-semibold text-purple-300 tracking-widest uppercase">
-                    Producer • Audio Engineer • DJ • Designer
+                    Producer • Audio Engineer • DJ 
                   </span>
                 </div>
 
