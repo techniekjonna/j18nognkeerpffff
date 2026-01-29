@@ -267,10 +267,11 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                       <img 
                         src="/menu-artist-image.png" 
                         alt="Jonna Rincon" 
-                        className="w-full h-full object-cover object-center scale-110"
+                        className="w-full h-full object-cover scale-125"
                         style={{
                           objectPosition: 'center 40%',
-                          filter: 'brightness(0.9) contrast(1.1)'
+                          filter: 'brightness(0.9) contrast(1.1)',
+                          minHeight: '600px'
                         }}
                       />
                       {/* Gradient overlay voor betere tekst leesbaarheid */}
