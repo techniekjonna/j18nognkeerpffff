@@ -24,13 +24,14 @@ export default function ShoppingCart({
     <>
       {/* Overlay - Lichter met meer blur */}
       <div
-        className="fixed inset-0 bg-black/30 backdrop-blur-xl z-[100] animate-fade-in"
+        className="fixed inset-0 bg-black/30 backdrop-blur-xl z-[100] transition-opacity duration-300"
+        style={{ animation: 'fade-in 0.3s ease-out' }}
         onClick={onClose}
       ></div>
 
       {/* Centraal Pop-up Cart */}
       <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 pointer-events-none">
-        <div className="pointer-events-auto bg-black/80 backdrop-blur-2xl border-2 border-purple-500/30 rounded-3xl shadow-2xl w-full max-w-2xl max-h-[85vh] animate-scale-in overflow-hidden flex flex-col">
+        <div className="pointer-events-auto bg-black/80 backdrop-blur-2xl border-2 border-purple-500/30 rounded-3xl shadow-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col transition-all duration-300 ease-out" style={{ animation: 'scale-in 0.35s cubic-bezier(0.16, 1, 0.3, 1)' }}>
           {/* Header */}
           <div className="flex items-center justify-between p-8 border-b border-purple-500/20 flex-shrink-0">
             <div className="flex items-center gap-3">
