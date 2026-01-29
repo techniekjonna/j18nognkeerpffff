@@ -220,52 +220,101 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
               </div>
             </div>
 
-            {/* Mobile Menu - Dropdown van boven */}
-            <div className="md:hidden mt-4 pt-4 border-t border-purple-500/30">
-              <div className="flex flex-col gap-4">
-                <Link
-                  to="/"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="text-white hover:text-purple-400 transition-colors font-medium py-2"
-                >
-                  Home
-                </Link>
-                <Link
-                  to="/shop/beats"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="text-white hover:text-purple-400 transition-colors font-medium py-2"
-                >
-                  Shop
-                </Link>
-                
-                {user ? (
-                  <>
-                    <Link
-                      to={getDashboardLink()}
-                      onClick={() => setIsMenuOpen(false)}
-                      className="text-white hover:text-purple-400 transition-colors font-medium py-2"
-                    >
-                      Dashboard
-                    </Link>
-                    <button
-                      onClick={() => {
-                        setIsMenuOpen(false);
-                        handleSignOut();
-                      }}
-                      className="text-white hover:text-purple-400 transition-colors font-medium text-left py-2"
-                    >
-                      Sign Out
-                    </button>
-                  </>
-                ) : (
-                  <Link
-                    to="/register"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="text-white hover:text-purple-400 transition-colors font-medium py-2"
-                  >
-                    Sign Up
-                  </Link>
-                )}
+            {/* Mobile Menu - Ook centraal pop-up */}
+            <div className="md:hidden">
+              {/* Overlay */}
+              <div 
+                className="fixed inset-0 bg-black/90 backdrop-blur-md z-[100] animate-fade-in"
+                onClick={() => setIsMenuOpen(false)}
+              ></div>
+              
+              {/* Centraal Pop-up Menu - Mobile versie */}
+              <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 pointer-events-none">
+                <div className="pointer-events-auto bg-black/80 backdrop-blur-xl border-2 border-purple-500/30 rounded-3xl shadow-2xl w-full max-w-lg animate-scale-in overflow-hidden">
+                  <div className="flex flex-col">
+                    {/* Bovenkant - Afbeelding */}
+                    <div className="relative overflow-hidden bg-gradient-to-br from-purple-900/30 to-black h-48">
+                      <img 
+                        src="/menu-artist-image.png" 
+                        alt="Jonna Rincon" 
+                        className="w-full h-full object-cover object-center scale-110"
+                        style={{
+                          objectPosition: 'center 40%',
+                          filter: 'brightness(0.9) contrast(1.1)'
+                        }}
+                      />
+                      {/* Gradient overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60"></div>
+                      
+                      {/* Close Button over de afbeelding */}
+                      <button
+                        onClick={() => setIsMenuOpen(false)}
+                        className="absolute top-4 right-4 p-3 glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110 hover:rotate-90"
+                      >
+                        <X className="w-5 h-5 text-white" />
+                      </button>
+                    </div>
+
+                    {/* Onderkant - Menu Items */}
+                    <div className="flex flex-col p-8">
+                      {/* Menu Items */}
+                      <div className="flex flex-col gap-5">
+                        <Link
+                          to="/"
+                          onClick={() => setIsMenuOpen(false)}
+                          className="text-white hover:text-purple-400 transition-all font-black text-3xl hover:translate-x-2 transform duration-300"
+                        >
+                          Home
+                        </Link>
+                        <Link
+                          to="/shop/beats"
+                          onClick={() => setIsMenuOpen(false)}
+                          className="text-white hover:text-purple-400 transition-all font-black text-3xl hover:translate-x-2 transform duration-300"
+                        >
+                          Shop
+                        </Link>
+                        
+                        <div className="border-t-2 border-purple-500/30 my-3"></div>
+                        
+                        {user ? (
+                          <>
+                            <Link
+                              to={getDashboardLink()}
+                              onClick={() => setIsMenuOpen(false)}
+                              className="text-white hover:text-purple-400 transition-all font-black text-3xl hover:translate-x-2 transform duration-300"
+                            >
+                              Dashboard
+                            </Link>
+                            <button
+                              onClick={() => {
+                                setIsMenuOpen(false);
+                                handleSignOut();
+                              }}
+                              className="text-white hover:text-red-400 transition-all font-black text-3xl text-left hover:translate-x-2 transform duration-300"
+                            >
+                              Sign Out
+                            </button>
+                          </>
+                        ) : (
+                          <Link
+                            to="/register"
+                            onClick={() => setIsMenuOpen(false)}
+                            className="text-white hover:text-purple-400 transition-all font-black text-3xl hover:translate-x-2 transform duration-300"
+                          >
+                            Sign Up
+                          </Link>
+                        )}
+                      </div>
+
+                      {/* Footer */}
+                      <div className="mt-8 pt-6 border-t border-purple-500/20">
+                        <p className="text-xs text-gray-500 text-center">
+                          © 2025 Jonna Rincon
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </>
