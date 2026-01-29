@@ -119,55 +119,96 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
           </div>
         </div>
 
-        {/* Menu - nu op zowel mobile als desktop */}
+        {/* Menu - slide-in van rechts met compacte breedte */}
         {isMenuOpen && (
-          <div className="mt-4 pt-4 border-t border-purple-500/30">
-            <div className="flex flex-col gap-4">
-              <Link
-                to="/"
-                onClick={() => setIsMenuOpen(false)}
-                className="text-white hover:text-purple-400 transition-colors font-medium py-2"
-              >
-                Home
-              </Link>
-              <Link
-                to="/shop/beats"
-                onClick={() => setIsMenuOpen(false)}
-                className="text-white hover:text-purple-400 transition-colors font-medium py-2"
-              >
-                Shop
-              </Link>
-              
-              {user ? (
-                <>
-                  <Link
-                    to={getDashboardLink()}
-                    onClick={() => setIsMenuOpen(false)}
-                    className="text-white hover:text-purple-400 transition-colors font-medium py-2"
-                  >
-                    Dashboard
-                  </Link>
+          <>
+            {/* Overlay */}
+            <div 
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
+              onClick={() => setIsMenuOpen(false)}
+            ></div>
+            
+            {/* Slide-in Menu */}
+            <div className="fixed top-0 right-0 h-full w-80 bg-gradient-to-b from-gray-900 to-black border-l border-purple-500/30 shadow-2xl z-50 animate-slide-in-right">
+              <div className="flex flex-col h-full">
+                {/* Menu Header */}
+                <div className="flex items-center justify-between p-6 border-b border-purple-500/30">
+                  <h2 className="text-xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Menu
+                  </h2>
                   <button
-                    onClick={() => {
-                      setIsMenuOpen(false);
-                      handleSignOut();
-                    }}
-                    className="text-white hover:text-purple-400 transition-colors font-medium text-left py-2"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="p-2 glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110"
                   >
-                    Sign Out
+                    <X className="w-5 h-5" />
                   </button>
-                </>
-              ) : (
-                <Link
-                  to="/register"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="text-white hover:text-purple-400 transition-colors font-medium py-2"
-                >
-                  Sign Up
-                </Link>
-              )}
+                </div>
+
+                {/* Menu Items */}
+                <div className="flex-1 overflow-y-auto p-6">
+                  <div className="flex flex-col gap-3">
+                    <Link
+                      to="/"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="text-white hover:text-purple-400 transition-all font-medium py-3 px-4 rounded-lg hover:bg-purple-600/20 flex items-center gap-3"
+                    >
+                      <span className="text-lg">🏠</span>
+                      <span>Home</span>
+                    </Link>
+                    <Link
+                      to="/shop/beats"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="text-white hover:text-purple-400 transition-all font-medium py-3 px-4 rounded-lg hover:bg-purple-600/20 flex items-center gap-3"
+                    >
+                      <span className="text-lg">🛍️</span>
+                      <span>Shop</span>
+                    </Link>
+                    
+                    <div className="border-t border-purple-500/20 my-2"></div>
+                    
+                    {user ? (
+                      <>
+                        <Link
+                          to={getDashboardLink()}
+                          onClick={() => setIsMenuOpen(false)}
+                          className="text-white hover:text-purple-400 transition-all font-medium py-3 px-4 rounded-lg hover:bg-purple-600/20 flex items-center gap-3"
+                        >
+                          <span className="text-lg">📊</span>
+                          <span>Dashboard</span>
+                        </Link>
+                        <button
+                          onClick={() => {
+                            setIsMenuOpen(false);
+                            handleSignOut();
+                          }}
+                          className="text-white hover:text-red-400 transition-all font-medium py-3 px-4 rounded-lg hover:bg-red-600/20 flex items-center gap-3 text-left"
+                        >
+                          <span className="text-lg">🚪</span>
+                          <span>Sign Out</span>
+                        </button>
+                      </>
+                    ) : (
+                      <Link
+                        to="/register"
+                        onClick={() => setIsMenuOpen(false)}
+                        className="text-white hover:text-purple-400 transition-all font-medium py-3 px-4 rounded-lg hover:bg-purple-600/20 flex items-center gap-3"
+                      >
+                        <span className="text-lg">✨</span>
+                        <span>Sign Up</span>
+                      </Link>
+                    )}
+                  </div>
+                </div>
+
+                {/* Menu Footer */}
+                <div className="p-6 border-t border-purple-500/30">
+                  <p className="text-sm text-gray-400 text-center">
+                    © 2025 Jonna Rincon
+                  </p>
+                </div>
+              </div>
             </div>
-          </div>
+          </>
         )}
       </div>
     </nav>
