@@ -31,10 +31,10 @@ export default function Hero() {
             </div>
 
             {/* Right Side - Content */}
-            <div className="flex flex-col justify-center space-y-8 animate-fade-in">
+            <div className="flex flex-col justify-center items-center space-y-8 animate-fade-in text-center">
               {/* Main Title */}
               <div className="space-y-4">
-                <div className="flex items-center gap-2 mb-4">
+                <div className="flex items-center justify-center gap-2 mb-4">
                   <Sparkles className="w-4 h-4 text-purple-400 animate-spin" style={{animationDuration: '4s'}} />
                   <span className="text-sm md:text-base font-semibold text-purple-300 tracking-widest uppercase">
                     Producer • Designer • Beatmaker
@@ -54,7 +54,7 @@ export default function Hero() {
               </p>
 
               {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 pt-6 animate-fade-in" style={{animationDelay: '0.5s'}}>
+              <div className="flex flex-col sm:flex-row gap-4 pt-6 animate-fade-in justify-center" style={{animationDelay: '0.5s'}}>
                 <a
                   href="#beats"
                   className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 rounded-lg font-bold text-lg transition-all duration-300 neon-border hover:scale-105 active:scale-95 shadow-2xl hover:shadow-purple-500/50 overflow-hidden flex items-center justify-center gap-2 w-full sm:w-auto"
@@ -75,7 +75,7 @@ export default function Hero() {
               </div>
 
               {/* Stats */}
-              <div className="grid grid-cols-3 gap-4 pt-12 border-t border-purple-500/20 animate-fade-in" style={{animationDelay: '0.7s'}}>
+              <div className="grid grid-cols-3 gap-4 pt-12 border-t border-purple-500/20 animate-fade-in max-w-2xl mx-auto" style={{animationDelay: '0.7s'}}>
                 <div className="group">
                   <div className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent group-hover:scale-110 transition-transform">
                     500+
