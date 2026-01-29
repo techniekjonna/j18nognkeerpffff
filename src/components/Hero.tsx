@@ -32,20 +32,12 @@ export default function Hero() {
 
             {/* Right Side - Content */}
             <div className="flex flex-col justify-center space-y-8 animate-fade-in">
-              {/* Icon */}
-              <div className="flex justify-start">
-                <div className="relative">
-                  <Music className="w-16 h-16 text-purple-400 neon-glow animate-pulse float-animation" />
-                  <div className="absolute inset-0 bg-purple-600/20 rounded-full blur-xl"></div>
-                </div>
-              </div>
-
               {/* Main Title */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2 mb-4">
                   <Sparkles className="w-4 h-4 text-purple-400 animate-spin" style={{animationDuration: '4s'}} />
                   <span className="text-sm md:text-base font-semibold text-purple-300 tracking-widest uppercase">
-                    Producer • Audio Engineer • DJ 
+                    Producer • Designer • Beatmaker
                   </span>
                 </div>
 
