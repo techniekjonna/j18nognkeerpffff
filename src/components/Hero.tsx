@@ -2,9 +2,9 @@ import { Music, Sparkles, Play } from 'lucide-react';
 
 export default function Hero() {
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative w-full h-screen flex items-center justify-center overflow-hidden -mt-24">
       {/* Background Image with Overlay */}
-      <div className="absolute inset-0 w-full h-full">
+      <div className="absolute inset-0 w-full h-full pt-24">
         <img
           src="/TN-DJSet.jpg"
           alt="Jonna Rincon"
