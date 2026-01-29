@@ -67,30 +67,28 @@ export default function Hero() {
 
           {/* Stats */}
           <div className="grid grid-cols-3 gap-6 sm:gap-8 pt-8 sm:pt-12 border-t border-purple-500/20 animate-fade-in max-w-2xl w-full" style={{animationDelay: '0.7s'}}>
-                <div className="group">
-                  <div className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent group-hover:scale-110 transition-transform">
-                    500+
-                  </div>
-                  <div className="text-xs sm:text-sm text-gray-400 mt-2 font-semibold tracking-wider uppercase">
-                    Beats
-                  </div>
-                </div>
-                <div className="group">
-                  <div className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent group-hover:scale-110 transition-transform">
-                    1K+
-                  </div>
-                  <div className="text-xs sm:text-sm text-gray-400 mt-2 font-semibold tracking-wider uppercase">
-                    Clients
-                  </div>
-                </div>
-                <div className="group">
-                  <div className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent group-hover:scale-110 transition-transform">
-                    5+
-                  </div>
-                  <div className="text-xs sm:text-sm text-gray-400 mt-2 font-semibold tracking-wider uppercase">
-                    Years
-                  </div>
-                </div>
+            <div className="group">
+              <div className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent group-hover:scale-110 transition-transform">
+                500+
+              </div>
+              <div className="text-xs sm:text-sm text-gray-400 mt-2 font-semibold tracking-wider uppercase">
+                Beats
+              </div>
+            </div>
+            <div className="group">
+              <div className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent group-hover:scale-110 transition-transform">
+                1K+
+              </div>
+              <div className="text-xs sm:text-sm text-gray-400 mt-2 font-semibold tracking-wider uppercase">
+                Clients
+              </div>
+            </div>
+            <div className="group">
+              <div className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent group-hover:scale-110 transition-transform">
+                5+
+              </div>
+              <div className="text-xs sm:text-sm text-gray-400 mt-2 font-semibold tracking-wider uppercase">
+                Years
               </div>
             </div>
           </div>
