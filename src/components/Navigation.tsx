@@ -137,16 +137,15 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
         {/* Auth Modal - Login/Signup Pop-up */}
         {isAuthModalOpen && (
           <>
-            {/* Overlay - Lichter met meer blur */}
+            {/* Overlay - Lichter met meer blur - Subtiele fade */}
             <div 
-              className="fixed inset-0 bg-black/30 backdrop-blur-xl z-[120] transition-opacity duration-300"
-              style={{ animation: 'fade-in 0.3s ease-out' }}
+              className="fixed inset-0 bg-black/30 backdrop-blur-xl z-[120] animate-fade-in"
               onClick={() => setIsAuthModalOpen(false)}
             ></div>
             
-            {/* Auth Modal */}
+            {/* Auth Modal - Subtiele scale animatie */}
             <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 pointer-events-none">
-              <div className="pointer-events-auto bg-black/80 backdrop-blur-xl border-2 border-purple-500/30 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden transition-all duration-300 ease-out" style={{ animation: 'scale-in 0.35s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+              <div className="pointer-events-auto bg-black/80 backdrop-blur-xl border-2 border-purple-500/30 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-scale-in">
                 <div className="p-8">
                   {/* Close Button */}
                   <button
@@ -253,14 +252,13 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
             <div className="hidden md:block">
               {/* Overlay - Lichter met meer blur */}
               <div 
-                className="fixed inset-0 bg-black/30 backdrop-blur-xl z-[100] transition-opacity duration-300"
-                style={{ animation: 'fade-in 0.3s ease-out' }}
+                className="fixed inset-0 bg-black/30 backdrop-blur-xl z-[100] animate-fade-in"
                 onClick={() => setIsMenuOpen(false)}
               ></div>
               
-              {/* Centraal Pop-up Menu */}
+              {/* Centraal Pop-up Menu - Subtiele animatie */}
               <div className="fixed inset-0 z-[110] flex items-center justify-center p-8 pointer-events-none">
-                <div className="pointer-events-auto bg-black/80 backdrop-blur-xl border-2 border-purple-500/30 rounded-3xl shadow-2xl max-w-5xl w-full overflow-hidden transition-all duration-300 ease-out" style={{ animation: 'scale-in 0.35s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+                <div className="pointer-events-auto bg-black/80 backdrop-blur-xl border-2 border-purple-500/30 rounded-3xl shadow-2xl max-w-5xl w-full overflow-hidden animate-scale-in">
                   <div className="grid grid-cols-2 min-h-[600px]">
                     {/* Linkerkant - Afbeelding */}
                     <div className="relative overflow-hidden bg-gradient-to-br from-purple-900/30 to-black">
@@ -352,14 +350,13 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
             <div className="md:hidden">
               {/* Overlay - Lichter met meer blur */}
               <div 
-                className="fixed inset-0 bg-black/25 backdrop-blur-xl z-[100] transition-opacity duration-300"
-                style={{ animation: 'fade-in 0.3s ease-out' }}
+                className="fixed inset-0 bg-black/25 backdrop-blur-xl z-[100] animate-fade-in"
                 onClick={() => setIsMenuOpen(false)}
               ></div>
               
-              {/* Centraal Pop-up Menu - Mobile versie - Strakker */}
+              {/* Centraal Pop-up Menu - Mobile versie - Subtiele animatie */}
               <div className="fixed inset-0 z-[110] flex items-center justify-center pointer-events-none">
-                <div className="pointer-events-auto bg-black/90 backdrop-blur-2xl border border-purple-500/20 rounded-2xl shadow-2xl w-[92%] max-w-lg max-h-[85vh] overflow-hidden flex flex-col transition-all duration-300 ease-out" style={{ animation: 'scale-in 0.35s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+                <div className="pointer-events-auto bg-black/90 backdrop-blur-2xl border border-purple-500/20 rounded-2xl shadow-2xl w-[92%] max-w-lg max-h-[85vh] overflow-hidden flex flex-col animate-scale-in">
                   {/* Bovenkant - Grotere Hero Afbeelding */}
                   <div className="relative overflow-hidden bg-gradient-to-br from-purple-900/20 to-black flex-shrink-0" style={{height: '45vh'}}>
                     <img 
