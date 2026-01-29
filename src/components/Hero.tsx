@@ -23,16 +23,11 @@ export default function Hero() {
       </div>
 
       {/* Content Container */}
-      <div className="relative z-10 w-full h-full flex items-center px-4 sm:px-8 lg:px-16">
+      <div className="relative z-10 w-full h-full flex items-end lg:items-center px-4 sm:px-8 lg:px-16 pb-16 lg:pb-0">
         <div className="w-full max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-            {/* Left Side - Image Focus (on desktop it's already shown, on mobile it's hidden) */}
-            <div className="hidden lg:block relative h-screen -ml-16 -my-32">
-              {/* This is where the background image will shine through */}
-            </div>
-
-            {/* Right Side - Content */}
-            <div className="flex flex-col justify-center items-center space-y-8 animate-fade-in text-center">
+          <div className="flex justify-center items-center">
+            {/* Center Content */}
+            <div className="flex flex-col justify-center items-center space-y-8 animate-fade-in text-center lg:mt-32">
               {/* Main Title */}
               <div className="space-y-4">
                 <div className="flex items-center justify-center gap-2 mb-4">
