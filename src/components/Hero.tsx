@@ -56,7 +56,7 @@ export default function Hero() {
               <div className="flex flex-col sm:flex-row gap-4 pt-6 animate-fade-in justify-center" style={{animationDelay: '0.5s'}}>
                 <a
                   href="#beats"
-                  className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 rounded-lg font-bold text-lg transition-all duration-300 neon-border hover:scale-105 active:scale-95 shadow-2xl hover:shadow-purple-500/50 overflow-hidden flex items-center justify-center gap-2 w-full sm:w-auto"
+                  className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 rounded-lg font-bold text-lg transition-all duration-300 hover:scale-105 active:scale-95 shadow-2xl hover:shadow-purple-500/50 overflow-hidden flex items-center justify-center gap-2 w-full sm:w-auto"
                 >
                   <span className="relative z-10 flex items-center gap-2">
                     <Play className="w-5 h-5" fill="currentColor" />
