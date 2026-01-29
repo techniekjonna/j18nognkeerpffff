@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ShoppingCart, Menu, X } from 'lucide-react';
+import { ShoppingCart, Menu, X, User } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
 interface NavigationProps {
@@ -37,6 +37,17 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
     }
   };
 
+  // Get user initials for avatar
+  const getUserInitials = () => {
+    if (user?.displayName) {
+      return user.displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    }
+    if (user?.email) {
+      return user.email[0].toUpperCase();
+    }
+    return 'U';
+  };
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-30 glass border-b border-purple-500/30 backdrop-blur-xl shadow-xl">
       <div className="w-full pl-4 pr-4 py-5">
@@ -62,56 +73,28 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
             </span>
           </Link>
 
-          {/* Midden navigatie links - alleen op desktop */}
-          <div className="hidden md:flex items-center gap-8">
-            <Link
-              to="/"
-              className="text-white hover:text-purple-400 transition-all duration-300 font-bold hover:scale-110 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-purple-400 hover:after:w-full after:transition-all after:duration-300"
-            >
-              Home
-            </Link>
-            <Link
-              to="/shop/beats"
-              className="text-white hover:text-purple-400 transition-all duration-300 font-bold hover:scale-110 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-purple-400 hover:after:w-full after:transition-all after:duration-300"
-            >
-              Shop
-            </Link>
-          </div>
-
-          {/* Buttons - helemaal rechts */}
+          {/* Buttons - helemaal rechts: Profiel cirkel + Winkelmandje + Hamburger menu */}
           <div className="flex items-center gap-4">
+            {/* Profile Circle - altijd zichtbaar */}
             {user ? (
-              <>
-                <Link
-                  to={getDashboardLink()}
-                  className="hidden md:block px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all hover:scale-105 text-white font-medium"
-                >
-                  Dashboard
-                </Link>
-                <button
-                  onClick={handleSignOut}
-                  className="hidden md:block px-4 py-2 glass rounded-lg neon-border-subtle hover:neon-border transition-all hover:scale-105 text-white font-medium"
-                >
-                  Sign Out
-                </button>
-              </>
+              <Link
+                to={getDashboardLink()}
+                className="w-12 h-12 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center text-white font-bold text-sm hover:scale-110 transition-all duration-300 neon-border-subtle hover:neon-border"
+                title={user.displayName || user.email || 'Profile'}
+              >
+                {getUserInitials()}
+              </Link>
             ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="hidden md:block px-4 py-2 glass rounded-lg neon-border-subtle hover:neon-border transition-all hover:scale-105 text-white font-medium"
-                >
-                  Login
-                </Link>
-                <Link
-                  to="/register"
-                  className="hidden md:block px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all hover:scale-105 text-white font-medium"
-                >
-                  Sign Up
-                </Link>
-              </>
+              <Link
+                to="/login"
+                className="w-12 h-12 rounded-full glass flex items-center justify-center text-purple-400 hover:text-purple-300 hover:scale-110 transition-all duration-300 neon-border-subtle hover:neon-border"
+                title="Login"
+              >
+                <User className="w-6 h-6" />
+              </Link>
             )}
 
+            {/* Winkelmandje */}
             {onCartClick && (
               <button
                 onClick={onCartClick}
@@ -126,39 +109,41 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
               </button>
             )}
 
+            {/* Hamburger menu - nu ook zichtbaar op desktop */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden p-3 glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110 active:scale-95"
+              className="p-3 glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110 active:scale-95"
             >
               {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile menu */}
+        {/* Menu - nu op zowel mobile als desktop */}
         {isMenuOpen && (
-          <div className="md:hidden mt-4 pt-4 border-t border-purple-500/30">
+          <div className="mt-4 pt-4 border-t border-purple-500/30">
             <div className="flex flex-col gap-4">
               <Link
                 to="/"
                 onClick={() => setIsMenuOpen(false)}
-                className="text-white hover:text-purple-400 transition-colors font-medium"
+                className="text-white hover:text-purple-400 transition-colors font-medium py-2"
               >
                 Home
               </Link>
               <Link
                 to="/shop/beats"
                 onClick={() => setIsMenuOpen(false)}
-                className="text-white hover:text-purple-400 transition-colors font-medium"
+                className="text-white hover:text-purple-400 transition-colors font-medium py-2"
               >
                 Shop
               </Link>
+              
               {user ? (
                 <>
                   <Link
                     to={getDashboardLink()}
                     onClick={() => setIsMenuOpen(false)}
-                    className="text-white hover:text-purple-400 transition-colors font-medium"
+                    className="text-white hover:text-purple-400 transition-colors font-medium py-2"
                   >
                     Dashboard
                   </Link>
@@ -167,28 +152,19 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                       setIsMenuOpen(false);
                       handleSignOut();
                     }}
-                    className="text-white hover:text-purple-400 transition-colors font-medium text-left"
+                    className="text-white hover:text-purple-400 transition-colors font-medium text-left py-2"
                   >
                     Sign Out
                   </button>
                 </>
               ) : (
-                <>
-                  <Link
-                    to="/login"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="text-white hover:text-purple-400 transition-colors font-medium"
-                  >
-                    Login
-                  </Link>
-                  <Link
-                    to="/register"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="text-white hover:text-purple-400 transition-colors font-medium"
-                  >
-                    Sign Up
-                  </Link>
-                </>
+                <Link
+                  to="/register"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="text-white hover:text-purple-400 transition-colors font-medium py-2"
+                >
+                  Sign Up
+                </Link>
               )}
             </div>
           </div>
