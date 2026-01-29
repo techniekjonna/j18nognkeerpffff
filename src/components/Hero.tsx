@@ -45,7 +45,7 @@ export default function Hero() {
 
               {/* Description */}
               <p className="text-lg md:text-xl text-gray-300 leading-relaxed max-w-lg font-light animate-fade-in" style={{animationDelay: '0.3s'}}>
-                Crafting premium beats and sonic experiences that elevate your artistry
+                Purchase premium instrumentals, get your track mix and mastered or watch the latest content by Jonna Rincon!
               </p>
 
               {/* CTA Buttons */}
