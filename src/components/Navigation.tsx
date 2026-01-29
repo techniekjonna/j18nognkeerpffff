@@ -135,23 +135,18 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                 <div className="pointer-events-auto bg-black/80 backdrop-blur-xl border-2 border-purple-500/30 rounded-3xl shadow-2xl max-w-5xl w-full animate-scale-in overflow-hidden">
                   <div className="grid grid-cols-2 min-h-[600px]">
                     {/* Linkerkant - Afbeelding */}
-                    <div className="relative overflow-hidden bg-gradient-to-br from-purple-900/30 to-black flex items-center justify-center">
-                      {/* Placeholder - vervang dit pad later met jouw afbeelding */}
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="text-center">
-                          <div className="w-48 h-48 mx-auto mb-6 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center">
-                            <span className="text-6xl font-black text-white">JR</span>
-                          </div>
-                          <p className="text-purple-300 text-sm">Upload jouw afbeelding hier</p>
-                        </div>
-                      </div>
-                      {/* Uncomment deze regel als je de afbeelding hebt geüpload:
+                    <div className="relative overflow-hidden bg-gradient-to-br from-purple-900/30 to-black">
                       <img 
-                        src="/menu-artist-image.jpg" 
+                        src="/menu-artist-image.png" 
                         alt="Jonna Rincon" 
-                        className="w-full h-full object-cover object-center"
+                        className="w-full h-full object-cover object-center scale-110"
+                        style={{
+                          objectPosition: 'center 40%',
+                          filter: 'brightness(0.9) contrast(1.1)'
+                        }}
                       />
-                      */}
+                      {/* Gradient overlay voor betere tekst leesbaarheid */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-black/40"></div>
                     </div>
 
                     {/* Rechterkant - Menu Items */}
