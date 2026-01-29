@@ -39,8 +39,9 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-30 glass border-b border-purple-500/30 backdrop-blur-xl shadow-xl">
-      <div className="max-w-7xl mx-auto px-4 py-5">
+      <div className="w-full px-[10%] py-5">
         <div className="flex items-center justify-between">
+          {/* Logo en tekst - helemaal links */}
           <Link to="/" className="flex items-center gap-3 group">
             <img
               src="/Logo.png"
@@ -61,6 +62,7 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
             </span>
           </Link>
 
+          {/* Midden navigatie links - alleen op desktop */}
           <div className="hidden md:flex items-center gap-8">
             <Link
               to="/"
@@ -76,6 +78,7 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
             </Link>
           </div>
 
+          {/* Buttons - helemaal rechts */}
           <div className="flex items-center gap-4">
             {user ? (
               <>
@@ -132,6 +135,7 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
           </div>
         </div>
 
+        {/* Mobile menu */}
         {isMenuOpen && (
           <div className="md:hidden mt-4 pt-4 border-t border-purple-500/30">
             <div className="flex flex-col gap-4">
