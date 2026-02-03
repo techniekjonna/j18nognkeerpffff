@@ -29,7 +29,7 @@ export default function Hero() {
           <div className="space-y-4">
             <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-tight tracking-tighter">
               <span className="bg-gradient-to-r from-purple-200 via-purple-400 to-pink-400 bg-clip-text text-transparent neon-glow-minimal animate-slide-up inline-block" style={{animationDelay: '0s'}}>
-                JONNA RINCON
+                JONNA RINCO
               </span>
             </h1>
 
