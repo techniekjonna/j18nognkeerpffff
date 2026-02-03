@@ -22,28 +22,25 @@ export default function Hero() {
         <div className="absolute inset-0 bg-black/40"></div>
       </div>
 
-      {/* Content Container - Buttons onderaan */}
-      <div className="relative z-10 w-full min-h-screen flex items-end justify-center pb-32 px-6">
-        <div className="flex flex-col items-center space-y-8 animate-fade-in">
-          {/* CTA Buttons - boven scroll icoon */}
-          <div className="flex flex-col sm:flex-row gap-4">
-            <a
-              href="#beats"
-              className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 rounded-lg font-bold text-lg transition-all duration-300 hover:scale-105 active:scale-95 shadow-2xl hover:shadow-purple-500/50 overflow-hidden flex items-center justify-center gap-2 min-w-[200px]"
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                <Play className="w-5 h-5" fill="currentColor" />
-                Browse Beats
-              </span>
-            </a>
+      {/* Content Container - Buttons in het midden */}
+      <div className="relative z-10 w-full min-h-screen flex items-center justify-center px-6">
+        <div className="flex flex-col sm:flex-row gap-4 animate-fade-in">
+          {/* Browse Beats Button - Transparant met witte gloed */}
+          <a
+            href="#beats"
+            className="group relative px-10 py-5 backdrop-blur-md bg-white/10 border-2 border-white/40 rounded-xl font-bold text-xl transition-all duration-300 hover:bg-white/20 hover:border-white/60 hover:scale-105 active:scale-95 flex items-center justify-center gap-3 min-w-[220px] shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:shadow-[0_0_50px_rgba(255,255,255,0.5)]"
+          >
+            <Play className="w-6 h-6" fill="currentColor" />
+            <span>Browse Beats</span>
+          </a>
 
-            <a
-              href="#music"
-              className="group relative px-8 py-4 border-2 border-purple-500/50 rounded-lg font-bold text-lg transition-all duration-300 hover:border-purple-400 hover:bg-purple-600/20 hover:scale-105 active:scale-95 backdrop-blur-sm bg-white/5 flex items-center justify-center gap-2 min-w-[200px]"
-            >
-              <span className="relative z-10">Listen Now</span>
-            </a>
-          </div>
+          {/* Listen Now Button - Transparant met witte gloed */}
+          <a
+            href="#music"
+            className="group relative px-10 py-5 backdrop-blur-md bg-white/10 border-2 border-white/40 rounded-xl font-bold text-xl transition-all duration-300 hover:bg-white/20 hover:border-white/60 hover:scale-105 active:scale-95 flex items-center justify-center gap-3 min-w-[220px] shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:shadow-[0_0_50px_rgba(255,255,255,0.5)]"
+          >
+            <span>Listen Now</span>
+          </a>
         </div>
       </div>
 
