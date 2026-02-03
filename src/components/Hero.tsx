@@ -42,7 +42,7 @@ export default function Hero() {
 
           {/* Description */}
           <p className="text-base sm:text-lg md:text-xl text-gray-300 leading-relaxed max-w-2xl font-light animate-fade-in mx-auto" style={{animationDelay: '0.3s'}}>
-            Purchase premium instrumental, get your track mix and mastered or watch the latest content by Jonna Rincon!
+            Purchase premium instrumentals, get your track mix and mastered or watch the latest content by Jonna Rincon!
           </p>
 
           {/* CTA Buttons */}
