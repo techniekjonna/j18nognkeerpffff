@@ -67,24 +67,19 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
     <nav className="fixed top-0 left-0 right-0 z-30">
       <div className="w-full pl-4 pr-4 py-5">
         <div className="flex items-center justify-between">
-          {/* Logo en tekst - helemaal links tegen de rand */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <img
-              src="/Logo.png"
-              alt="Jonna Rincon"
-              className="w-20 h-20 group-hover:scale-110 transition-all duration-300"
-              style={{
-                filter: 'drop-shadow(0 0 20px rgba(147, 51, 234, 0.8)) drop-shadow(0 0 40px rgba(236, 72, 153, 0.6)) drop-shadow(0 0 60px rgba(147, 51, 234, 0.4))',
-              }}
-            />
+          {/* Logo tekst - helemaal links tegen de rand */}
+          <Link to="/" className="flex flex-col group">
             <span
-              className="text-2xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text"
+              className="text-2xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text leading-none"
               style={{
                 WebkitTextFillColor: 'transparent',
-                textShadow: '0 0 20px rgba(147, 51, 234, 0.9), 0 0 40px rgba(236, 72, 153, 0.7), 0 0 60px rgba(147, 51, 234, 0.5), 0 0 80px rgba(236, 72, 153, 0.3)',
+                textShadow: '0 0 20px rgba(147, 51, 234, 0.9), 0 0 40px rgba(236, 72, 153, 0.7), 0 0 60px rgba(147, 51, 234, 0.5)',
               }}
             >
               JONNA RINCON
+            </span>
+            <span className="text-xs text-purple-300 tracking-wide mt-1">
+              Producer • DJ • Audio Engineer
             </span>
           </Link>
 
