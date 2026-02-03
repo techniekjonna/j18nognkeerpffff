@@ -8,8 +8,8 @@ export default function Hero() {
         <img
           src="/TN-DJSet.jpg"
           alt="Jonna Rincon"
-          className="w-full h-full object-cover scale-125 lg:scale-145"
-          style={{objectPosition: 'center 35%'}}
+          className="w-full h-full object-cover scale-110 lg:scale-125"
+          style={{objectPosition: 'center 45%'}}
         />
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent opacity-60"></div>
