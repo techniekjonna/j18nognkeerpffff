@@ -18,9 +18,9 @@ export default function About() {
 
   return (
     <section id="about" className="py-32 px-4 bg-transparent relative min-h-screen flex items-center">
-      <div className="max-w-[1800px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-24 items-center">
-        {/* Links - Foto Carousel - FYSIEK NAAR LINKS */}
-        <div className="lg:col-span-5 lg:col-start-1 relative ml-0 lg:-ml-16">
+      <div className="max-w-[2000px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-32 items-center">
+        {/* Links - Foto Carousel - VEEL MEER NAAR LINKS */}
+        <div className="lg:col-span-4 lg:col-start-1 relative ml-0 lg:-ml-32">
           <div className="relative rounded-2xl overflow-hidden neon-border shadow-2xl" style={{
             transform: 'rotateY(-5deg)',
             transformStyle: 'preserve-3d'
@@ -83,13 +83,13 @@ export default function About() {
           </div>
         </div>
 
-        {/* Midden - Lege ruimte voor persoon (1 kolom) */}
-        <div className="lg:col-span-1 hidden lg:block">
+        {/* Midden - Lege ruimte voor persoon (4 kolommen) */}
+        <div className="lg:col-span-4 hidden lg:block">
           {/* Persoon */}
         </div>
 
-        {/* Rechts - Tekst - FYSIEK NAAR RECHTS */}
-        <div className="lg:col-span-5 lg:col-end-13 flex flex-col justify-center ml-0 lg:ml-16">
+        {/* Rechts - Tekst - VEEL MEER NAAR RECHTS */}
+        <div className="lg:col-span-4 lg:col-end-13 flex flex-col justify-center ml-0 lg:ml-32">
           <h2 className="text-5xl font-bold mb-6 neon-glow">About Jonna</h2>
           <div className="space-y-4 text-gray-300 text-base leading-relaxed">
             <p>
