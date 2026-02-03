@@ -1,18 +1,26 @@
 import { Music, Sparkles, Play } from 'lucide-react';
 
 export default function Hero() {
+  const scrollToNextSection = () => {
+    const aboutSection = document.getElementById('about');
+    if (aboutSection) {
+      aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center -mt-24">
-      {/* Fullscreen Background Image - vult hele scherm */}
-      <div className="fixed inset-0 w-full h-screen">
+      {/* Fullscreen Background Image - alleen voor Hero sectie */}
+      <div className="absolute inset-0 w-full h-screen">
         <img
           src="/DJ Screenshot 3-2-26.png"
           alt="Jonna Rincon"
           className="w-full h-full object-cover"
           style={{objectFit: 'cover', objectPosition: 'center'}}
         />
-        {/* Gradient Overlay voor leesbaarheid */}
+        {/* Gradient Overlay voor leesbaarheid en overgang */}
         <div className="absolute inset-0 bg-black/40"></div>
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-black"></div>
       </div>
 
       {/* Content Container */}
@@ -88,10 +96,11 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scroll Indicator - Klikbaar */}
-      <a 
-        href="#about"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce z-20 cursor-pointer hover:scale-110 transition-transform"
+      {/* Scroll Indicator - Klikbaar met meer ruimte */}
+      <button
+        onClick={scrollToNextSection}
+        className="absolute bottom-16 left-1/2 -translate-x-1/2 animate-bounce z-20 cursor-pointer hover:scale-110 transition-transform focus:outline-none"
+        aria-label="Scroll to next section"
       >
         <div className="flex flex-col items-center gap-2">
           <span className="text-sm text-purple-300 font-light">Scroll</span>
@@ -99,7 +108,7 @@ export default function Hero() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
           </svg>
         </div>
-      </a>
+      </button>
     </section>
   );
 }
