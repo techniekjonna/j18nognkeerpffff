@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -14,6 +14,9 @@ import { database } from './lib/database';
 function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [currentSection, setCurrentSection] = useState(0);
+
+  const sections = ['hero', 'about', 'beats', 'music', 'live-studio', 'contact'];
 
   const handleAddToCart = (beat: Beat, license: 'basic' | 'premium' | 'exclusive') => {
     let price = beat.price;
@@ -30,9 +33,8 @@ function App() {
   };
 
   const handleCheckout = () => {
-    // Create order in Bolt database
     const order = {
-      email: 'customer@example.com', // This would come from a form
+      email: 'customer@example.com',
       beat_ids: cartItems.map(item => item.beat.id),
       total_amount: cartItems.reduce((sum, item) => sum + item.price, 0),
       license_types: cartItems.reduce((acc, item) => {
@@ -45,9 +47,36 @@ function App() {
     database.orders.create(order).then(() => {
       alert('Order created successfully! Check console for details.');
       console.log('Order created:', order);
-      setCartItems([]); // Clear cart
+      setCartItems([]);
     });
   };
+
+  const scrollToNext = () => {
+    const nextIndex = Math.min(currentSection + 1, sections.length - 1);
+    const nextSection = document.getElementById(sections[nextIndex]);
+    if (nextSection) {
+      nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setCurrentSection(nextIndex);
+    }
+  };
+
+  // Detect current section on scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + window.innerHeight / 2;
+      
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = document.getElementById(sections[i]);
+        if (section && section.offsetTop <= scrollPosition) {
+          setCurrentSection(i);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <div className="min-h-screen">
@@ -61,12 +90,36 @@ function App() {
         onCheckout={handleCheckout}
       />
 
+      {/* Persistent Scroll Indicator */}
+      {currentSection < sections.length - 1 && (
+        <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50">
+          <button
+            onClick={scrollToNext}
+            className="animate-bounce cursor-pointer hover:scale-110 transition-transform focus:outline-none bg-black/40 backdrop-blur-md px-4 py-3 rounded-full border border-purple-500/30 hover:border-purple-400"
+            aria-label="Scroll to next section"
+          >
+            <div className="flex flex-col items-center gap-2">
+              <span className="text-sm text-purple-300 font-light">Scroll</span>
+              <svg className="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </div>
+          </button>
+        </div>
+      )}
+
       <main className="pt-20">
-        <Hero />
+        <div id="hero">
+          <Hero />
+        </div>
         <About />
         <BeatStore onAddToCart={handleAddToCart} />
-        <Music />
-        <LiveStudio />
+        <div id="music">
+          <Music />
+        </div>
+        <div id="live-studio">
+          <LiveStudio />
+        </div>
         <Contact />
       </main>
 
