@@ -2,7 +2,7 @@ import { Youtube, Music2, Cloud as CloudIcon } from 'lucide-react';
 
 export default function Music() {
   return (
-    <section id="music" className="py-24 px-4 bg-black">
+    <section id="music" className="py-24 px-4 bg-transparent">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-6xl font-bold mb-4 neon-glow">Music</h2>

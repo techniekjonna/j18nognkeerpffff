@@ -70,7 +70,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
   const genres = ['All', ...database.utils.getGenres()];
 
   return (
-    <section id="beats" className="py-24 px-4 bg-gradient-to-b from-black to-purple-950/20">
+    <section id="beats" className="py-24 px-4 bg-transparent">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-6xl font-bold mb-4 neon-glow">Beat Store</h2>
