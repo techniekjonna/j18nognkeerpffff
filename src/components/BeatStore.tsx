@@ -77,10 +77,10 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
           <p className="text-xl text-gray-400">Premium beats ready for your next hit</p>
         </div>
 
-        {/* Search Bar + Filters + View Toggle */}
-        <div className="mb-12 flex flex-col md:flex-row gap-3 items-center">
-          {/* Search Bar - smaller */}
-          <div className="relative flex-1 w-full max-w-md">
+        {/* Search Bar + Filters + View Toggle - EVEN BREED ALS LIJST */}
+        <div className="mb-12 grid grid-cols-12 gap-3 items-center">
+          {/* Search Bar - neemt meer ruimte */}
+          <div className="col-span-6 relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-purple-400" />
             <input
               type="text"
@@ -91,13 +91,13 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             />
           </div>
 
-          {/* Genre Filter - smaller */}
-          <div className="relative w-full md:w-auto">
+          {/* Genre Filter */}
+          <div className="col-span-4 relative">
             <Filter className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-purple-400" />
             <select
               value={selectedGenre}
               onChange={(e) => setSelectedGenre(e.target.value)}
-              className="w-full md:w-40 pl-12 pr-4 py-4 glass rounded-xl text-white focus:outline-none focus:neon-border transition-all appearance-none cursor-pointer"
+              className="w-full pl-12 pr-4 py-4 glass rounded-xl text-white focus:outline-none focus:neon-border transition-all appearance-none cursor-pointer"
             >
               {genres.map((genre) => (
                 <option key={genre} value={genre} className="bg-gray-900">
@@ -107,29 +107,29 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             </select>
           </div>
 
-          {/* View Toggle Button */}
-          <div className="flex gap-2">
+          {/* View Toggle Buttons - vullen de rest */}
+          <div className="col-span-2 flex gap-2 justify-end">
             <button
               onClick={() => setViewMode('list')}
-              className={`p-4 rounded-xl transition-all ${
+              className={`flex-1 p-4 rounded-xl transition-all ${
                 viewMode === 'list'
                   ? 'bg-purple-600 text-white neon-border'
                   : 'glass text-gray-400 hover:text-white'
               }`}
               title="List View"
             >
-              <List className="w-5 h-5" />
+              <List className="w-5 h-5 mx-auto" />
             </button>
             <button
               onClick={() => setViewMode('grid')}
-              className={`p-4 rounded-xl transition-all ${
+              className={`flex-1 p-4 rounded-xl transition-all ${
                 viewMode === 'grid'
                   ? 'bg-purple-600 text-white neon-border'
                   : 'glass text-gray-400 hover:text-white'
               }`}
               title="Grid View"
             >
-              <Grid3x3 className="w-5 h-5" />
+              <Grid3x3 className="w-5 h-5 mx-auto" />
             </button>
           </div>
         </div>
