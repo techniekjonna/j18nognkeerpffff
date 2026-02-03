@@ -2,28 +2,22 @@ import { Music, Sparkles, Play } from 'lucide-react';
 
 export default function Hero() {
   return (
-    <section className="relative w-full h-screen flex items-center justify-center -mt-24" style={{overflow: 'visible'}}>
-      {/* Background Image with Overlay - 120vh = gaat 20% verder dan scherm */}
-      <div className="absolute inset-0 w-full" style={{height: '120vh', overflow: 'hidden'}}>
+    <section className="relative w-full min-h-screen flex items-center justify-center -mt-24">
+      {/* Fullscreen Background Image - vult hele scherm */}
+      <div className="fixed inset-0 w-full h-screen">
         <img
-          src="/TN-DJSet.jpg"
+          src="/DJ Screenshot 3-2-26.png"
           alt="Jonna Rincon"
-          className="w-full h-full object-cover scale-110 lg:scale-125"
-          style={{objectPosition: 'center 35%'}}
+          className="w-full h-full object-cover"
+          style={{objectFit: 'cover', objectPosition: 'center'}}
         />
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent opacity-60"></div>
+        {/* Gradient Overlay voor leesbaarheid */}
+        <div className="absolute inset-0 bg-black/40"></div>
       </div>
 
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden" style={{height: '100vh'}}>
-        <div className="absolute top-20 -right-32 w-96 h-96 bg-purple-600 rounded-full filter blur-3xl opacity-20 animate-pulse"></div>
-        <div className="absolute -bottom-32 left-1/4 w-80 h-80 bg-purple-700 rounded-full filter blur-3xl opacity-15" style={{animationDelay: '1s'}}></div>
-      </div>
-
-      {/* Content Container - Vereenvoudigd voor perfecte centering */}
-      <div className="relative z-10 w-full h-full flex items-center justify-center px-6 sm:px-8 lg:px-16">
-        <div className="flex flex-col items-center text-center space-y-6 sm:space-y-8 animate-fade-in lg:mt-80 max-w-4xl mx-auto">
+      {/* Content Container */}
+      <div className="relative z-10 w-full min-h-screen flex items-center justify-center px-6 sm:px-8 lg:px-16">
+        <div className="flex flex-col items-center text-center space-y-6 sm:space-y-8 animate-fade-in max-w-4xl mx-auto">
           {/* Main Title */}
           <div className="space-y-4">
             <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-tight tracking-tighter">
@@ -94,15 +88,8 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Mobile Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce z-20 lg:hidden">
-        <div className="w-6 h-10 border-2 border-purple-400 rounded-full flex items-start justify-center p-2">
-          <div className="w-1 h-3 bg-purple-400 rounded-full neon-glow"></div>
-        </div>
-      </div>
-
-      {/* Scroll Indicator Desktop */}
-      <div className="absolute bottom-12 right-12 hidden lg:block animate-bounce z-20">
+      {/* Scroll Indicator */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce z-20">
         <div className="flex flex-col items-center gap-2">
           <span className="text-sm text-purple-300 font-light">Scroll</span>
           <svg className="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
