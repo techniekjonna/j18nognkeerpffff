@@ -2,13 +2,13 @@ import { Music, Sparkles, Play } from 'lucide-react';
 
 export default function Hero() {
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden -mt-24 pb-0">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 w-full h-full min-h-screen">
+    <section className="relative w-full h-screen flex items-center justify-center overflow-hidden -mt-24">
+      {/* Background Image with Overlay - Gaat verder dan de section */}
+      <div className="absolute -inset-y-0 inset-x-0 w-full" style={{ height: '105vh', top: 0 }}>
         <img
           src="/TN-DJSet.jpg"
           alt="Jonna Rincon"
-          className="w-full h-full min-h-screen object-cover scale-110 lg:scale-125"
+          className="w-full h-full object-cover scale-110 lg:scale-125"
           style={{objectPosition: 'center 35%'}}
         />
         {/* Gradient Overlay */}
