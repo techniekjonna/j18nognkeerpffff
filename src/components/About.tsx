@@ -1,6 +1,6 @@
 export default function About() {
   return (
-    <section className="py-24 px-4 bg-black">
+    <section className="-mt-32 pt-56 px-4 bg-black relative z-10">
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="relative">
