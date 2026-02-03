@@ -18,14 +18,14 @@ export default function About() {
 
   return (
     <section id="about" className="py-32 px-4 bg-transparent relative min-h-screen flex items-center">
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        {/* Links - Foto Carousel (4 kolommen) */}
-        <div className="lg:col-span-4 relative">
+      <div className="max-w-[1600px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        {/* Links - Foto Carousel GROTER + MEER LINKS (5 kolommen, start bij rand) */}
+        <div className="lg:col-span-5 lg:col-start-1 relative -ml-8">
           <div className="relative rounded-2xl overflow-hidden neon-border shadow-2xl" style={{
             transform: 'rotateY(-5deg)',
             transformStyle: 'preserve-3d'
           }}>
-            {/* Images met Fade Transition */}
+            {/* Images met Fade Transition - GROTER */}
             {images.map((img, idx) => (
               <div
                 key={idx}
@@ -37,7 +37,7 @@ export default function About() {
                   src={img}
                   alt={`Jonna Rincon ${idx + 1}`}
                   className="w-full h-auto object-cover rounded-2xl"
-                  style={{ minHeight: '500px', maxHeight: '600px' }}
+                  style={{ minHeight: '600px', maxHeight: '700px' }}
                 />
               </div>
             ))}
@@ -83,13 +83,13 @@ export default function About() {
           </div>
         </div>
 
-        {/* Midden - Lege ruimte voor persoon in achtergrond (4 kolommen) */}
-        <div className="lg:col-span-4 hidden lg:block">
+        {/* Midden - Lege ruimte voor persoon in achtergrond (2 kolommen) */}
+        <div className="lg:col-span-2 hidden lg:block">
           {/* Lege ruimte - persoon in achtergrond is hier zichtbaar */}
         </div>
 
-        {/* Rechts - Tekst (4 kolommen) */}
-        <div className="lg:col-span-4 flex flex-col justify-center">
+        {/* Rechts - Tekst VEEL MEER RECHTS (5 kolommen, eindigt bij rand) */}
+        <div className="lg:col-span-5 lg:col-end-13 flex flex-col justify-center pr-8">
           <h2 className="text-5xl font-bold mb-6 neon-glow">About Jonna</h2>
           <div className="space-y-4 text-gray-300 text-base leading-relaxed">
             <p>
