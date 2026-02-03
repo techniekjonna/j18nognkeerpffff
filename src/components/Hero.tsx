@@ -22,8 +22,8 @@ export default function Hero() {
         <div className="absolute inset-0 bg-black/40"></div>
       </div>
 
-      {/* Content Container - Buttons in het midden */}
-      <div className="relative z-10 w-full min-h-screen flex items-center justify-center px-6">
+      {/* Content Container - Buttons iets onder het midden */}
+      <div className="relative z-10 w-full min-h-screen flex items-center justify-center px-6 pt-24">
         <div className="flex flex-col sm:flex-row gap-4 animate-fade-in">
           {/* Browse Beats Button - Transparant met witte gloed */}
           <a
