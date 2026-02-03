@@ -1,8 +1,9 @@
 export default function About() {
   return (
-    <section className="py-24 px-4 bg-gradient-to-b from-transparent via-black/30 to-black/60 backdrop-blur-sm">
+    <section id="about" className="py-24 px-4 bg-transparent">
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 items-center">
+          {/* Links - Foto */}
           <div className="relative">
             <div className="absolute -inset-4 bg-gradient-to-r from-purple-600 to-purple-900 rounded-2xl blur-2xl opacity-30"></div>
             <img
@@ -12,6 +13,7 @@ export default function About() {
             />
           </div>
 
+          {/* Rechts - Tekst */}
           <div>
             <h2 className="text-5xl font-bold mb-6 neon-glow">About Jonna</h2>
             <div className="space-y-4 text-gray-300 text-lg leading-relaxed">
