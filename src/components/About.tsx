@@ -18,14 +18,14 @@ export default function About() {
 
   return (
     <section id="about" className="py-32 px-4 bg-transparent relative min-h-screen flex items-center">
-      <div className="max-w-[1600px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-        {/* Links - Foto Carousel GROTER + MEER LINKS (5 kolommen, start bij rand) */}
-        <div className="lg:col-span-5 lg:col-start-1 relative -ml-8">
+      <div className="max-w-[1800px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-24 items-center">
+        {/* Links - Foto Carousel - FYSIEK NAAR LINKS */}
+        <div className="lg:col-span-5 lg:col-start-1 relative ml-0 lg:-ml-16">
           <div className="relative rounded-2xl overflow-hidden neon-border shadow-2xl" style={{
             transform: 'rotateY(-5deg)',
             transformStyle: 'preserve-3d'
           }}>
-            {/* Images met Fade Transition - GROTER */}
+            {/* Images met Fade Transition */}
             {images.map((img, idx) => (
               <div
                 key={idx}
@@ -83,13 +83,13 @@ export default function About() {
           </div>
         </div>
 
-        {/* Midden - Lege ruimte voor persoon in achtergrond (2 kolommen) */}
-        <div className="lg:col-span-2 hidden lg:block">
-          {/* Lege ruimte - persoon in achtergrond is hier zichtbaar */}
+        {/* Midden - Lege ruimte voor persoon (1 kolom) */}
+        <div className="lg:col-span-1 hidden lg:block">
+          {/* Persoon */}
         </div>
 
-        {/* Rechts - Tekst VEEL MEER RECHTS (5 kolommen, eindigt bij rand) */}
-        <div className="lg:col-span-5 lg:col-end-13 flex flex-col justify-center pr-8">
+        {/* Rechts - Tekst - FYSIEK NAAR RECHTS */}
+        <div className="lg:col-span-5 lg:col-end-13 flex flex-col justify-center ml-0 lg:ml-16">
           <h2 className="text-5xl font-bold mb-6 neon-glow">About Jonna</h2>
           <div className="space-y-4 text-gray-300 text-base leading-relaxed">
             <p>
