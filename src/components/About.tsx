@@ -1,6 +1,6 @@
 export default function About() {
   return (
-    <section className="-mt-32 pt-56 px-4 bg-black relative z-10">
+    <section className="py-24 px-4 bg-gradient-to-b from-transparent via-black/30 to-black/60 backdrop-blur-sm">
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="relative">
@@ -20,29 +20,19 @@ export default function About() {
               </p>
               <p>
                 Mostly known for his raw and authentic moombahton style in tracks or beats. But have in mind that this young man has much to offer. From modern rap beats to the dirty old classic hip hop beats, from warm and smooth r&b instrumentals to the world of EDM (electronic dance music) to studying to jonna's lo-fi instrumentals which he made on his trip on earth; 
-</p>
+              </p>
               <p>
               Born in Maastricht, The Netherlands & based in Tilburg he began making music when first made contact with any music instrument nearby. When he visited his nephews in Dominican Republic, he was shown FL Studio for the first time. When Jonna saw that it was possible to make a track with a PC, he made his first track immediately together with his oldest nephew and that's where the music production journey started. 
-</p>
+              </p>
               <p>
-10+ Years later and the stuff what he can do with a creative program like that is absolute crazy. From the most little things and the most weird noises....never-mind, Jonna Rincon is able to make something out of it... And you can hear that on songs like  and  which have been played on MTV and the Dutch Radio. Not there yet, but on the way. J18
-
-(J18=Jeighteen) (Jeighteen=his tag & clothing/brand & nickname)
+                10+ Years later and the stuff what he can do with a creative program like that is absolute crazy. From the most little things and the most weird noises....never-mind, Jonna Rincon is able to make something out of it... And you can hear that on songs like  and  which have been played on MTV and the Dutch Radio. Not there yet, but on the way. J18
+              </p>
+              <p className="text-sm text-gray-400 italic">
+                (J18=Jeighteen) (Jeighteen=his tag & clothing/brand & nickname)
               </p>
               <p className="text-purple-300 font-semibold">
                 Based in the Netherlands, working with artists worldwide.
               </p>
-            </div>
-
-            <div className="mt-8 grid grid-cols-2 gap-4">
-              <div className="glass rounded-xl p-6 neon-border-subtle">
-                <div className="text-3xl font-bold text-purple-400 mb-2">Studio Grade</div>
-                <div className="text-sm text-gray-400">Professional Quality</div>
-              </div>
-              <div className="glass rounded-xl p-6 neon-border-subtle">
-                <div className="text-3xl font-bold text-purple-400 mb-2">24/7</div>
-                <div className="text-sm text-gray-400">Beat Production</div>
-              </div>
             </div>
           </div>
         </div>
