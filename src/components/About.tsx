@@ -19,17 +19,14 @@ export default function About() {
   return (
     <section id="about" className="py-32 px-4 bg-transparent relative min-h-screen flex items-center">
       <div className="max-w-[2000px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-32 items-center">
-        {/* Links - Foto Carousel - VEEL MEER NAAR LINKS */}
-        <div className="lg:col-span-4 lg:col-start-1 relative ml-0 lg:-ml-32">
-          <div className="relative rounded-2xl overflow-hidden neon-border shadow-2xl" style={{
-            transform: 'rotateY(-5deg)',
-            transformStyle: 'preserve-3d'
-          }}>
+        {/* Links - Foto Carousel - GROTER, GEEN GLOW/ANIMATIE */}
+        <div className="lg:col-span-5 lg:col-start-1 relative ml-0 lg:-ml-32">
+          <div className="relative rounded-2xl overflow-hidden shadow-2xl">
             {/* Images met Fade Transition */}
             {images.map((img, idx) => (
               <div
                 key={idx}
-                className={`transition-all duration-500 ${
+                className={`transition-opacity duration-500 ${
                   idx === currentImage ? 'opacity-100' : 'opacity-0 absolute inset-0'
                 }`}
               >
@@ -37,32 +34,10 @@ export default function About() {
                   src={img}
                   alt={`Jonna Rincon ${idx + 1}`}
                   className="w-full h-auto object-cover rounded-2xl"
-                  style={{ minHeight: '600px', maxHeight: '700px' }}
+                  style={{ minHeight: '700px', maxHeight: '800px' }}
                 />
               </div>
             ))}
-
-            {/* Navigation Buttons - Rechts */}
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 flex flex-col gap-4">
-              <button
-                onClick={prevImage}
-                className="w-12 h-12 rounded-full bg-black/60 backdrop-blur-md border border-purple-500/30 flex items-center justify-center hover:bg-purple-600/80 hover:scale-110 transition-all"
-                aria-label="Previous image"
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-                </svg>
-              </button>
-              <button
-                onClick={nextImage}
-                className="w-12 h-12 rounded-full bg-black/60 backdrop-blur-md border border-purple-500/30 flex items-center justify-center hover:bg-purple-600/80 hover:scale-110 transition-all"
-                aria-label="Next image"
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-            </div>
 
             {/* Dots Indicator */}
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
@@ -77,18 +52,37 @@ export default function About() {
                 />
               ))}
             </div>
+          </div>
 
-            {/* Purple Glow Effect */}
-            <div className="absolute -inset-4 bg-gradient-to-r from-purple-600 to-purple-900 rounded-2xl blur-2xl opacity-30 -z-10"></div>
+          {/* Navigation Buttons - BUITEN HET KADER RECHTS */}
+          <div className="absolute -right-16 top-1/2 -translate-y-1/2 flex flex-col gap-4">
+            <button
+              onClick={prevImage}
+              className="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-purple-500/30 flex items-center justify-center hover:bg-purple-600/80 hover:scale-110 transition-all"
+              aria-label="Previous image"
+            >
+              <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+              </svg>
+            </button>
+            <button
+              onClick={nextImage}
+              className="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-purple-500/30 flex items-center justify-center hover:bg-purple-600/80 hover:scale-110 transition-all"
+              aria-label="Next image"
+            >
+              <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
           </div>
         </div>
 
-        {/* Midden - Lege ruimte voor persoon (4 kolommen) */}
-        <div className="lg:col-span-4 hidden lg:block">
+        {/* Midden - Lege ruimte voor persoon (3 kolommen) */}
+        <div className="lg:col-span-3 hidden lg:block">
           {/* Persoon */}
         </div>
 
-        {/* Rechts - Tekst - VEEL MEER NAAR RECHTS */}
+        {/* Rechts - Tekst */}
         <div className="lg:col-span-4 lg:col-end-13 flex flex-col justify-center ml-0 lg:ml-32">
           <h2 className="text-5xl font-bold mb-6 neon-glow">About Jonna</h2>
           <div className="space-y-4 text-gray-300 text-base leading-relaxed">
