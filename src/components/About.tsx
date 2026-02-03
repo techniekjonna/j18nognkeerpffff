@@ -1,6 +1,6 @@
 export default function About() {
   return (
-    <section id="about" className="py-32 px-4 bg-black/80 backdrop-blur-sm relative">
+    <section id="about" className="py-32 px-4 bg-transparent relative">
       <div className="max-w-6xl mx-auto ml-16">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Links - Foto */}
