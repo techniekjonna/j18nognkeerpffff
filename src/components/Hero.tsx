@@ -10,17 +10,16 @@ export default function Hero() {
 
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center -mt-24">
-      {/* Fullscreen Background Image - alleen voor Hero sectie */}
-      <div className="absolute inset-0 w-full h-screen">
+      {/* Fullscreen Background Image - FIXED zodat het altijd zichtbaar blijft */}
+      <div className="fixed inset-0 w-full h-screen -z-10">
         <img
           src="/DJ Screenshot 3-2-26.png"
           alt="Jonna Rincon"
           className="w-full h-full object-cover"
           style={{objectFit: 'cover', objectPosition: 'center'}}
         />
-        {/* Gradient Overlay voor leesbaarheid en overgang */}
+        {/* Gradient Overlay voor leesbaarheid */}
         <div className="absolute inset-0 bg-black/40"></div>
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-black"></div>
       </div>
 
       {/* Content Container */}
