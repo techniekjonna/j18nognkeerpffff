@@ -6,7 +6,7 @@ export default function Hero() {
       {/* Fullscreen Background Image - vult hele scherm */}
       <div className="fixed inset-0 w-full h-screen">
         <img
-          src="/DJ Screenshot 3-2-26.png"
+          src="/DJ Screenshot 3-2-2.png"
           alt="Jonna Rincon"
           className="w-full h-full object-cover"
           style={{objectFit: 'cover', objectPosition: 'center'}}
