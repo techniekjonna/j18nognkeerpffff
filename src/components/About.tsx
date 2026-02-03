@@ -13,10 +13,10 @@ export default function About() {
             />
           </div>
 
-          {/* Rechts - Tekst */}
-          <div>
-            <h2 className="text-5xl font-bold mb-6 neon-glow">About Jonna</h2>
-            <div className="space-y-4 text-gray-300 text-lg leading-relaxed">
+          {/* Rechts - Tekst - KLEINER zodat het past bij afbeelding */}
+          <div className="flex flex-col justify-center" style={{maxHeight: '600px'}}>
+            <h2 className="text-3xl font-bold mb-4 neon-glow">About Jonna</h2>
+            <div className="space-y-2 text-gray-300 text-sm leading-relaxed overflow-y-auto pr-2" style={{maxHeight: '500px'}}>
               <p>
                 Jonathan aka  is a human being with a creative mind which is described by many people as ''not from this world'' You may already recognize his J18 tag at the beginning and/or end of every track, or by the clock sound in his work.
               </p>
@@ -29,10 +29,10 @@ export default function About() {
               <p>
                 10+ Years later and the stuff what he can do with a creative program like that is absolute crazy. From the most little things and the most weird noises....never-mind, Jonna Rincon is able to make something out of it... And you can hear that on songs like  and  which have been played on MTV and the Dutch Radio. Not there yet, but on the way. J18
               </p>
-              <p className="text-sm text-gray-400 italic">
+              <p className="text-xs text-gray-400 italic">
                 (J18=Jeighteen) (Jeighteen=his tag & clothing/brand & nickname)
               </p>
-              <p className="text-purple-300 font-semibold">
+              <p className="text-purple-300 font-semibold text-sm">
                 Based in the Netherlands, working with artists worldwide.
               </p>
             </div>
