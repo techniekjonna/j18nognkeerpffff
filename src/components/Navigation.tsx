@@ -90,11 +90,12 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
 
           {/* Buttons - helemaal rechts: Profiel cirkel + Winkelmandje + Hamburger menu - 25% GROTER */}
           <div className="flex items-center gap-5">
-            {/* Profile Circle - altijd zichtbaar - 25% GROTER */}
+            {/* Profile Circle - altijd zichtbaar - 25% GROTER (60px) */}
             {user ? (
               <Link
                 to={getDashboardLink()}
-                className="w-15 h-15 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center text-white font-bold text-base hover:scale-110 transition-all duration-300 neon-border-subtle hover:neon-border"
+                className="rounded-full bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center text-white font-bold text-base hover:scale-110 transition-all duration-300 neon-border-subtle hover:neon-border"
+                style={{width: '60px', height: '60px'}}
                 title={user.displayName || user.email || 'Profile'}
               >
                 {getUserInitials()}
@@ -102,32 +103,35 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
             ) : (
               <button
                 onClick={handleAuthClick}
-                className="w-15 h-15 rounded-full glass flex items-center justify-center text-purple-400 hover:text-purple-300 hover:scale-110 transition-all duration-300 neon-border-subtle hover:neon-border"
+                className="rounded-full glass flex items-center justify-center text-purple-400 hover:text-purple-300 hover:scale-110 transition-all duration-300 neon-border-subtle hover:neon-border"
+                style={{width: '60px', height: '60px'}}
                 title="Login"
               >
                 <User className="w-7 h-7" />
               </button>
             )}
 
-            {/* Winkelmandje - 25% GROTER */}
+            {/* Winkelmandje - 25% GROTER (60px total met padding) */}
             {onCartClick && (
               <button
                 onClick={onCartClick}
-                className="relative p-4 glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110 active:scale-95 group/cart"
+                className="relative glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110 active:scale-95 group/cart"
+                style={{width: '60px', height: '60px', padding: '16px'}}
               >
                 <ShoppingCart className="w-7 h-7 group-hover/cart:animate-pulse" />
                 {cartItemCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-8 h-8 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-sm font-black neon-border-subtle animate-pulse">
+                  <span className="absolute -top-1 -right-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-sm font-black neon-border-subtle animate-pulse" style={{width: '32px', height: '32px'}}>
                     {cartItemCount}
                   </span>
                 )}
               </button>
             )}
 
-            {/* Hamburger menu - 25% GROTER */}
+            {/* Hamburger menu - 25% GROTER (60px) */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-4 glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110 active:scale-95"
+              className="glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110 active:scale-95 flex items-center justify-center"
+              style={{width: '60px', height: '60px'}}
             >
               {isMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
             </button>
