@@ -4,11 +4,23 @@ import { useState } from 'react';
 export default function Music() {
   const [currentPlaylist, setCurrentPlaylist] = useState(0);
   
-  // Playlists met embed URLs
+  // Playlists met embed URLs - nieuwe volgorde
   const spotifyPlaylists = [
     {
       name: 'This is Jonna Rincon',
       embedUrl: 'https://open.spotify.com/embed/playlist/37i9dQZF1DZ06evO3LPWh3?utm_source=generator'
+    },
+    {
+      name: 'Playlist 2',
+      embedUrl: 'https://open.spotify.com/embed/playlist/5SaEeqVSV9vyLUvqsrrfJ7?utm_source=generator&theme=0'
+    },
+    {
+      name: 'Playlist 3',
+      embedUrl: 'https://open.spotify.com/embed/playlist/7mIjrYgNeQxVw2lBBsEDjE?utm_source=generator&theme=0'
+    },
+    {
+      name: 'Playlist 4',
+      embedUrl: 'https://open.spotify.com/embed/playlist/5smfHiU4egb6uyHYzgmqdC?utm_source=generator'
     },
     {
       name: 'Top Tracks',
@@ -29,6 +41,7 @@ export default function Music() {
   return (
     <section id="music" className="py-24 px-4 bg-transparent">
       <div className="max-w-7xl mx-auto">
+        {/* Koptekst GECENTREERD */}
         <div className="text-center mb-16">
           <h2 className="text-6xl font-bold mb-4 neon-glow">Music</h2>
           <p className="text-xl text-gray-400">Stream my latest tracks on Spotify</p>
@@ -46,7 +59,7 @@ export default function Music() {
               </div>
             </div>
 
-            {/* Rechts - Playlist Switcher Bolletjes */}
+            {/* Rechts - Playlist Switcher Bolletjes (nu 5 bolletjes) */}
             <div className="flex gap-3">
               {spotifyPlaylists.map((playlist, index) => (
                 <button
@@ -99,9 +112,12 @@ export default function Music() {
 
         {/* Playlists */}
         <div className="glass rounded-2xl p-8 neon-border-subtle">
-          <div className="flex items-center gap-3 mb-8">
-            <ListMusic className="w-8 h-8 text-purple-400" />
-            <h3 className="text-3xl font-bold neon-glow">Playlists</h3>
+          {/* Koptekst GECENTREERD */}
+          <div className="text-center mb-8">
+            <div className="flex items-center justify-center gap-3 mb-2">
+              <ListMusic className="w-8 h-8 text-purple-400" />
+              <h3 className="text-3xl font-bold neon-glow">Playlists</h3>
+            </div>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
