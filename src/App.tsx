@@ -91,14 +91,14 @@ function App() {
         onCheckout={handleCheckout}
       />
 
-      {/* Scroll Indicator - Desktop LINKS, Mobile met animatie */}
+      {/* Scroll Indicator - Desktop LINKS met bounce, Mobile met opacity animatie */}
       {currentSection < sections.length - 1 && (
         <>
-          {/* DESKTOP - Altijd linksonder, geen animatie */}
+          {/* DESKTOP - Altijd linksonder met BOUNCE */}
           <div className="hidden md:block fixed bottom-8 left-8 z-50">
             <button
               onClick={scrollToNext}
-              className="cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300"
+              className="animate-bounce cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300"
               aria-label="Scroll to next section"
             >
               <div className="flex flex-col items-center gap-2">
@@ -110,7 +110,7 @@ function App() {
             </button>
           </div>
 
-          {/* MOBILE - Midden (bounce) → Linksonder (geen bounce) */}
+          {/* MOBILE - Midden (bounce) → Linksonder (geen bounce) MET opacity fade */}
           {/* Positie 1: Midden met bounce - fade out */}
           <div className={`md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-50 transition-opacity duration-500 ${
             currentSection === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'
