@@ -91,11 +91,28 @@ function App() {
         onCheckout={handleCheckout}
       />
 
-      {/* Persistent Scroll Indicator - met opacity fade animatie */}
+      {/* Scroll Indicator - Desktop LINKS, Mobile met animatie */}
       {currentSection < sections.length - 1 && (
         <>
-          {/* Oude positie (midden) - fade out */}
-          <div className={`fixed bottom-8 left-1/2 -translate-x-1/2 z-50 transition-opacity duration-500 ${
+          {/* DESKTOP - Altijd linksonder, geen animatie */}
+          <div className="hidden md:block fixed bottom-8 left-8 z-50">
+            <button
+              onClick={scrollToNext}
+              className="cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300"
+              aria-label="Scroll to next section"
+            >
+              <div className="flex flex-col items-center gap-2">
+                <span className="text-sm text-purple-300 font-light">Scroll</span>
+                <svg className="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </div>
+            </button>
+          </div>
+
+          {/* MOBILE - Midden (bounce) → Linksonder (geen bounce) */}
+          {/* Positie 1: Midden met bounce - fade out */}
+          <div className={`md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-50 transition-opacity duration-500 ${
             currentSection === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}>
             <button
@@ -112,8 +129,8 @@ function App() {
             </button>
           </div>
 
-          {/* Nieuwe positie (linksonder) - fade in */}
-          <div className={`fixed bottom-8 left-8 z-50 transition-opacity duration-500 ${
+          {/* Positie 2: Linksonder zonder bounce - fade in */}
+          <div className={`md:hidden fixed bottom-8 left-8 z-50 transition-opacity duration-500 ${
             currentSection > 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}>
             <button
