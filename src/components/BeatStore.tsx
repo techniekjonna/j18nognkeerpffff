@@ -177,7 +177,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
                   <div className="col-span-5 flex items-center gap-4">
                     <div className="relative w-16 h-16 flex-shrink-0">
                       <img
-                        src={beat.cover_url}
+                        src={beat.artwork_url}
                         alt={beat.title}
                         className="w-full h-full object-cover rounded-lg"
                       />
@@ -233,7 +233,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
                 {/* Compact Cover */}
                 <div className="relative aspect-square">
                   <img
-                    src={beat.cover_url}
+                    src={beat.artwork_url}
                     alt={beat.title}
                     className="w-full h-full object-cover"
                   />
