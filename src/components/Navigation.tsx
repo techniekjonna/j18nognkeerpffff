@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingCart, Menu, X, User } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -12,8 +12,18 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
+  const [scrolled, setScrolled] = useState(false);
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
+
+  // Detect scroll voor logo animatie
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleSignOut = async () => {
     try {
@@ -39,7 +49,6 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
     }
   };
 
-  // Get user initials for avatar
   const getUserInitials = () => {
     if (user?.displayName) {
       return user.displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
@@ -67,19 +76,39 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
     <nav className="fixed top-0 left-0 right-0 z-30">
       <div className="w-full pl-4 pr-4 py-5">
         <div className="flex items-center justify-between">
-          {/* Logo tekst - LINKSBOVEN */}
-          <Link to="/" className="flex flex-col items-start group">
-            <span className="text-3xl font-black text-white leading-none">
-              JONNA RINCON
-            </span>
-            <span className="text-xs text-purple-400 tracking-wide mt-1">
-              Producer • DJ • Audio Engineer
-            </span>
-          </Link>
+          {/* Logo - met opacity fade animatie: midden → links */}
+          
+          {/* Oude positie (MIDDEN) - fade out bij scroll */}
+          <div className={`absolute left-1/2 -translate-x-1/2 transition-opacity duration-500 ${
+            scrolled ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}>
+            <Link to="/" className="flex flex-col items-center group">
+              <span className="text-3xl font-black text-white leading-none">
+                JONNA RINCON
+              </span>
+              <span className="text-xs text-purple-400 tracking-wide mt-1 text-center">
+                Producer • DJ • Audio Engineer
+              </span>
+            </Link>
+          </div>
 
-          {/* Buttons - helemaal rechts: Profiel cirkel + Winkelmandje + Hamburger menu - 25% GROTER */}
+          {/* Nieuwe positie (LINKS) - fade in bij scroll */}
+          <div className={`transition-opacity duration-500 ${
+            scrolled ? 'opacity-100' : 'opacity-0'
+          }`}>
+            <Link to="/" className="flex flex-col items-center group">
+              <span className="text-3xl font-black text-white leading-none">
+                JONNA RINCON
+              </span>
+              <span className="text-xs text-purple-400 tracking-wide mt-1 text-center">
+                Producer • DJ • Audio Engineer
+              </span>
+            </Link>
+          </div>
+
+          {/* Buttons - helemaal rechts */}
           <div className="flex items-center gap-5">
-            {/* Profile Circle - altijd zichtbaar - 25% GROTER (60px) */}
+            {/* Profile Circle */}
             {user ? (
               <Link
                 to={getDashboardLink()}
@@ -100,7 +129,7 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
               </button>
             )}
 
-            {/* Winkelmandje - 25% GROTER (60px total met padding) */}
+            {/* Winkelmandje */}
             {onCartClick && (
               <button
                 onClick={onCartClick}
@@ -116,7 +145,7 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
               </button>
             )}
 
-            {/* Hamburger menu - 25% GROTER (60px) */}
+            {/* Hamburger menu */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110 active:scale-95 flex items-center justify-center"
@@ -127,20 +156,17 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
           </div>
         </div>
 
-        {/* Auth Modal - Login/Signup Pop-up */}
+        {/* Auth Modal */}
         {isAuthModalOpen && (
           <>
-            {/* Overlay - Lichter met meer blur - Subtiele fade */}
             <div 
               className="fixed inset-0 bg-black/30 backdrop-blur-xl z-[120] animate-fade-in"
               onClick={() => setIsAuthModalOpen(false)}
             ></div>
             
-            {/* Auth Modal - Subtiele scale animatie */}
             <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 pointer-events-none">
               <div className="pointer-events-auto bg-black/80 backdrop-blur-xl border-2 border-purple-500/30 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-scale-in">
                 <div className="p-8">
-                  {/* Close Button */}
                   <button
                     onClick={() => setIsAuthModalOpen(false)}
                     className="absolute top-6 right-6 p-2 glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110 hover:rotate-90"
@@ -148,12 +174,10 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                     <X className="w-5 h-5 text-white" />
                   </button>
 
-                  {/* Title */}
                   <h2 className="text-4xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-8">
                     {authMode === 'login' ? 'Welcome Back' : 'Create Account'}
                   </h2>
 
-                  {/* Form */}
                   <form className="flex flex-col gap-5">
                     {authMode === 'signup' && (
                       <div>
@@ -206,7 +230,6 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                     </button>
                   </form>
 
-                  {/* Toggle Auth Mode */}
                   <div className="mt-6 text-center">
                     <p className="text-gray-400 text-sm">
                       {authMode === 'login' ? (
@@ -238,22 +261,19 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
           </>
         )}
 
-        {/* Menu - Desktop: Centraal pop-up, Mobile: dropdown van boven */}
+        {/* Menu - Desktop & Mobile */}
         {isMenuOpen && (
           <>
-            {/* Desktop Menu - Centraal Pop-up */}
+            {/* Desktop Menu */}
             <div className="hidden md:block">
-              {/* Overlay - Lichter met meer blur */}
               <div 
                 className="fixed inset-0 bg-black/30 backdrop-blur-xl z-[100] animate-fade-in"
                 onClick={() => setIsMenuOpen(false)}
               ></div>
               
-              {/* Centraal Pop-up Menu - Subtiele animatie */}
               <div className="fixed inset-0 z-[110] flex items-center justify-center p-8 pointer-events-none">
                 <div className="pointer-events-auto bg-black/80 backdrop-blur-xl border-2 border-purple-500/30 rounded-3xl shadow-2xl max-w-5xl w-full overflow-hidden animate-scale-in">
                   <div className="grid grid-cols-2 min-h-[600px]">
-                    {/* Linkerkant - Afbeelding */}
                     <div className="relative overflow-hidden bg-gradient-to-br from-purple-900/30 to-black">
                       <img 
                         src="/menu-artist-image.png" 
@@ -264,13 +284,10 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                           filter: 'brightness(0.9) contrast(1.1)'
                         }}
                       />
-                      {/* Gradient overlay voor betere tekst leesbaarheid */}
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-black/40"></div>
                     </div>
 
-                    {/* Rechterkant - Menu Items */}
                     <div className="flex flex-col p-12 justify-center">
-                      {/* Close Button */}
                       <button
                         onClick={() => setIsMenuOpen(false)}
                         className="absolute top-8 right-8 p-3 glass rounded-full neon-border-subtle hover:neon-border transition-all hover:scale-110 hover:rotate-90"
@@ -278,7 +295,6 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                         <X className="w-6 h-6 text-white" />
                       </button>
 
-                      {/* Menu Items */}
                       <div className="flex flex-col gap-6">
                         <Link
                           to="/"
@@ -327,7 +343,6 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                         )}
                       </div>
 
-                      {/* Footer */}
                       <div className="mt-auto pt-8">
                         <p className="text-sm text-gray-500">
                           © 2025 Jonna Rincon
@@ -339,18 +354,15 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
               </div>
             </div>
 
-            {/* Mobile Menu - Ook centraal pop-up */}
+            {/* Mobile Menu */}
             <div className="md:hidden">
-              {/* Overlay - Lichter met meer blur */}
               <div 
                 className="fixed inset-0 bg-black/25 backdrop-blur-xl z-[100] animate-fade-in"
                 onClick={() => setIsMenuOpen(false)}
               ></div>
               
-              {/* Centraal Pop-up Menu - Mobile versie - Subtiele animatie */}
               <div className="fixed inset-0 z-[110] flex items-center justify-center pointer-events-none">
                 <div className="pointer-events-auto bg-black/90 backdrop-blur-2xl border border-purple-500/20 rounded-2xl shadow-2xl w-[92%] max-w-lg max-h-[85vh] overflow-hidden flex flex-col animate-scale-in">
-                  {/* Bovenkant - Grotere Hero Afbeelding */}
                   <div className="relative overflow-hidden bg-gradient-to-br from-purple-900/20 to-black flex-shrink-0" style={{height: '45vh'}}>
                     <img 
                       src="/menu-artist-image.png" 
@@ -361,10 +373,8 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                         filter: 'brightness(0.85) contrast(1.15) saturate(1.1)'
                       }}
                     />
-                    {/* Subtiele gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/80"></div>
                     
-                    {/* Close Button - minimalistisch */}
                     <button
                       onClick={() => setIsMenuOpen(false)}
                       className="absolute top-5 right-5 w-10 h-10 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-md border border-white/10 hover:bg-black/60 hover:border-white/20 transition-all"
@@ -373,9 +383,7 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                     </button>
                   </div>
 
-                  {/* Onderkant - Menu Items - Gecentreerd en Strak */}
                   <div className="flex-1 flex flex-col justify-center px-10 py-8 overflow-y-auto">
-                    {/* Menu Items - Gecentreerd */}
                     <div className="flex flex-col items-center gap-6 text-center">
                       <Link
                         to="/"
@@ -425,7 +433,6 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                     </div>
                   </div>
 
-                  {/* Footer - Minimaal */}
                   <div className="flex-shrink-0 py-5 border-t border-white/5">
                     <p className="text-xs text-gray-500 text-center font-medium tracking-wide">
                       © 2025 JONNA RINCON
