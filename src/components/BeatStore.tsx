@@ -210,7 +210,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
           </div>
         ) : (
           /* GRID VIEW - Original Cards */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {filteredBeats.map((beat) => (
               <BeatCard key={beat.id} beat={beat} onAddToCart={onAddToCart} />
             ))}
