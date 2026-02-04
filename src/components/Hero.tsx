@@ -10,12 +10,30 @@ export default function Hero() {
       const scrollPosition = window.scrollY;
       const windowHeight = window.innerHeight;
       
-      // Start direct bij scrollen, groeit naar 80% opacity bij About sectie
-      const scrollProgress = scrollPosition / windowHeight;
-      const opacity = Math.min(0.1 + (scrollProgress * 0.7), 0.8);
+      const scrollPercent = (scrollPosition / windowHeight) * 100;
       
-      // Blur effect: 0px tot 8px blur bij 100% scroll
-      const blur = Math.min(scrollProgress * 8, 8);
+      // AGRESSIEVE opacity curve - direct zichtbaar
+      let opacity = 0;
+      if (scrollPercent >= 0 && scrollPercent < 10) {
+        opacity = (scrollPercent / 10) * 0.3; // 0% -> 10% = 0 -> 0.3
+      } else if (scrollPercent >= 10 && scrollPercent < 20) {
+        opacity = 0.3 + ((scrollPercent - 10) / 10) * 0.1; // 10% -> 20% = 0.3 -> 0.4
+      } else if (scrollPercent >= 20 && scrollPercent < 30) {
+        opacity = 0.4 + ((scrollPercent - 20) / 10) * 0.1; // 20% -> 30% = 0.4 -> 0.5
+      } else if (scrollPercent >= 30 && scrollPercent < 40) {
+        opacity = 0.5 + ((scrollPercent - 30) / 10) * 0.1; // 30% -> 40% = 0.5 -> 0.6
+      } else if (scrollPercent >= 40 && scrollPercent < 50) {
+        opacity = 0.6 + ((scrollPercent - 40) / 10) * 0.1; // 40% -> 50% = 0.6 -> 0.7
+      } else if (scrollPercent >= 50 && scrollPercent < 60) {
+        opacity = 0.7 + ((scrollPercent - 50) / 10) * 0.05; // 50% -> 60% = 0.7 -> 0.75
+      } else if (scrollPercent >= 60 && scrollPercent < 70) {
+        opacity = 0.75 + ((scrollPercent - 60) / 10) * 0.05; // 60% -> 70% = 0.75 -> 0.8
+      } else if (scrollPercent >= 70) {
+        opacity = 0.8; // 70%+ = 0.8 max
+      }
+      
+      // Blur: 0px tot 10px bij 100% scroll
+      const blur = Math.min((scrollPosition / windowHeight) * 10, 10);
       
       setScrollOpacity(opacity);
       setScrollBlur(blur);
