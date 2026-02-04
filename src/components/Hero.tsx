@@ -47,8 +47,12 @@ export default function Hero() {
         <img
           src="/TN-DJSet.jpg"
           alt="Jonna Rincon"
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-center lg:object-right"
         />
+        
+        {/* ORIGINELE Gradient Overlays */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent opacity-60"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40"></div>
         
         {/* Dynamische Overlay - wordt donkerder + blurred bij scrollen */}
         <div 

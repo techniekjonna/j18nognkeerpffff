@@ -551,27 +551,29 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
           </div>
         )}
 
-        {/* Pagination - SIMPEL: Terug | Nummer | Volgende */}
+        {/* Pagination - Pijlen + Nummer */}
         {filteredBeats.length > BEATS_PER_PAGE && (
-          <div className="mt-8 flex items-center justify-center gap-6">
+          <div className="mt-8 flex items-center justify-center gap-4">
             <button
               onClick={goToPrevPage}
               disabled={currentPage === 0}
-              className="px-6 py-3 glass rounded-xl hover:bg-purple-600/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed font-semibold"
+              className="p-3 glass rounded-xl hover:bg-purple-600/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+              title="Previous page"
             >
-              Terug
+              <ChevronLeft className="w-6 h-6" />
             </button>
             
-            <span className="text-2xl font-bold text-purple-400">
+            <span className="text-2xl font-bold text-purple-400 px-4 min-w-[50px] text-center">
               {currentPage + 1}
             </span>
 
             <button
               onClick={goToNextPage}
               disabled={currentPage >= totalPages - 1}
-              className="px-6 py-3 glass rounded-xl hover:bg-purple-600/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed font-semibold"
+              className="p-3 glass rounded-xl hover:bg-purple-600/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+              title="Next page"
             >
-              Volgende
+              <ChevronRight className="w-6 h-6" />
             </button>
           </div>
         )}
