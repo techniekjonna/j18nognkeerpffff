@@ -90,9 +90,13 @@ function App() {
         onCheckout={handleCheckout}
       />
 
-      {/* Persistent Scroll Indicator */}
+      {/* Persistent Scroll Indicator - verplaatst naar linksonder na eerste klik */}
       {currentSection < sections.length - 1 && (
-        <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50">
+        <div className={`fixed z-50 transition-all duration-300 ${
+          currentSection === 0 
+            ? 'bottom-8 left-1/2 -translate-x-1/2' 
+            : 'bottom-8 left-8'
+        }`}>
           <button
             onClick={scrollToNext}
             className="animate-bounce cursor-pointer hover:scale-110 transition-transform focus:outline-none bg-black/40 backdrop-blur-md px-4 py-3 rounded-full border border-purple-500/30 hover:border-purple-400"

@@ -18,8 +18,9 @@ export default function Hero() {
           className="w-full h-full object-cover"
           style={{objectFit: 'cover', objectPosition: 'center'}}
         />
-        {/* Gradient Overlay voor leesbaarheid */}
-        <div className="absolute inset-0 bg-black/40"></div>
+        {/* Gradient Overlay voor leesbaarheid - STERKER */}
+        <div className="absolute inset-0 bg-black/50"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40"></div>
       </div>
 
       {/* Content Container - Buttons iets onder het midden */}

@@ -19,8 +19,8 @@ export default function About() {
   return (
     <section id="about" className="py-32 px-4 bg-transparent relative min-h-screen flex items-center">
       <div className="max-w-[2000px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-32 items-center">
-        {/* Links - Foto Carousel - GROTER, GEEN GLOW/ANIMATIE */}
-        <div className="lg:col-span-5 lg:col-start-1 relative ml-0 lg:-ml-32">
+        {/* Links - Foto Carousel - NOG MEER NAAR LINKS */}
+        <div className="lg:col-span-5 lg:col-start-1 relative ml-0 lg:-ml-48">
           <div className="relative rounded-2xl overflow-hidden shadow-2xl">
             {/* Images met Fade Transition */}
             {images.map((img, idx) => (
@@ -82,8 +82,8 @@ export default function About() {
           {/* Persoon */}
         </div>
 
-        {/* Rechts - Tekst */}
-        <div className="lg:col-span-4 lg:col-end-13 flex flex-col justify-center ml-0 lg:ml-32">
+        {/* Rechts - Tekst - NOG MEER NAAR RECHTS */}
+        <div className="lg:col-span-4 lg:col-end-13 flex flex-col justify-center ml-0 lg:ml-48">
           <h2 className="text-5xl font-bold mb-6 neon-glow">About Jonna</h2>
           <div className="space-y-4 text-gray-300 text-base leading-relaxed">
             <p>
