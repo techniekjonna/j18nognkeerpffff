@@ -49,16 +49,16 @@ export default function Hero() {
       {/* Content Container - Buttons iets onder het midden */}
       <div className="relative z-10 w-full min-h-screen flex items-center justify-center px-6 pt-24">
         <div className="flex flex-col sm:flex-row gap-4 animate-fade-in">
-          {/* Browse Beats Button - Paarse gradient */}
+          {/* Browse Beats Button - Transparant met paarse omlijning */}
           <a
             href="#beats"
-            className="group relative px-10 py-5 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 rounded-xl font-bold text-xl transition-all duration-300 hover:scale-105 active:scale-95 shadow-2xl hover:shadow-purple-500/50 flex items-center justify-center gap-3 min-w-[220px]"
+            className="group relative px-10 py-5 backdrop-blur-md bg-purple-900/20 border-2 border-purple-500/50 rounded-xl font-bold text-xl transition-all duration-300 hover:border-purple-400 hover:bg-purple-600/30 hover:scale-105 active:scale-95 flex items-center justify-center gap-3 min-w-[220px]"
           >
             <Play className="w-6 h-6" fill="currentColor" />
             <span>Browse Beats</span>
           </a>
 
-          {/* Listen Now Button - Paarse border */}
+          {/* Listen Now Button - Transparant met paarse omlijning */}
           <a
             href="#music"
             className="group relative px-10 py-5 backdrop-blur-md bg-purple-900/20 border-2 border-purple-500/50 rounded-xl font-bold text-xl transition-all duration-300 hover:border-purple-400 hover:bg-purple-600/30 hover:scale-105 active:scale-95 flex items-center justify-center gap-3 min-w-[220px]"

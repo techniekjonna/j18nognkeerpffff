@@ -92,7 +92,7 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
             ) : (
               <button
                 onClick={handleAuthClick}
-                className="rounded-full glass flex items-center justify-center text-purple-400 hover:text-purple-300 hover:scale-110 transition-all duration-300 neon-border-subtle hover:neon-border"
+                className="rounded-full glass flex items-center justify-center text-white hover:text-gray-200 hover:scale-110 transition-all duration-300 neon-border-subtle hover:neon-border"
                 style={{width: '60px', height: '60px'}}
                 title="Login"
               >
