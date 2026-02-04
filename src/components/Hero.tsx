@@ -1,6 +1,23 @@
 import { Music, Sparkles, Play } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 export default function Hero() {
+  const [scrollOpacity, setScrollOpacity] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      const windowHeight = window.innerHeight;
+      
+      // Bereken opacity van 0 tot 0.5 gebaseerd op scroll (eerste viewport)
+      const opacity = Math.min((scrollPosition / windowHeight) * 0.6, 0.6);
+      setScrollOpacity(opacity);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const scrollToNextSection = () => {
     const aboutSection = document.getElementById('about');
     if (aboutSection) {
@@ -18,9 +35,15 @@ export default function Hero() {
           className="w-full h-full object-cover"
           style={{objectFit: 'cover', objectPosition: 'center'}}
         />
-        {/* Gradient Overlay voor leesbaarheid - STERKER */}
-        <div className="absolute inset-0 bg-black/50"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40"></div>
+        {/* Dynamische Overlay - wordt donkerder bij scrollen */}
+        <div 
+          className="absolute inset-0 bg-black transition-opacity duration-300"
+          style={{ opacity: scrollOpacity }}
+        ></div>
+        <div 
+          className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40 transition-opacity duration-300"
+          style={{ opacity: scrollOpacity }}
+        ></div>
       </div>
 
       {/* Content Container - Buttons iets onder het midden */}
