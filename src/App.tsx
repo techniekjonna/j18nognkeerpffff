@@ -99,7 +99,7 @@ function App() {
         }`}>
           <button
             onClick={scrollToNext}
-            className="animate-bounce cursor-pointer hover:scale-110 transition-transform focus:outline-none bg-black/40 backdrop-blur-md px-4 py-3 rounded-full border border-purple-500/30 hover:border-purple-400"
+            className="animate-bounce cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300"
             aria-label="Scroll to next section"
           >
             <div className="flex flex-col items-center gap-2">
