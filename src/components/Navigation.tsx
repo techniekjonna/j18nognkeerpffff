@@ -497,7 +497,7 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                             Sign Up
                           </Link>
                           
-                          {/* A2: Dn't have an account tekst - mobile */}
+                          {/* A2: Don't have an account tekst - mobile */}
                           <div className="mt-2">
                             <p className="text-gray-400 text-sm">
                               Don't have an account?{' '}
