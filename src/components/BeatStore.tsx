@@ -1,18 +1,183 @@
 import { useState, useEffect } from 'react';
 import { Search, Filter, Grid3x3, List, Play, Pause, ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Beat } from '../lib/types';
-import { database } from '../lib/database';
+
+interface Beat {
+  id: string;
+  title: string;
+  artist: string;
+  bpm: number;
+  key: string;
+  genre: string;
+  price: number;
+  audio_url: string;
+  artwork_url: string;
+  tags: string[];
+  license_basic: boolean;
+  license_premium: boolean;
+  license_exclusive: boolean;
+  featured: boolean;
+  created_at: string;
+  updated_at: string;
+}
 
 interface BeatStoreProps {
   onAddToCart: (beat: Beat, license: 'basic' | 'premium' | 'exclusive') => void;
 }
 
+// MOCK DATA - DIRECT IN COMPONENT
+const MOCK_BEATS: Beat[] = [
+  {
+    id: '1',
+    title: 'Midnight Dreams',
+    artist: 'Jonna Rincon',
+    bpm: 140,
+    key: 'Am',
+    genre: 'Trap',
+    price: 29.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+    artwork_url: 'https://images.pexels.com/photos/114820/pexels-photo-114820.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['dark', 'trap', 'atmospheric'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: true,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '2',
+    title: 'Purple Haze',
+    artist: 'Jonna Rincon',
+    bpm: 128,
+    key: 'Gm',
+    genre: 'Hip Hop',
+    price: 39.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['chill', 'smooth', 'purple'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: true,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '3',
+    title: 'Neon Nights',
+    artist: 'Jonna Rincon',
+    bpm: 150,
+    key: 'F#m',
+    genre: 'Drill',
+    price: 49.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['hard', 'drill', 'uk'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '4',
+    title: 'Studio Sessions',
+    artist: 'Jonna Rincon',
+    bpm: 90,
+    key: 'Dm',
+    genre: 'R&B',
+    price: 35.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1933900/pexels-photo-1933900.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['smooth', 'rnb', 'melodic'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '5',
+    title: 'Bassline Theory',
+    artist: 'Jonna Rincon',
+    bpm: 174,
+    key: 'Em',
+    genre: 'Drum & Bass',
+    price: 45.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['dnb', 'liquid', 'fast'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '6',
+    title: 'Lost in Tokyo',
+    artist: 'Jonna Rincon',
+    bpm: 120,
+    key: 'Cm',
+    genre: 'Lo-Fi',
+    price: 25.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1123262/pexels-photo-1123262.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['lofi', 'chill', 'study'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: true,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '7',
+    title: 'Urban Jungle',
+    artist: 'Jonna Rincon',
+    bpm: 135,
+    key: 'Bm',
+    genre: 'Trap',
+    price: 32.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1729951/pexels-photo-1729951.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['urban', 'street', 'hard'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '8',
+    title: 'Skyline Dreams',
+    artist: 'Jonna Rincon',
+    bpm: 110,
+    key: 'E',
+    genre: 'R&B',
+    price: 38.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1089440/pexels-photo-1089440.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['smooth', 'melodic', 'romantic'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+];
+
 export default function BeatStore({ onAddToCart }: BeatStoreProps) {
-  const [beats, setBeats] = useState<Beat[]>([]);
-  const [filteredBeats, setFilteredBeats] = useState<Beat[]>([]);
+  const [beats] = useState<Beat[]>(MOCK_BEATS);
+  const [filteredBeats, setFilteredBeats] = useState<Beat[]>(MOCK_BEATS);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('All');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
@@ -20,59 +185,31 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
   const BEATS_PER_PAGE = 8;
 
   useEffect(() => {
-    loadBeats();
-  }, []);
+    filterBeats();
+  }, [searchTerm, selectedGenre]);
 
-  useEffect(() => {
-    const applyFilters = async () => {
-      await filterBeats();
-      setCurrentPage(0);
-    };
-    applyFilters();
-  }, [searchTerm, selectedGenre, beats]);
-
-  const loadBeats = async () => {
-    try {
-      const data = await database.beats.getAll();
-      const sortedData = data.sort((a, b) => {
-        if (a.featured && !b.featured) return -1;
-        if (!a.featured && b.featured) return 1;
-        return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
-      });
-      
-      setBeats(sortedData);
-      setFilteredBeats(sortedData);
-    } catch (error) {
-      console.error('Error loading beats:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const filterBeats = async () => {
+  const filterBeats = () => {
     let filtered = [...beats];
 
     if (searchTerm) {
-      filtered = await database.beats.search(searchTerm);
+      const term = searchTerm.toLowerCase();
+      filtered = filtered.filter(beat => 
+        beat.title.toLowerCase().includes(term) ||
+        beat.genre.toLowerCase().includes(term) ||
+        beat.tags.some(tag => tag.toLowerCase().includes(term))
+      );
     }
 
     if (selectedGenre !== 'All') {
-      filtered = await database.beats.getByGenre(selectedGenre);
-      
-      if (searchTerm) {
-        const searchResults = await database.beats.search(searchTerm);
-        filtered = filtered.filter(beat => 
-          searchResults.some(searchBeat => searchBeat.id === beat.id)
-        );
-      }
+      filtered = filtered.filter(beat => beat.genre === selectedGenre);
     }
 
     setFilteredBeats(filtered);
+    setCurrentPage(0);
   };
 
-  const genres = ['All', ...database.utils.getGenres()];
+  const genres = ['All', ...Array.from(new Set(beats.map(b => b.genre)))];
 
-  // Pagination
   const totalPages = Math.ceil(filteredBeats.length / BEATS_PER_PAGE);
   const currentBeats = filteredBeats.slice(
     currentPage * BEATS_PER_PAGE,
@@ -99,7 +236,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
           <p className="text-xl text-gray-400">Premium beats ready for your next hit</p>
         </div>
 
-        {/* Search Bar + Filters + View Toggle */}
+        {/* Search + Filters */}
         <div className="mb-8 grid grid-cols-12 gap-3 items-center">
           <div className="col-span-6 relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-purple-400" />
@@ -135,7 +272,6 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
                   ? 'bg-purple-600 text-white neon-border'
                   : 'glass text-gray-400 hover:text-white'
               }`}
-              title="List View"
             >
               <List className="w-5 h-5 mx-auto" />
             </button>
@@ -146,7 +282,6 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
                   ? 'bg-purple-600 text-white neon-border'
                   : 'glass text-gray-400 hover:text-white'
               }`}
-              title="Grid View"
             >
               <Grid3x3 className="w-5 h-5 mx-auto" />
             </button>
@@ -159,10 +294,9 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
           </div>
         ) : filteredBeats.length === 0 ? (
           <div className="text-center flex-1 flex items-center justify-center">
-            <p className="text-2xl text-gray-400">No beats found matching your criteria</p>
+            <p className="text-2xl text-gray-400">No beats found</p>
           </div>
         ) : viewMode === 'list' ? (
-          /* LIST VIEW - Max 8 beats */
           <div className="space-y-2 flex-1">
             {currentBeats.map((beat, index) => (
               <div
@@ -213,7 +347,6 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
                     <button
                       onClick={() => onAddToCart(beat, 'basic')}
                       className="p-2 bg-purple-600 hover:bg-purple-700 rounded-full transition-all hover:scale-110"
-                      title="Add to cart"
                     >
                       <ShoppingCart className="w-5 h-5" />
                     </button>
@@ -223,14 +356,12 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             ))}
           </div>
         ) : (
-          /* GRID VIEW - COMPACT: 5-6 kolommen, 2 rijen (max 8 beats) */
           <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 flex-1">
             {currentBeats.map((beat) => (
               <div
                 key={beat.id}
                 className="glass rounded-lg overflow-hidden hover:scale-[1.02] transition-all group flex flex-col h-full"
               >
-                {/* Compact Cover */}
                 <div className="relative aspect-square">
                   <img
                     src={beat.artwork_url}
@@ -254,7 +385,6 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
                   )}
                 </div>
 
-                {/* Compact Info */}
                 <div className="p-2 flex-1 flex flex-col">
                   <h3 className="text-sm font-bold mb-1 truncate">{beat.title}</h3>
                   <p className="text-xs text-gray-400 mb-2">{beat.genre}</p>
@@ -276,14 +406,13 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
           </div>
         )}
 
-        {/* Pagination Controls */}
+        {/* Pagination */}
         {filteredBeats.length > BEATS_PER_PAGE && (
           <div className="mt-8 flex items-center justify-center gap-4">
             <button
               onClick={goToPrevPage}
               disabled={currentPage === 0}
               className="p-3 glass rounded-full hover:bg-purple-600/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-              title="Previous page"
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
@@ -296,7 +425,6 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
               onClick={goToNextPage}
               disabled={currentPage >= totalPages - 1}
               className="p-3 glass rounded-full hover:bg-purple-600/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-              title="Next page"
             >
               <ChevronRight className="w-6 h-6" />
             </button>
