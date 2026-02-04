@@ -45,7 +45,7 @@ export default function Hero() {
       {/* Background Image */}
       <div className="absolute inset-0 w-full h-full">
         <img
-          src="/TN-DJSet.jpg"
+          src="/DJ Screenshot 3-2-26.png"
           alt="Jonna Rincon"
           className="w-full h-full object-cover object-center lg:object-right"
         />
