@@ -170,6 +170,150 @@ const MOCK_BEATS: Beat[] = [
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
   },
+  {
+    id: '9',
+    title: 'Digital Waves',
+    artist: 'Jonna Rincon',
+    bpm: 145,
+    key: 'A#m',
+    genre: 'Trap',
+    price: 42.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1047442/pexels-photo-1047442.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['digital', 'futuristic', 'bass'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '10',
+    title: 'Moonlight Vibes',
+    artist: 'Jonna Rincon',
+    bpm: 95,
+    key: 'F',
+    genre: 'Lo-Fi',
+    price: 28.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1820563/pexels-photo-1820563.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['chill', 'night', 'ambient'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '11',
+    title: 'Fire & Ice',
+    artist: 'Jonna Rincon',
+    bpm: 160,
+    key: 'C#m',
+    genre: 'Drill',
+    price: 46.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1629239/pexels-photo-1629239.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['hard', 'energetic', 'intense'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '12',
+    title: 'Golden Hour',
+    artist: 'Jonna Rincon',
+    bpm: 85,
+    key: 'G',
+    genre: 'R&B',
+    price: 36.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1144176/pexels-photo-1144176.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['warm', 'sunset', 'smooth'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '13',
+    title: 'Cosmic Flow',
+    artist: 'Jonna Rincon',
+    bpm: 132,
+    key: 'Bb',
+    genre: 'Hip Hop',
+    price: 40.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1169754/pexels-photo-1169754.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['space', 'ambient', 'hip hop'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '14',
+    title: 'Velocity Rush',
+    artist: 'Jonna Rincon',
+    bpm: 170,
+    key: 'D#m',
+    genre: 'Drum & Bass',
+    price: 44.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1190298/pexels-photo-1190298.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['fast', 'energy', 'dnb'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '15',
+    title: 'Café Dreams',
+    artist: 'Jonna Rincon',
+    bpm: 100,
+    key: 'Am',
+    genre: 'Lo-Fi',
+    price: 26.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1123262/pexels-photo-1123262.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['lofi', 'coffee', 'relax'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '16',
+    title: 'Street Lights',
+    artist: 'Jonna Rincon',
+    bpm: 138,
+    key: 'Fm',
+    genre: 'Hip Hop',
+    price: 37.00,
+    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3',
+    artwork_url: 'https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg?auto=compress&cs=tinysrgb&w=400',
+    tags: ['street', 'urban', 'night'],
+    license_basic: true,
+    license_premium: true,
+    license_exclusive: true,
+    featured: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
 ];
 
 export default function BeatStore({ onAddToCart }: BeatStoreProps) {
@@ -356,13 +500,14 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 flex-1">
+          <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 flex-1">
             {currentBeats.map((beat) => (
               <div
                 key={beat.id}
-                className="glass rounded-lg overflow-hidden hover:scale-[1.02] transition-all group flex flex-col h-full"
+                className="glass rounded-lg overflow-hidden hover:scale-[1.02] transition-all group flex flex-col"
+                style={{ height: '160px' }}
               >
-                <div className="relative aspect-square">
+                <div className="relative h-24 flex-shrink-0">
                   <img
                     src={beat.artwork_url}
                     alt={beat.title}
@@ -373,31 +518,31 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
                     className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     {playingId === beat.id ? (
-                      <Pause className="w-8 h-8 text-white" fill="currentColor" />
+                      <Pause className="w-5 h-5 text-white" fill="currentColor" />
                     ) : (
-                      <Play className="w-8 h-8 text-white ml-1" fill="currentColor" />
+                      <Play className="w-5 h-5 text-white ml-1" fill="currentColor" />
                     )}
                   </button>
                   {beat.featured && (
-                    <div className="absolute top-2 right-2 bg-purple-600 text-white px-2 py-1 rounded text-xs font-bold">
+                    <div className="absolute top-1 right-1 bg-purple-600 text-white px-1 py-0.5 rounded text-xs font-bold">
                       ⭐
                     </div>
                   )}
                 </div>
 
-                <div className="p-2 flex-1 flex flex-col">
-                  <h3 className="text-sm font-bold mb-1 truncate">{beat.title}</h3>
-                  <p className="text-xs text-gray-400 mb-2">{beat.genre}</p>
+                <div className="p-1.5 flex-1 flex flex-col min-h-0">
+                  <h3 className="text-xs font-bold mb-0.5 truncate leading-tight">{beat.title}</h3>
+                  <p className="text-xs text-gray-400 truncate">{beat.genre}</p>
 
-                  <div className="mt-auto flex items-center justify-between">
-                    <span className="text-lg font-black text-purple-400">
+                  <div className="mt-auto flex items-center justify-between pt-1">
+                    <span className="text-sm font-black text-purple-400">
                       €{beat.price.toFixed(0)}
                     </span>
                     <button
                       onClick={() => onAddToCart(beat, 'basic')}
-                      className="p-1.5 bg-purple-600 hover:bg-purple-700 rounded-full transition-all hover:scale-110"
+                      className="p-1 bg-purple-600 hover:bg-purple-700 rounded-full transition-all hover:scale-110"
                     >
-                      <ShoppingCart className="w-3.5 h-3.5" />
+                      <ShoppingCart className="w-3 h-3" />
                     </button>
                   </div>
                 </div>
@@ -406,27 +551,27 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
           </div>
         )}
 
-        {/* Pagination */}
+        {/* Pagination - SIMPEL: Terug | Nummer | Volgende */}
         {filteredBeats.length > BEATS_PER_PAGE && (
-          <div className="mt-8 flex items-center justify-center gap-4">
+          <div className="mt-8 flex items-center justify-center gap-6">
             <button
               onClick={goToPrevPage}
               disabled={currentPage === 0}
-              className="p-3 glass rounded-full hover:bg-purple-600/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+              className="px-6 py-3 glass rounded-xl hover:bg-purple-600/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed font-semibold"
             >
-              <ChevronLeft className="w-6 h-6" />
+              Terug
             </button>
             
-            <span className="text-gray-400">
-              Page {currentPage + 1} of {totalPages}
+            <span className="text-2xl font-bold text-purple-400">
+              {currentPage + 1}
             </span>
 
             <button
               onClick={goToNextPage}
               disabled={currentPage >= totalPages - 1}
-              className="p-3 glass rounded-full hover:bg-purple-600/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+              className="px-6 py-3 glass rounded-xl hover:bg-purple-600/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed font-semibold"
             >
-              <ChevronRight className="w-6 h-6" />
+              Volgende
             </button>
           </div>
         )}
