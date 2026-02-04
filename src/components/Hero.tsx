@@ -9,8 +9,11 @@ export default function Hero() {
       const scrollPosition = window.scrollY;
       const windowHeight = window.innerHeight;
       
-      // Bereken opacity van 0 tot 0.7 - SMOOTHER en eerder geactiveerd
-      const opacity = Math.min((scrollPosition / (windowHeight * 0.5)) * 0.7, 0.7);
+      // Start direct bij scrollen, 10% bij minimale scroll, 50% bij About sectie
+      // 0.1 opacity bij 10% scroll, 0.5 opacity bij 100% scroll
+      const scrollProgress = scrollPosition / windowHeight;
+      const opacity = Math.min(0.1 + (scrollProgress * 0.4), 0.5);
+      
       setScrollOpacity(opacity);
     };
 
