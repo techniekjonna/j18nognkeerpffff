@@ -1,7 +1,6 @@
-// Bolt Database Setup for Beat Store
+// Bolt Database Setup for Beat Store - MET 10 EXTRA BEATS
 import { Beat, Order } from './types';
 
-// In-memory database simulation for Bolt
 class BoltDatabase {
   private beats: Beat[] = [];
   private orders: Order[] = [];
@@ -22,7 +21,7 @@ class BoltDatabase {
         genre: 'Trap',
         price: 29.00,
         audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
-        artwork_url: 'https://images.pexels.com/photos/114820/pexels-photo-114820.jpeg?auto=compress&cs=tinysrgb&w=400',
+        cover_url: 'https://images.pexels.com/photos/114820/pexels-photo-114820.jpeg?auto=compress&cs=tinysrgb&w=400',
         tags: ['dark', 'trap', 'atmospheric'],
         license_basic: true,
         license_premium: true,
@@ -40,7 +39,7 @@ class BoltDatabase {
         genre: 'Hip Hop',
         price: 39.00,
         audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
-        artwork_url: 'https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=400',
+        cover_url: 'https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=400',
         tags: ['chill', 'smooth', 'purple'],
         license_basic: true,
         license_premium: true,
@@ -58,7 +57,7 @@ class BoltDatabase {
         genre: 'Drill',
         price: 49.00,
         audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
-        artwork_url: 'https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg?auto=compress&cs=tinysrgb&w=400',
+        cover_url: 'https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg?auto=compress&cs=tinysrgb&w=400',
         tags: ['hard', 'drill', 'uk'],
         license_basic: true,
         license_premium: true,
@@ -76,7 +75,7 @@ class BoltDatabase {
         genre: 'R&B',
         price: 35.00,
         audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
-        artwork_url: 'https://images.pexels.com/photos/1933900/pexels-photo-1933900.jpeg?auto=compress&cs=tinysrgb&w=400',
+        cover_url: 'https://images.pexels.com/photos/1933900/pexels-photo-1933900.jpeg?auto=compress&cs=tinysrgb&w=400',
         tags: ['smooth', 'rnb', 'melodic'],
         license_basic: true,
         license_premium: true,
@@ -94,7 +93,7 @@ class BoltDatabase {
         genre: 'Drum & Bass',
         price: 45.00,
         audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
-        artwork_url: 'https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=400',
+        cover_url: 'https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=400',
         tags: ['dnb', 'liquid', 'fast'],
         license_basic: true,
         license_premium: true,
@@ -112,7 +111,7 @@ class BoltDatabase {
         genre: 'Lo-Fi',
         price: 25.00,
         audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
-        artwork_url: 'https://images.pexels.com/photos/1123262/pexels-photo-1123262.jpeg?auto=compress&cs=tinysrgb&w=400',
+        cover_url: 'https://images.pexels.com/photos/1123262/pexels-photo-1123262.jpeg?auto=compress&cs=tinysrgb&w=400',
         tags: ['lofi', 'chill', 'study'],
         license_basic: true,
         license_premium: true,
@@ -121,102 +120,257 @@ class BoltDatabase {
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       },
+      // 10 NIEUWE BEATS
+      {
+        id: '7',
+        title: 'Urban Jungle',
+        artist: 'Jonna Rincon',
+        bpm: 135,
+        key: 'Bm',
+        genre: 'Trap',
+        price: 32.00,
+        audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
+        cover_url: 'https://images.pexels.com/photos/1729951/pexels-photo-1729951.jpeg?auto=compress&cs=tinysrgb&w=400',
+        tags: ['urban', 'street', 'hard'],
+        license_basic: true,
+        license_premium: true,
+        license_exclusive: true,
+        featured: false,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+      {
+        id: '8',
+        title: 'Skyline Dreams',
+        artist: 'Jonna Rincon',
+        bpm: 110,
+        key: 'E',
+        genre: 'R&B',
+        price: 38.00,
+        audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
+        cover_url: 'https://images.pexels.com/photos/1089440/pexels-photo-1089440.jpeg?auto=compress&cs=tinysrgb&w=400',
+        tags: ['smooth', 'melodic', 'romantic'],
+        license_basic: true,
+        license_premium: true,
+        license_exclusive: true,
+        featured: false,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+      {
+        id: '9',
+        title: 'Digital Waves',
+        artist: 'Jonna Rincon',
+        bpm: 145,
+        key: 'A#m',
+        genre: 'Trap',
+        price: 42.00,
+        audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
+        cover_url: 'https://images.pexels.com/photos/1047442/pexels-photo-1047442.jpeg?auto=compress&cs=tinysrgb&w=400',
+        tags: ['digital', 'futuristic', 'bass'],
+        license_basic: true,
+        license_premium: true,
+        license_exclusive: true,
+        featured: false,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+      {
+        id: '10',
+        title: 'Moonlight Vibes',
+        artist: 'Jonna Rincon',
+        bpm: 95,
+        key: 'F',
+        genre: 'Lo-Fi',
+        price: 28.00,
+        audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
+        cover_url: 'https://images.pexels.com/photos/1820563/pexels-photo-1820563.jpeg?auto=compress&cs=tinysrgb&w=400',
+        tags: ['chill', 'night', 'ambient'],
+        license_basic: true,
+        license_premium: true,
+        license_exclusive: true,
+        featured: false,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+      {
+        id: '11',
+        title: 'Fire & Ice',
+        artist: 'Jonna Rincon',
+        bpm: 160,
+        key: 'C#m',
+        genre: 'Drill',
+        price: 46.00,
+        audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',
+        cover_url: 'https://images.pexels.com/photos/1629239/pexels-photo-1629239.jpeg?auto=compress&cs=tinysrgb&w=400',
+        tags: ['hard', 'energetic', 'intense'],
+        license_basic: true,
+        license_premium: true,
+        license_exclusive: true,
+        featured: false,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+      {
+        id: '12',
+        title: 'Golden Hour',
+        artist: 'Jonna Rincon',
+        bpm: 85,
+        key: 'G',
+        genre: 'R&B',
+        price: 36.00,
+        audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',
+        cover_url: 'https://images.pexels.com/photos/1144176/pexels-photo-1144176.jpeg?auto=compress&cs=tinysrgb&w=400',
+        tags: ['warm', 'sunset', 'smooth'],
+        license_basic: true,
+        license_premium: true,
+        license_exclusive: true,
+        featured: false,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+      {
+        id: '13',
+        title: 'Cosmic Flow',
+        artist: 'Jonna Rincon',
+        bpm: 132,
+        key: 'Bb',
+        genre: 'Hip Hop',
+        price: 40.00,
+        audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3',
+        cover_url: 'https://images.pexels.com/photos/1169754/pexels-photo-1169754.jpeg?auto=compress&cs=tinysrgb&w=400',
+        tags: ['space', 'ambient', 'hip hop'],
+        license_basic: true,
+        license_premium: true,
+        license_exclusive: true,
+        featured: false,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+      {
+        id: '14',
+        title: 'Velocity Rush',
+        artist: 'Jonna Rincon',
+        bpm: 170,
+        key: 'D#m',
+        genre: 'Drum & Bass',
+        price: 44.00,
+        audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',
+        cover_url: 'https://images.pexels.com/photos/1190298/pexels-photo-1190298.jpeg?auto=compress&cs=tinysrgb&w=400',
+        tags: ['fast', 'energy', 'dnb'],
+        license_basic: true,
+        license_premium: true,
+        license_exclusive: true,
+        featured: false,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+      {
+        id: '15',
+        title: 'Café Dreams',
+        artist: 'Jonna Rincon',
+        bpm: 100,
+        key: 'Am',
+        genre: 'Lo-Fi',
+        price: 26.00,
+        audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3',
+        cover_url: 'https://images.pexels.com/photos/1123262/pexels-photo-1123262.jpeg?auto=compress&cs=tinysrgb&w=400',
+        tags: ['lofi', 'coffee', 'relax'],
+        license_basic: true,
+        license_premium: true,
+        license_exclusive: true,
+        featured: false,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+      {
+        id: '16',
+        title: 'Street Lights',
+        artist: 'Jonna Rincon',
+        bpm: 138,
+        key: 'Fm',
+        genre: 'Hip Hop',
+        price: 37.00,
+        audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3',
+        cover_url: 'https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg?auto=compress&cs=tinysrgb&w=400',
+        tags: ['street', 'urban', 'night'],
+        license_basic: true,
+        license_premium: true,
+        license_exclusive: true,
+        featured: false,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
     ];
   }
 
-  // Beat operations
-  async getBeats(): Promise<Beat[]> {
-    return [...this.beats];
-  }
+  beats = {
+    getAll: async (): Promise<Beat[]> => {
+      return [...this.beats];
+    },
 
-  async getBeatById(id: string): Promise<Beat | null> {
-    return this.beats.find(beat => beat.id === id) || null;
-  }
+    getById: async (id: string): Promise<Beat | null> => {
+      return this.beats.find((b) => b.id === id) || null;
+    },
 
-  async getFeaturedBeats(): Promise<Beat[]> {
-    return this.beats.filter(beat => beat.featured);
-  }
+    getByGenre: async (genre: string): Promise<Beat[]> => {
+      return this.beats.filter((b) => b.genre === genre);
+    },
 
-  async searchBeats(query: string): Promise<Beat[]> {
-    const lowercaseQuery = query.toLowerCase();
-    return this.beats.filter(beat => 
-      beat.title.toLowerCase().includes(lowercaseQuery) ||
-      beat.genre.toLowerCase().includes(lowercaseQuery) ||
-      beat.tags.some(tag => tag.toLowerCase().includes(lowercaseQuery))
-    );
-  }
+    search: async (term: string): Promise<Beat[]> => {
+      const lowerTerm = term.toLowerCase();
+      return this.beats.filter(
+        (b) =>
+          b.title.toLowerCase().includes(lowerTerm) ||
+          b.tags.some((tag) => tag.toLowerCase().includes(lowerTerm)) ||
+          b.genre.toLowerCase().includes(lowerTerm)
+      );
+    },
 
-  async getBeatsByGenre(genre: string): Promise<Beat[]> {
-    if (genre === 'All') return this.beats;
-    return this.beats.filter(beat => beat.genre === genre);
-  }
+    create: async (beat: Omit<Beat, 'id' | 'created_at' | 'updated_at'>): Promise<Beat> => {
+      const newBeat: Beat = {
+        ...beat,
+        id: String(this.beats.length + 1),
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      };
+      this.beats.push(newBeat);
+      return newBeat;
+    },
+  };
 
-  // Order operations
-  async createOrder(order: Omit<Order, 'id' | 'created_at'>): Promise<Order> {
-    const newOrder: Order = {
-      ...order,
-      id: Date.now().toString(),
-      created_at: new Date().toISOString(),
-    };
-    this.orders.push(newOrder);
-    return newOrder;
-  }
+  orders = {
+    getAll: async (): Promise<Order[]> => {
+      return [...this.orders];
+    },
 
-  async getOrders(): Promise<Order[]> {
-    return [...this.orders];
-  }
+    create: async (order: Omit<Order, 'id' | 'created_at'>): Promise<Order> => {
+      const newOrder: Order = {
+        ...order,
+        id: String(this.orders.length + 1),
+        created_at: new Date().toISOString(),
+      };
+      this.orders.push(newOrder);
+      return newOrder;
+    },
+  };
 
-  // Newsletter operations
-  async subscribeToNewsletter(email: string): Promise<boolean> {
-    if (!this.subscribers.includes(email)) {
-      this.subscribers.push(email);
-      return true;
-    }
-    return false;
-  }
+  newsletter = {
+    subscribe: async (email: string): Promise<boolean> => {
+      if (!this.subscribers.includes(email)) {
+        this.subscribers.push(email);
+        return true;
+      }
+      return false;
+    },
+  };
 
-  async getSubscribers(): Promise<string[]> {
-    return [...this.subscribers];
-  }
-
-  // Utility methods
-  getGenres(): string[] {
-    const genres = new Set(this.beats.map(beat => beat.genre));
-    return Array.from(genres);
-  }
-
-  getTotalBeats(): number {
-    return this.beats.length;
-  }
-
-  getFeaturedCount(): number {
-    return this.beats.filter(beat => beat.featured).length;
-  }
+  utils = {
+    getGenres: (): string[] => {
+      const genres = new Set(this.beats.map((b) => b.genre));
+      return Array.from(genres).sort();
+    },
+  };
 }
 
-// Create singleton instance
-export const boltDB = new BoltDatabase();
-
-// Export database methods
-export const database = {
-  beats: {
-    getAll: () => boltDB.getBeats(),
-    getById: (id: string) => boltDB.getBeatById(id),
-    getFeatured: () => boltDB.getFeaturedBeats(),
-    search: (query: string) => boltDB.searchBeats(query),
-    getByGenre: (genre: string) => boltDB.getBeatsByGenre(genre),
-  },
-  orders: {
-    create: (order: Omit<Order, 'id' | 'created_at'>) => boltDB.createOrder(order),
-    getAll: () => boltDB.getOrders(),
-  },
-  newsletter: {
-    subscribe: (email: string) => boltDB.subscribeToNewsletter(email),
-    getSubscribers: () => boltDB.getSubscribers(),
-  },
-  utils: {
-    getGenres: () => boltDB.getGenres(),
-    getTotalBeats: () => boltDB.getTotalBeats(),
-    getFeaturedCount: () => boltDB.getFeaturedCount(),
-  },
-};
+export const database = new BoltDatabase();

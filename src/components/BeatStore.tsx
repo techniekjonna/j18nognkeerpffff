@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Search, Filter, Grid3x3, List, Play, Pause, ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Beat } from '../lib/types';
 import { database } from '../lib/database';
-import BeatCard from './BeatCard';
 
 interface BeatStoreProps {
   onAddToCart: (beat: Beat, license: 'basic' | 'premium' | 'exclusive') => void;
@@ -27,7 +26,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
   useEffect(() => {
     const applyFilters = async () => {
       await filterBeats();
-      setCurrentPage(0); // Reset to first page when filters change
+      setCurrentPage(0);
     };
     applyFilters();
   }, [searchTerm, selectedGenre, beats]);
@@ -224,14 +223,15 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             ))}
           </div>
         ) : (
-          /* GRID VIEW - 2 beats onder elkaar, zelfde hoogte als lijst */
-          <div className="grid grid-cols-2 gap-4 flex-1">
+          /* GRID VIEW - COMPACT: 5-6 kolommen, 2 rijen (max 8 beats) */
+          <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 flex-1">
             {currentBeats.map((beat) => (
               <div
                 key={beat.id}
-                className="glass rounded-xl overflow-hidden hover:scale-[1.02] transition-all group flex flex-col"
+                className="glass rounded-lg overflow-hidden hover:scale-[1.02] transition-all group flex flex-col h-full"
               >
-                <div className="relative aspect-video">
+                {/* Compact Cover */}
+                <div className="relative aspect-square">
                   <img
                     src={beat.cover_url}
                     alt={beat.title}
@@ -242,44 +242,32 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
                     className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     {playingId === beat.id ? (
-                      <Pause className="w-16 h-16 text-white" fill="currentColor" />
+                      <Pause className="w-8 h-8 text-white" fill="currentColor" />
                     ) : (
-                      <Play className="w-16 h-16 text-white ml-2" fill="currentColor" />
+                      <Play className="w-8 h-8 text-white ml-1" fill="currentColor" />
                     )}
                   </button>
                   {beat.featured && (
-                    <div className="absolute top-4 right-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-3 py-1 rounded-full text-xs font-bold">
-                      ⭐ FEATURED
+                    <div className="absolute top-2 right-2 bg-purple-600 text-white px-2 py-1 rounded text-xs font-bold">
+                      ⭐
                     </div>
                   )}
                 </div>
 
-                <div className="p-4 flex-1 flex flex-col">
-                  <h3 className="text-xl font-bold mb-1 text-purple-200 truncate">{beat.title}</h3>
-                  <p className="text-gray-400 text-sm mb-3 truncate">{beat.artist}</p>
-
-                  <div className="flex gap-2 mb-3">
-                    <span className="px-2 py-1 bg-purple-900/30 rounded-full text-xs">
-                      {beat.bpm} BPM
-                    </span>
-                    <span className="px-2 py-1 bg-purple-900/30 rounded-full text-xs">
-                      {beat.key}
-                    </span>
-                    <span className="px-2 py-1 bg-purple-900/30 rounded-full text-xs">
-                      {beat.genre}
-                    </span>
-                  </div>
+                {/* Compact Info */}
+                <div className="p-2 flex-1 flex flex-col">
+                  <h3 className="text-sm font-bold mb-1 truncate">{beat.title}</h3>
+                  <p className="text-xs text-gray-400 mb-2">{beat.genre}</p>
 
                   <div className="mt-auto flex items-center justify-between">
-                    <span className="text-2xl font-black text-purple-400">
-                      €{beat.price.toFixed(2)}
+                    <span className="text-lg font-black text-purple-400">
+                      €{beat.price.toFixed(0)}
                     </span>
                     <button
                       onClick={() => onAddToCart(beat, 'basic')}
-                      className="px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-full transition-all hover:scale-110 flex items-center gap-2"
+                      className="p-1.5 bg-purple-600 hover:bg-purple-700 rounded-full transition-all hover:scale-110"
                     >
-                      <ShoppingCart className="w-4 h-4" />
-                      <span className="text-sm font-bold">Add</span>
+                      <ShoppingCart className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
