@@ -67,12 +67,12 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
     <nav className="fixed top-0 left-0 right-0 z-30">
       <div className="w-full pl-4 pr-4 py-5">
         <div className="flex items-center justify-between">
-          {/* Logo tekst - WIT + GROTER */}
-          <Link to="/" className="flex flex-col group">
+          {/* Logo tekst - WIT + GROTER, subtitle gecentreerd */}
+          <Link to="/" className="flex flex-col items-start group">
             <span className="text-3xl font-black text-white leading-none">
               JONNA RINCON
             </span>
-            <span className="text-xs text-gray-300 tracking-wide mt-1">
+            <span className="text-xs text-gray-300 tracking-wide mt-1 text-center w-full">
               Producer • DJ • Audio Engineer
             </span>
           </Link>

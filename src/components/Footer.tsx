@@ -2,7 +2,7 @@ import { Music, Instagram, Youtube, Cloud as CloudIcon } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-t from-purple-950/30 to-black border-t border-purple-500/30 py-12 px-4">
+    <footer className="bg-black border-t border-purple-500/30 py-12 px-4">
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-3 gap-12 mb-8">
           <div>
