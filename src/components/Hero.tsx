@@ -10,7 +10,7 @@ export default function Hero() {
       const windowHeight = window.innerHeight;
       
       // Bereken opacity van 0 tot 0.7 - SMOOTHER en eerder geactiveerd
-      const opacity = Math.min((scrollPosition / (windowHeight * 0.8)) * 0.7, 0.7);
+      const opacity = Math.min((scrollPosition / (windowHeight * 0.5)) * 0.7, 0.7);
       setScrollOpacity(opacity);
     };
 
