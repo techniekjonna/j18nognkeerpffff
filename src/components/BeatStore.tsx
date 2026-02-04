@@ -562,7 +562,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
           </div>
         )}
 
-        {/* Pagination - Pijlen + Nummer */}
+        {/* Pagination - Pijlen + Nummr */}
         {filteredBeats.length > BEATS_PER_PAGE && (
           <div className="mt-8 flex items-center justify-center gap-4">
             <button
