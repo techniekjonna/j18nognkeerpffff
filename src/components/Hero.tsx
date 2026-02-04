@@ -42,10 +42,10 @@ export default function Hero() {
 
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
-      {/* DJ PHOTO Background - Screenshot 3-2-26.png */}
+      {/* DJ PHOTO Background - DJ Screenshot 3-2-26.png */}
       <div className="absolute inset-0 w-full h-full">
         <img
-          src="/Screenshot 3-2-26.png"
+          src="/DJ Screenshot 3-2-26.png"
           alt="Jonna Rincon DJ"
           className="w-full h-full object-cover object-center"
         />
