@@ -3,18 +3,22 @@ import { useEffect, useState } from 'react';
 
 export default function Hero() {
   const [scrollOpacity, setScrollOpacity] = useState(0);
+  const [scrollBlur, setScrollBlur] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
       const windowHeight = window.innerHeight;
       
-      // Start direct bij scrollen, 10% bij minimale scroll, 50% bij About sectie
-      // 0.1 opacity bij 10% scroll, 0.5 opacity bij 100% scroll
+      // Start direct bij scrollen, groeit naar 80% opacity bij About sectie
       const scrollProgress = scrollPosition / windowHeight;
-      const opacity = Math.min(0.1 + (scrollProgress * 0.4), 0.5);
+      const opacity = Math.min(0.1 + (scrollProgress * 0.7), 0.8);
+      
+      // Blur effect: 0px tot 8px blur bij 100% scroll
+      const blur = Math.min(scrollProgress * 8, 8);
       
       setScrollOpacity(opacity);
+      setScrollBlur(blur);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -38,10 +42,14 @@ export default function Hero() {
           className="w-full h-full object-cover"
           style={{objectFit: 'cover', objectPosition: 'center'}}
         />
-        {/* Dynamische Overlay - wordt donkerder bij scrollen */}
+        {/* Dynamische Overlay - wordt donkerder + blurred bij scrollen */}
         <div 
-          className="absolute inset-0 bg-black transition-opacity duration-300"
-          style={{ opacity: scrollOpacity }}
+          className="absolute inset-0 bg-black transition-all duration-300"
+          style={{ 
+            opacity: scrollOpacity,
+            backdropFilter: `blur(${scrollBlur}px)`,
+            WebkitBackdropFilter: `blur(${scrollBlur}px)`
+          }}
         ></div>
         <div 
           className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40 transition-opacity duration-300"
