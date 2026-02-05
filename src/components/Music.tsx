@@ -46,7 +46,7 @@ export default function Music() {
       id: 'Mix & Master',
       name: 'Mixed & Mastered By Jonna Rincon',
       url: 'https://open.spotify.com/playlist/5smfHiU4egb6uyHYzgmqdC?si=b9cc2a2438b640ef',
-      cover: 'MixedBy.png'
+      cover: 'Vlogpicture.png'
     },
     {
       id: 'Vlog',
