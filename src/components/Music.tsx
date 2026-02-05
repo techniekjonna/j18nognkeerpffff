@@ -7,8 +7,8 @@ export default function Music() {
   // SPOTIFY TAB - Embedded playlisten (NIET AANRAKEN!)
   const spotifyPlaylists = [
     {
-      name: 'This is Jonna Rincon',
-      embedUrl: 'https://open.spotify.com/embed/playlist/37i9dQZF1DZ06evO3LPWh3?utm_source=generator'
+      name: 'Top Tracks',
+      embedUrl: 'https://open.spotify.com/embed/artist/6o3BlWTeK4EKUyByo35y6F?utm_source=generator'
     },
     {
       name: 'Playlist 2',
@@ -23,36 +23,36 @@ export default function Music() {
       embedUrl: 'https://open.spotify.com/embed/playlist/5smfHiU4egb6uyHYzgmqdC?utm_source=generator'
     },
     {
-      name: 'Top Tracks',
-      embedUrl: 'https://open.spotify.com/embed/artist/6o3BlWTeK4EKUyByo35y6F?utm_source=generator'
+      name: 'This is Jonna Rincon',
+      embedUrl: 'https://open.spotify.com/embed/playlist/37i9dQZF1DZ06evO3LPWh3?utm_source=generator'
     }
   ];
 
   // COMPILATIONS TAB - D: Nieuwe playlists (alleen covers)
   const compilations = [
     {
-      id: 'moombahton',
-      name: 'Moombahton Essentials',
+      id: 'Moombahton',
+      name: 'Moombahton Time',
       url: 'https://open.spotify.com/playlist/37i9dQZF1DZ06evO3LPWh3?si=3cf757f3a9604be9',
-      cover: '/playlist-moombahton.jpg'
+      cover: 'MoombahTime.png'
     },
     {
-      id: 'beats',
+      id: 'DJ Sets',
       name: 'DJ SETS',
       url: 'https://youtube.com/playlist?list=PLgWPe6V88vwBmK5X5WCsj5kvvCb4IXjkM&si=iC-9_BTA0seIFWfr',
       cover: 'DJ Screenshot 3-2-26.png'
     },
     {
-      id: 'chill',
-      name: 'Lo-Fi Study Vibes',
-      url: 'https://open.spotify.com/embed/playlist/37i9dQZF1DZ06evO3LPWh3?utm_source=generator',
-      cover: '/playlist-lofi.jpg'
+      id: 'Mix & Master',
+      name: 'Mixed & Mastered By Jonna Rincon',
+      url: 'https://open.spotify.com/playlist/5smfHiU4egb6uyHYzgmqdC?si=b9cc2a2438b640ef',
+      cover: 'MixedBy.pngg'
     },
     {
-      id: 'youtube',
+      id: 'Vlogs',
       name: 'Production Journey',
       url: 'https://www.youtube.com/embed/videoseries?list=PLgWPe6V88vwBmK5X5WCsj5kvvCb4IXjkM',
-      cover: '/playlist-youtube.jpg',
+      cover: 'IMG_0257.heic',
       isYoutube: true
     }
   ];
