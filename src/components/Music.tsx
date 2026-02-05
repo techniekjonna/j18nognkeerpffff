@@ -48,6 +48,12 @@ export default function Music() {
       url: 'https://open.spotify.com/playlist/5smfHiU4egb6uyHYzgmqdC?si=b9cc2a2438b640ef',
       cover: 'MixedBy.png'
     },
+     {
+      id: 'TEST',
+      name: 'TEST',
+      url: 'https://open.spotify.com/playlist/37i9dQZF1DZ06evO3LPWh3?si=9f9b5ebdf6de4887',
+      cover: 'ThisIs.png'
+    },
     {
       id: 'Vlog',
       name: 'Vlogs',
