@@ -33,14 +33,14 @@ export default function Music() {
     {
       id: 'moombahton',
       name: 'Moombahton Essentials',
-      url: 'https://open.spotify.com/embed/playlist/5SaEeqVSV9vyLUvqsrrfJ7?utm_source=generator',
+      url: 'https://open.spotify.com/playlist/37i9dQZF1DZ06evO3LPWh3?si=3cf757f3a9604be9',
       cover: '/playlist-moombahton.jpg'
     },
     {
       id: 'beats',
-      name: 'J18 Beat Collection',
-      url: 'https://open.spotify.com/embed/playlist/7mIjrYgNeQxVw2lBBsEDjE?utm_source=generator',
-      cover: '/playlist-beats.jpg'
+      name: 'DJ SETS',
+      url: 'https://youtube.com/playlist?list=PLgWPe6V88vwBmK5X5WCsj5kvvCb4IXjkM&si=iC-9_BTA0seIFWfr',
+      cover: 'DJ Screenshot 3-2-26.png'
     },
     {
       id: 'chill',
