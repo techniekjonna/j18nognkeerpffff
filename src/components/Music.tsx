@@ -4,7 +4,7 @@ import { useState } from 'react';
 export default function Music() {
   const [currentPlaylist, setCurrentPlaylist] = useState(0);
   
-  // Playlists met embed URLs - nieuwe volgorde
+  // SPOTIFY TAB - Embedded playlisten (NIET AANRAKEN!)
   const spotifyPlaylists = [
     {
       name: 'This is Jonna Rincon',
@@ -28,14 +28,35 @@ export default function Music() {
     }
   ];
 
-  // Voorbeeld playlists voor grid
-  const playlists = [
-    { id: 1, title: 'Moombahton Vibes', platform: 'Spotify', url: '#' },
-    { id: 2, title: 'Hip Hop Beats', platform: 'Spotify', url: '#' },
-    { id: 3, title: 'Lo-Fi Study', platform: 'Spotify', url: '#' },
-    { id: 4, title: 'Trap Nation', platform: 'Spotify', url: '#' },
-    { id: 5, title: 'R&B Smooth', platform: 'Spotify', url: '#' },
-    { id: 6, title: 'EDM Bangers', platform: 'Spotify', url: '#' },
+  // COMPILATIONS TAB - D: Nieuwe playlists (grid met covers)
+  const [activeCompilation, setActiveCompilation] = useState(0);
+  
+  const compilations = [
+    {
+      id: 'moombahton',
+      name: 'Moombahton Essentials',
+      url: 'https://open.spotify.com/embed/playlist/5SaEeqVSV9vyLUvqsrrfJ7?utm_source=generator',
+      cover: '/playlist-moombahton.jpg'
+    },
+    {
+      id: 'beats',
+      name: 'J18 Beat Collection',
+      url: 'https://open.spotify.com/embed/playlist/7mIjrYgNeQxVw2lBBsEDjE?utm_source=generator',
+      cover: '/playlist-beats.jpg'
+    },
+    {
+      id: 'chill',
+      name: 'Lo-Fi Study Vibes',
+      url: 'https://open.spotify.com/embed/playlist/37i9dQZF1DZ06evO3LPWh3?utm_source=generator',
+      cover: '/playlist-lofi.jpg'
+    },
+    {
+      id: 'youtube',
+      name: 'Production Journey',
+      url: 'https://www.youtube.com/embed/videoseries?list=PLgWPe6V88vwBmK5X5WCsj5kvvCb4IXjkM',
+      cover: '/playlist-youtube.jpg',
+      isYoutube: true
+    }
   ];
 
   return (
@@ -47,34 +68,39 @@ export default function Music() {
           <p className="text-xl text-gray-400">Stream my latest tracks on Spotify</p>
         </div>
 
-        {/* Spotify met Playlist Switcher */}
+        {/* SPOTIFY TAB - Embedded playlisten met switcher */}
         <div className="mb-8 glass rounded-2xl p-8 neon-border-subtle">
-          <div className="flex items-center justify-between mb-6">
-            {/* Links - Logo + Titel */}
-            <div className="flex items-center gap-3">
-              <Music2 className="w-8 h-8 text-purple-400" />
-              <div>
+          {/* B: Koptekst linksboven + subtekst gecentreerd */}
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-4">
+              {/* Links - Logo + Titel */}
+              <div className="flex items-center gap-3">
+                <Music2 className="w-8 h-8 text-purple-400" />
                 <h3 className="text-3xl font-bold neon-glow">Spotify</h3>
-                <p className="text-sm text-gray-400">{spotifyPlaylists[currentPlaylist].name}</p>
+              </div>
+
+              {/* Rechts - Playlist Switcher Bolletjes */}
+              <div className="flex gap-3">
+                {spotifyPlaylists.map((playlist, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentPlaylist(index)}
+                    className={`w-4 h-4 rounded-full transition-all ${
+                      currentPlaylist === index
+                        ? 'bg-purple-500 w-8'
+                        : 'bg-gray-600 hover:bg-gray-500'
+                    }`}
+                    title={playlist.name}
+                    aria-label={`Switch to ${playlist.name}`}
+                  />
+                ))}
               </div>
             </div>
-
-            {/* Rechts - Playlist Switcher Bolletjes (nu 5 bolletjes) */}
-            <div className="flex gap-3">
-              {spotifyPlaylists.map((playlist, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentPlaylist(index)}
-                  className={`w-4 h-4 rounded-full transition-all ${
-                    currentPlaylist === index
-                      ? 'bg-purple-500 w-8'
-                      : 'bg-gray-600 hover:bg-gray-500'
-                  }`}
-                  title={playlist.name}
-                  aria-label={`Switch to ${playlist.name}`}
-                />
-              ))}
-            </div>
+            
+            {/* B: Subtekst gecentreerd, text-xl */}
+            <p className="text-xl text-gray-400 text-center">
+              {spotifyPlaylists[currentPlaylist].name}
+            </p>
           </div>
 
           {/* Spotify Embed met fade transition */}
@@ -110,32 +136,59 @@ export default function Music() {
           </a>
         </div>
 
-        {/* Playlists */}
+        {/* COMPILATIONS TAB - C/D/E: Nieuwe playlists grid */}
         <div className="glass rounded-2xl p-8 neon-border-subtle">
-          {/* Koptekst GECENTREERD */}
-          <div className="text-center mb-8">
-            <div className="flex items-center justify-center gap-3 mb-2">
+          {/* C: Koptekst linksboven + subtekst gecentreerd */}
+          <div className="mb-6">
+            <div className="flex items-center gap-3 mb-4">
               <ListMusic className="w-8 h-8 text-purple-400" />
-              <h3 className="text-3xl font-bold neon-glow">Playlists</h3>
+              <h3 className="text-3xl font-bold neon-glow">Compilations</h3>
             </div>
+            {/* C: Subtekst gecentreerd, text-xl */}
+            <p className="text-xl text-gray-400 text-center">
+              Curated playlists for every mood
+            </p>
           </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {playlists.map((playlist) => (
-              <a
-                key={playlist.id}
-                href={playlist.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group glass rounded-xl p-4 neon-border-subtle hover:neon-border transition-all hover:scale-105"
+
+          {/* E: Covers zonder naam/bron - alleen foto's */}
+          <div className="flex justify-center gap-4 mb-8">
+            {compilations.map((compilation, idx) => (
+              <button
+                key={compilation.id}
+                onClick={() => setActiveCompilation(idx)}
+                className={`relative rounded-lg overflow-hidden transition-all ${
+                  activeCompilation === idx
+                    ? 'ring-4 ring-purple-500 scale-110'
+                    : 'opacity-60 hover:opacity-100'
+                }`}
+                style={{ width: '100px', height: '100px' }}
               >
-                <div className="aspect-square bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg mb-3 flex items-center justify-center">
-                  <Music2 className="w-12 h-12 text-white" />
-                </div>
-                <h4 className="font-semibold text-sm mb-1 truncate">{playlist.title}</h4>
-                <p className="text-xs text-gray-400">{playlist.platform}</p>
-              </a>
+                <img
+                  src={compilation.cover}
+                  alt={compilation.name}
+                  className="w-full h-full object-cover"
+                />
+              </button>
             ))}
+          </div>
+
+          {/* C: Compilation naam gecentreerd boven player */}
+          <h4 className="text-2xl font-bold text-center mb-6 text-purple-300">
+            {compilations[activeCompilation].name}
+          </h4>
+
+          {/* Embedded Player */}
+          <div className="rounded-xl overflow-hidden">
+            <iframe
+              style={{ borderRadius: '12px' }}
+              src={compilations[activeCompilation].url}
+              width="100%"
+              height="380"
+              frameBorder="0"
+              allowFullScreen
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+            ></iframe>
           </div>
         </div>
       </div>
