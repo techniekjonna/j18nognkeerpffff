@@ -50,8 +50,8 @@ export default function Music() {
     },
     {
       id: 'Vlogs',
-      name: 'Production Journey',
-      url: 'https://www.youtube.com/embed/videoseries?list=PLgWPe6V88vwBmK5X5WCsj5kvvCb4IXjkM',
+      name: 'Vlogs',
+      url: 'https://youtube.com/playlist?list=PLgWPe6V88vwAoxr8xVTv85989fwEe5a10&si=yGwkn0Y3sYluSLcs',
       cover: 'Vlogpicture.png',
       isYoutube: true
     }
