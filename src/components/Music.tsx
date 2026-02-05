@@ -52,7 +52,7 @@ export default function Music() {
       id: 'Vlogs',
       name: 'Production Journey',
       url: 'https://www.youtube.com/embed/videoseries?list=PLgWPe6V88vwBmK5X5WCsj5kvvCb4IXjkM',
-      cover: 'Vlogpicture.png',
+      cover: 'Vlogpictur.png',
       isYoutube: true
     }
   ];
