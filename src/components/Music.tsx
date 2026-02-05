@@ -49,11 +49,11 @@ export default function Music() {
       cover: 'MixedBy.png'
     },
     {
-      id: 'Vlogs',
+      id: 'Vlog',
       name: 'Vlogs',
       url: 'https://youtube.com/playlist?list=PLgWPe6V88vwAoxr8xVTv85989fwEe5a10&si=yGwkn0Y3sYluSLcs',
       cover: 'Vlogpicture.png',
-      
+      isYoutube: true
     }
   ];
 
