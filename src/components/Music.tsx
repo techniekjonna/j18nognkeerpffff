@@ -52,7 +52,7 @@ export default function Music() {
       id: 'TEST',
       name: 'TEST',
       url: 'https://open.spotify.com/playlist/37i9dQZF1DZ06evO3LPWh3?si=9f9b5ebdf6de4887',
-      cover: 'ThisIs.png'
+      cover: 'ThisIsJonna.png'
     },
     {
       id: 'Vlog',
