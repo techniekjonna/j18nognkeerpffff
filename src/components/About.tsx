@@ -5,9 +5,9 @@ export default function About() {
   const [currentImage, setCurrentImage] = useState(0);
 
   const images = [
-    '/public/DJI_20251115114029_0004_D.JPG',
-    '/public/IMG_1027.jpg',
-    '/public/Maastricht Screenshot 15-12-25.png'
+    '/DJI_20251115114029_0004_D.JPG',
+    '/IMG_1027.jpg',
+    '/Maastricht Screenshot 15-12-25.png'
   ];
 
   const nextImage = () => {
