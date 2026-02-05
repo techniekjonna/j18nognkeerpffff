@@ -28,9 +28,7 @@ export default function Music() {
     }
   ];
 
-  // COMPILATIONS TAB - D: Nieuwe playlists (grid met covers)
-  const [activeCompilation, setActiveCompilation] = useState(0);
-  
+  // COMPILATIONS TAB - D: Nieuwe playlists (alleen covers)
   const compilations = [
     {
       id: 'moombahton',
@@ -136,7 +134,7 @@ export default function Music() {
           </a>
         </div>
 
-        {/* COMPILATIONS TAB - C/D/E: Nieuwe playlists grid */}
+        {/* COMPILATIONS TAB - Alleen covers met naam */}
         <div className="glass rounded-2xl p-8 neon-border-subtle">
           {/* C: Koptekst linksboven + subtekst gecentreerd */}
           <div className="mb-6">
@@ -150,45 +148,31 @@ export default function Music() {
             </p>
           </div>
 
-          {/* E: Covers zonder naam/bron - alleen foto's */}
-          <div className="flex justify-center gap-4 mb-8">
-            {compilations.map((compilation, idx) => (
-              <button
+          {/* Grid met covers + naam ERBOVEN - 6 kolommen */}
+          <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3">
+            {compilations.map((compilation) => (
+              <a
                 key={compilation.id}
-                onClick={() => setActiveCompilation(idx)}
-                className={`relative rounded-lg overflow-hidden transition-all ${
-                  activeCompilation === idx
-                    ? 'ring-4 ring-purple-500 scale-110'
-                    : 'opacity-60 hover:opacity-100'
-                }`}
-                style={{ width: '100px', height: '100px' }}
+                href={compilation.url.replace('/embed/', '/')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group text-center"
               >
-                <img
-                  src={compilation.cover}
-                  alt={compilation.name}
-                  className="w-full h-full object-cover"
-                />
-              </button>
+                {/* Naam BOVEN cover */}
+                <h4 className="text-sm font-bold mb-2 text-purple-300 truncate">
+                  {compilation.name}
+                </h4>
+                
+                {/* Cover - aspect square */}
+                <div className="aspect-square rounded-lg overflow-hidden hover:scale-105 transition-all glass">
+                  <img
+                    src={compilation.cover}
+                    alt={compilation.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </a>
             ))}
-          </div>
-
-          {/* C: Compilation naam gecentreerd boven player */}
-          <h4 className="text-2xl font-bold text-center mb-6 text-purple-300">
-            {compilations[activeCompilation].name}
-          </h4>
-
-          {/* Embedded Player */}
-          <div className="rounded-xl overflow-hidden">
-            <iframe
-              style={{ borderRadius: '12px' }}
-              src={compilations[activeCompilation].url}
-              width="100%"
-              height="380"
-              frameBorder="0"
-              allowFullScreen
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-            ></iframe>
           </div>
         </div>
       </div>

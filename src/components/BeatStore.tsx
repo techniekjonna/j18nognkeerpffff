@@ -506,64 +506,54 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             ))}
           </div>
         ) : (
-          <div className="flex flex-col gap-3 flex-1">
+          <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3 flex-1 content-start">
             {currentBeats.map((beat) => (
               <div
                 key={beat.id}
-                className="glass rounded-xl overflow-hidden hover:scale-[1.01] transition-all group"
+                className="glass rounded-xl overflow-hidden hover:scale-[1.02] transition-all group flex flex-col"
+                style={{ minHeight: '240px' }}
               >
-                <div className="grid grid-cols-12 gap-4 items-center p-4">
-                  {/* Cover Image - vierkant */}
-                  <div className="col-span-2 relative aspect-square">
-                    <img
-                      src={beat.artwork_url}
-                      alt={beat.title}
-                      className="w-full h-full object-cover rounded-lg"
-                    />
-                    <button
-                      onClick={() => setPlayingId(playingId === beat.id ? null : beat.id)}
-                      className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg"
-                    >
-                      {playingId === beat.id ? (
-                        <Pause className="w-8 h-8 text-white" fill="currentColor" />
-                      ) : (
-                        <Play className="w-8 h-8 text-white ml-1" fill="currentColor" />
-                      )}
-                    </button>
-                    {beat.featured && (
-                      <div className="absolute top-1 right-1 bg-purple-600 text-white px-2 py-0.5 rounded text-xs font-bold">
-                        ⭐
-                      </div>
+                <div className="relative aspect-square">
+                  <img
+                    src={beat.artwork_url}
+                    alt={beat.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <button
+                    onClick={() => setPlayingId(playingId === beat.id ? null : beat.id)}
+                    className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    {playingId === beat.id ? (
+                      <Pause className="w-8 h-8 text-white" fill="currentColor" />
+                    ) : (
+                      <Play className="w-8 h-8 text-white ml-1" fill="currentColor" />
                     )}
+                  </button>
+                  {beat.featured && (
+                    <div className="absolute top-2 right-2 bg-purple-600 text-white px-2 py-1 rounded text-xs font-bold">
+                      ⭐
+                    </div>
+                  )}
+                </div>
+
+                <div className="p-3 flex-1 flex flex-col">
+                  <h3 className="text-sm font-bold mb-1 truncate">{beat.title}</h3>
+                  <p className="text-xs text-gray-400 mb-2 truncate">{beat.genre}</p>
+
+                  <div className="flex gap-1 mb-2">
+                    <span className="px-2 py-0.5 bg-purple-900/30 rounded text-xs">{beat.bpm}</span>
+                    <span className="px-2 py-0.5 bg-purple-900/30 rounded text-xs">{beat.key}</span>
                   </div>
 
-                  {/* Title + Artist */}
-                  <div className="col-span-4">
-                    <h3 className="text-base font-bold mb-1 truncate">{beat.title}</h3>
-                    <p className="text-sm text-gray-400 truncate">{beat.genre}</p>
-                  </div>
-
-                  {/* BPM + Key */}
-                  <div className="col-span-2 flex gap-2">
-                    <span className="px-2 py-1 bg-purple-900/30 rounded text-sm">{beat.bpm}</span>
-                    <span className="px-2 py-1 bg-purple-900/30 rounded text-sm">{beat.key}</span>
-                  </div>
-
-                  {/* Genre badge */}
-                  <div className="col-span-2">
-                    <span className="text-sm text-gray-400">{beat.genre}</span>
-                  </div>
-
-                  {/* Price + Cart */}
-                  <div className="col-span-2 flex items-center justify-end gap-3">
-                    <span className="text-xl font-black text-purple-400">
+                  <div className="mt-auto flex items-center justify-between">
+                    <span className="text-base font-black text-purple-400">
                       €{beat.price.toFixed(0)}
                     </span>
                     <button
                       onClick={() => onAddToCart(beat, 'basic')}
                       className="p-2 bg-purple-600 hover:bg-purple-700 rounded-full transition-all hover:scale-110"
                     >
-                      <ShoppingCart className="w-5 h-5" />
+                      <ShoppingCart className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
