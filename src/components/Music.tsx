@@ -40,7 +40,7 @@ export default function Music() {
       id: 'DJ Sets',
       name: 'DJ SETS',
       url: 'https://youtube.com/playlist?list=PLgWPe6V88vwBmK5X5WCsj5kvvCb4IXjkM&si=iC-9_BTA0seIFWfr',
-      cover: 'DJ Screenshot 3-2-26.png'
+      cover: 'TN-DJSet.jpg'
     },
     {
       id: 'Mix & Master',
