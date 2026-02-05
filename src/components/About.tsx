@@ -5,9 +5,9 @@ export default function About() {
   const [currentImage, setCurrentImage] = useState(0);
 
   const images = [
-    '/Jonna Rincon 1.png',
-    '/Jonna Rincon 2.png',
-    '/Jonna Rincon 3.png'
+    '/public/DJI_20251115114029_0004_D.JPG',
+    '/public/IMG_1027.jpg',
+    '/public/Maastricht Screenshot 15-12-25.png'
   ];
 
   const nextImage = () => {
@@ -21,17 +21,17 @@ export default function About() {
   return (
     <section id="about" className="py-24 px-4 bg-transparent">
       <div className="max-w-7xl mx-auto">
-        {/* Koptekst GECENTREERD */}
+        {/* Koptekst GECENTREERD - maar 1x "About" */}
         <div className="text-center mb-16">
           <h2 className="text-6xl font-bold mb-4 neon-glow">About</h2>
           <p className="text-xl text-gray-400">Get to know the artist</p>
         </div>
 
         <div className="grid grid-cols-2 gap-12">
-          {/* Links - GROTE Foto met carousel */}
+          {/* LINKS - GROTE Foto carousel ZONDER KADER */}
           <div>
-            {/* Main Image Container */}
-            <div className="relative rounded-2xl overflow-hidden neon-border shadow-2xl">
+            {/* Main Image - GEEN glass/border */}
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl">
               {images.map((img, idx) => (
                 <div
                   key={idx}
@@ -49,7 +49,7 @@ export default function About() {
               ))}
             </div>
 
-            {/* Navigation Buttons ONDER foto - horizontaal */}
+            {/* Navigation ONDER foto */}
             <div className="flex items-center justify-center gap-6 mt-6">
               <button
                 onClick={prevImage}
@@ -59,7 +59,6 @@ export default function About() {
                 <ChevronUp className="w-7 h-7 rotate-[-90deg]" />
               </button>
 
-              {/* Dots Indicator */}
               <div className="flex gap-2">
                 {images.map((_, idx) => (
                   <button
@@ -83,8 +82,9 @@ export default function About() {
             </div>
           </div>
 
-          {/* Rechts - About Jonna tekst */}
-          <div className="glass rounded-2xl p-8 neon-border-subtle">
+          {/* RECHTS - About Jonna tekst ZONDER KADER */}
+          <div>
+            {/* GEEN glass, GEEN border - gewoon tekst */}
             <h3 className="text-4xl font-bold mb-8 neon-glow">About Jonna</h3>
             <div className="space-y-6 text-gray-300 text-lg leading-relaxed">
               <p>
