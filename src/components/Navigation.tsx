@@ -402,6 +402,15 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                         <Link to="/" onClick={() => setIsMenuOpen(false)} className="text-white hover:text-purple-400 transition-all font-black text-4xl hover:translate-x-4 transform duration-300">
                           Home
                         </Link>
+                        <a href="#beats" onClick={() => setIsMenuOpen(false)} className="text-white hover:text-purple-400 transition-all font-black text-4xl hover:translate-x-4 transform duration-300">
+                          Beats
+                        </a>
+                        <a href="#music" onClick={() => setIsMenuOpen(false)} className="text-white hover:text-purple-400 transition-all font-black text-4xl hover:translate-x-4 transform duration-300">
+                          Music
+                        </a>
+                        <a href="#socials" onClick={() => setIsMenuOpen(false)} className="text-white hover:text-purple-400 transition-all font-black text-4xl hover:translate-x-4 transform duration-300">
+                          Socials
+                        </a>
                         <Link to="/shop/beats" onClick={() => setIsMenuOpen(false)} className="text-white hover:text-purple-400 transition-all font-black text-4xl hover:translate-x-4 transform duration-300">
                           Shop
                         </Link>
@@ -476,6 +485,15 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                       <Link to="/" onClick={() => setIsMenuOpen(false)} className="text-white hover:text-purple-400 transition-all font-black text-3xl tracking-tight hover:scale-105 transform duration-200">
                         Home
                       </Link>
+                      <a href="#beats" onClick={() => setIsMenuOpen(false)} className="text-white hover:text-purple-400 transition-all font-black text-3xl tracking-tight hover:scale-105 transform duration-200">
+                        Beats
+                      </a>
+                      <a href="#music" onClick={() => setIsMenuOpen(false)} className="text-white hover:text-purple-400 transition-all font-black text-3xl tracking-tight hover:scale-105 transform duration-200">
+                        Music
+                      </a>
+                      <a href="#socials" onClick={() => setIsMenuOpen(false)} className="text-white hover:text-purple-400 transition-all font-black text-3xl tracking-tight hover:scale-105 transform duration-200">
+                        Socials
+                      </a>
                       <Link to="/shop/beats" onClick={() => setIsMenuOpen(false)} className="text-white hover:text-purple-400 transition-all font-black text-3xl tracking-tight hover:scale-105 transform duration-200">
                         Shop
                       </Link>

@@ -17,7 +17,7 @@ function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [currentSection, setCurrentSection] = useState(0);
 
-  const sections = ['hero', 'about', 'beats', 'music', 'live-studio', 'contact'];
+  const sections = ['hero', 'about', 'beats', 'music', 'socials', 'live-studio', 'contact'];
 
   const handleAddToCart = (beat: Beat, license: 'basic' | 'premium' | 'exclusive') => {
     let price = beat.price;
@@ -153,16 +153,24 @@ function App() {
         <div id="hero">
           <Hero />
         </div>
-        <About />
-        <BeatStore onAddToCart={handleAddToCart} />
+        <div id="about">
+          <About />
+        </div>
+        <div id="beats">
+          <BeatStore onAddToCart={handleAddToCart} />
+        </div>
         <div id="music">
           <Music />
         </div>
-        <Socials />
+        <div id="socials">
+          <Socials />
+        </div>
         <div id="live-studio">
           <LiveStudio />
         </div>
-        <Contact />
+        <div id="contact">
+          <Contact />
+        </div>
       </main>
 
       <Footer />
