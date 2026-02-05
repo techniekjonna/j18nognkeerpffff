@@ -31,10 +31,10 @@ export default function Music() {
   // COMPILATIONS TAB - D: Nieuwe playlists (alleen covers)
   const compilations = [
     {
-      id: 'Moombahton',
-      name: 'Moombahton Time',
-      url: 'https://open.spotify.com/playlist/37i9dQZF1DZ06evO3LPWh3?si=3cf757f3a9604be9',
-      cover: 'MoombahTime.png'
+       id: 'This Is Jonna Rincon',
+      name: 'This Is Jonna Rincon',
+      url: 'https://open.spotify.com/playlist/37i9dQZF1DZ06evO3LPWh3?si=9f9b5ebdf6de4887',
+      cover: 'ThisIsJonna.png'
     },
     {
       id: 'DJ Sets',
@@ -49,10 +49,10 @@ export default function Music() {
       cover: 'MixedBy.png'
     },
      {
-      id: 'This Is Jonna Rincon',
-      name: 'This Is Jonna Rincon',
-      url: 'https://open.spotify.com/playlist/37i9dQZF1DZ06evO3LPWh3?si=9f9b5ebdf6de4887',
-      cover: 'ThisIsJonna.png'
+   id: 'Moombahton',
+      name: 'Moombahton Time',
+      url: 'https://open.spotify.com/playlist/37i9dQZF1DZ06evO3LPWh3?si=3cf757f3a9604be9',
+      cover: 'MoombahTime.png'
     },
     {
       id: 'Vlog',
