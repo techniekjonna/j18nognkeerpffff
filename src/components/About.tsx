@@ -19,18 +19,12 @@ export default function About() {
   };
 
   return (
-    <section id="about" className="py-24 px-4 bg-transparent">
+    <section id="about" className="py-24 px-4 bg-black">
       <div className="max-w-7xl mx-auto">
-        {/* Koptekst GECENTREERD - maar 1x "About" */}
-        <div className="text-center mb-16">
-          <h2 className="text-6xl font-bold mb-4 neon-glow">About</h2>
-          <p className="text-xl text-gray-400">Get to know the artist</p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-12">
-          {/* LINKS - GROTE Foto carousel ZONDER KADER */}
+        <div className="grid grid-cols-2 gap-20">
+          {/* GALERIJ - Links met carousel */}
           <div>
-            {/* Main Image - GEEN glass/border */}
+            {/* Main Image carousel */}
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
               {images.map((img, idx) => (
                 <div
@@ -49,7 +43,7 @@ export default function About() {
               ))}
             </div>
 
-            {/* Navigation ONDER foto */}
+            {/* Navigation buttons onder foto */}
             <div className="flex items-center justify-center gap-6 mt-6">
               <button
                 onClick={prevImage}
@@ -82,9 +76,8 @@ export default function About() {
             </div>
           </div>
 
-          {/* RECHTS - About Jonna tekst ZONDER KADER */}
+          {/* BIO - Rechts */}
           <div>
-            {/* GEEN glass, GEEN border - gewoon tekst */}
             <h3 className="text-4xl font-bold mb-8 neon-glow">About Jonna</h3>
             <div className="space-y-6 text-gray-300 text-lg leading-relaxed">
               <p>
