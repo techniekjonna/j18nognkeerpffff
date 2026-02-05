@@ -49,8 +49,8 @@ export default function Music() {
       cover: 'MixedBy.png'
     },
      {
-      id: 'TEST',
-      name: 'TEST',
+      id: 'This Is Jonna Rincon',
+      name: 'This Is Jonna Rincon',
       url: 'https://open.spotify.com/playlist/37i9dQZF1DZ06evO3LPWh3?si=9f9b5ebdf6de4887',
       cover: 'ThisIsJonna.png'
     },
