@@ -72,22 +72,16 @@ export default function Music() {
           <p className="text-xl text-gray-400">Stream my latest tracks on Spotify</p>
         </div>
 
-        {/* SPOTIFY TAB - Embedded playlisten met switcher */}
+        {/* SPOTIFY TAB - Logo/titel WEG, alleen playlist naam gecentreerd */}
         <div className="mb-8 glass rounded-2xl p-8 neon-border-subtle">
-          {/* AANGEPAST: Koptekst + subtekst op DEZELFDE LIJN */}
-          <div className="flex items-center justify-between mb-6">
-            {/* Links - Logo + Titel */}
-            <div className="flex items-center gap-3">
-              <Music2 className="w-8 h-8 text-purple-400" />
-              <h3 className="text-3xl font-bold neon-glow">Spotify</h3>
-            </div>
-
-            {/* Midden - Subtekst (Top Tracks) */}
-            <p className="text-xl text-gray-400">
+          {/* Gecentreerde header met playlist naam + switcher bolletjes */}
+          <div className="flex items-center justify-center gap-6 mb-6">
+            {/* Playlist naam (Top Tracks) - gecentreerd */}
+            <p className="text-3xl font-bold neon-glow">
               {spotifyPlaylists[currentPlaylist].name}
             </p>
 
-            {/* Rechts - Playlist Switcher Bolletjes */}
+            {/* Playlist Switcher Bolletjes */}
             <div className="flex gap-3">
               {spotifyPlaylists.map((playlist, index) => (
                 <button
@@ -138,22 +132,8 @@ export default function Music() {
           </a>
         </div>
 
-        {/* COMPILATIONS TAB - Alleen covers met naam */}
+        {/* COMPILATIONS TAB - GEEN header, direct de covers */}
         <div className="mb-8 glass rounded-2xl p-8 neon-border-subtle">
-          {/* AANGEPAST: Koptekst + subtekst op DEZELFDE LIJN */}
-          <div className="flex items-center justify-between mb-6">
-            {/* Links - Logo + Titel */}
-            <div className="flex items-center gap-3">
-              <ListMusic className="w-8 h-8 text-purple-400" />
-              <h3 className="text-3xl font-bold neon-glow">Compilations</h3>
-            </div>
-
-            {/* Rechts - Subtekst */}
-            <p className="text-xl text-gray-400">
-              Curated playlists for every mood
-            </p>
-          </div>
-
           {/* Grid met covers + naam ERBOVEN - 6 kolommen - GECENTREERD */}
           <div className="flex justify-center">
             <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-5 gap-3 max-w-5xl">
@@ -184,9 +164,9 @@ export default function Music() {
           </div>
         </div>
 
-        {/* YOUTUBE SECTIE - NIEUW TOEGEVOEGD */}
+        {/* YOUTUBE SECTIE - Logo + titel GECENTREERD */}
         <div className="glass rounded-2xl p-8 neon-border-subtle">
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex items-center justify-center gap-3 mb-6">
             <Youtube className="w-8 h-8 text-purple-400" />
             <h3 className="text-3xl font-bold neon-glow">YouTube</h3>
           </div>
