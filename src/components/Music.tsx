@@ -92,7 +92,7 @@ export default function Music() {
   ];
 
   return (
-    <section id="music" className="py-24 px-4 bg-transparent">
+    <section id="music" className="py-24 pb-32 px-4 bg-transparent">
       <div className="max-w-7xl mx-auto">
         {/* Koptekst GECENTREERD */}
         <div className="text-center mb-16">
