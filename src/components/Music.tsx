@@ -4,7 +4,7 @@ import { useState } from 'react';
 export default function Music() {
   const [currentPlaylist, setCurrentPlaylist] = useState(0);
   
-  // SPOTIFY TAB - Embedded playliten (NIET AANRAKEN!)
+  // SPOTIFY TAB - Embedded playlisten (NIET AANRAKEN!)
   const spotifyPlaylists = [
     {
       name: 'Top Tracks',
