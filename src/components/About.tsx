@@ -79,7 +79,7 @@ export default function About() {
           {/* BIO - Rechts */}
           <div>
             <h3 className="text-3xl lg:text-4xl font-bold mb-8 neon-glow">About Jonna</h3>
-            <div className="space-y-6 text-gray-300 text-base lg:text-lg leading-relaxed">
+            <div className="space-y-4 text-gray-300 text-sm lg:text-lg leading-relaxed">
               <p>
                 Jonathan aka <span className="text-purple-400 font-semibold">j18</span> is a human being with a creative mind which is described by many people as <span className="italic">"not from this world"</span>. You may already recognize his J18 tag at the beginning and/or end of every track, or by the clock sound in his work.
               </p>
@@ -92,10 +92,10 @@ export default function About() {
               <p>
                 10+ Years later and the stuff what he can do with a creative program like that is absolute crazy. From the most little things and the most weird noises....never-mind, Jonna Rincon is able to make something out of it... And you can hear that on songs like <span className="text-purple-400">___</span> and <span className="text-purple-400">___</span> which have been played on MTV and the Dutch Radio. Not there yet, but on the way. J18
               </p>
-              <p className="text-purple-300 font-semibold text-lg lg:text-xl italic">
+              <p className="text-purple-300 font-semibold text-sm lg:text-xl italic">
                 (J18=Jeighteen) (Jeighteen=his tag & clothing/brand & nickname)
               </p>
-              <p className="text-purple-300 font-semibold text-lg lg:text-xl">
+              <p className="text-purple-300 font-semibold text-sm lg:text-xl">
                 Based in the Netherlands, working with artists worldwide.
               </p>
             </div>
