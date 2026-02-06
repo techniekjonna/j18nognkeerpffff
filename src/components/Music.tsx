@@ -229,24 +229,6 @@ export default function Music() {
             Visit Channel
           </a>
         </div>
-
-        {/* Kleine social media boxjes - 4 kolommen grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {socials.map((social) => {
-            const Icon = social.icon;
-            return (
-              <a
-                key={social.name}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass rounded-xl p-6 neon-border-subtle hover:neon-border transition-all hover:scale-105 text-center group"
-              >
-                <div className={`w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-br ${social.color} flex items-center justify-center group-hover:scale-110 transition-transform`}>
-                  <Icon className="w-8 h-8 text-white" />
-                </div>
-                <h4 className="font-bold text-white mb-1">{social.name}</h4>
-                <p className="text-sm text-gray-400">Follow me</p>
               </a>
             );
           })}
