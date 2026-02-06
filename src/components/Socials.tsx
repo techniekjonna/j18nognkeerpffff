@@ -16,7 +16,7 @@ export default function Socials() {
     },
     { 
       name: 'Apple Music', 
-      icon: Music2, 
+      icon: Music, 
       url: '#',
       color: 'from-red-600 to-pink-600'
     },
