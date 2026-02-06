@@ -564,7 +564,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
 
         {/* Pagination - Pijlen + Nummer */}
         {filteredBeats.length > BEATS_PER_PAGE && (
-          <div className="mt-8 flex items-center justify-center gap-4">
+          <div className="mt-2 flex items-center justify-center gap-4">
             <button
               onClick={goToPrevPage}
               disabled={currentPage === 0}
