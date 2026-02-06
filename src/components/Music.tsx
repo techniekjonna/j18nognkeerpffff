@@ -31,8 +31,8 @@ export default function Music() {
   // COMPILATIONS TAB - D: Nieuwe playlists (alleen covers)
   const compilations = [
     {
-       id: 'This Is',
-      name: 'This Is Jonna Rincon',
+       id: 'This Is Jonna Rincon',
+      name: 'This Is',
       url: 'https://open.spotify.com/playlist/37i9dQZF1DZ06evO3LPWh3?si=9f9b5ebdf6de4887',
       cover: 'ThisIsJonna.png'
     },
