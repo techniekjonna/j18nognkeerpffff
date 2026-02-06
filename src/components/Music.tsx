@@ -221,10 +221,12 @@ export default function Music() {
             className="mt-6 w-full inline-block text-center py-3 bg-purple-600 hover:bg-purple-700 rounded-xl font-semibold transition-all neon-border-subtle hover:scale-105"
           >
             Visit Channel
-           </a>
-        </div> {/* Sluit de YouTube featured box */}
-      </div> {/* VOEG DEZE TOE: Sluit de hoofdcontainer van je component */}
-    );
+          </a>
+        </div> 
+
+      </div> 
+    </section> 
+  );
 };
 
 export default Music;
