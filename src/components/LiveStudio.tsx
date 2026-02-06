@@ -4,7 +4,7 @@ export default function LiveStudio() {
   const isLive = false;
 
   return (
-    <section className="py-24 pb-69 px-4 bg-transparent">
+    <section className="py-24 pb-29 px-4 bg-transparent">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-3 mb-4">
