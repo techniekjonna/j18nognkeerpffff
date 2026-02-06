@@ -36,34 +36,6 @@ export default function Socials() {
           <p className="text-xl text-gray-400">Follow me on all platforms</p>
         </div>
 
-        {/* YouTube - Breed */}
-        <div className="mb-8 glass rounded-2xl p-8 neon-border-subtle">
-          <div className="flex items-center gap-3 mb-6">
-            <Youtube className="w-8 h-8 text-purple-400" />
-            <h3 className="text-3xl font-bold neon-glow">YouTube</h3>
-          </div>
-          <div className="rounded-xl overflow-hidden aspect-video">
-            <iframe
-              width="100%"
-              height="100%"
-              src="https://youtube.com/@jonnarincon"
-              title="YouTube video player"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="rounded-xl"
-            ></iframe>
-          </div>
-          <a
-            href="https://www.youtube.com/jonnarincon"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 w-full inline-block text-center py-3 bg-purple-600 hover:bg-purple-700 rounded-xl font-semibold transition-all neon-border-subtle hover:scale-105"
-          >
-            Visit Channel
-          </a>
-        </div>
-
         {/* Social Platform Grid - 4 vakjes */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {socialPlatforms.map((platform) => {
