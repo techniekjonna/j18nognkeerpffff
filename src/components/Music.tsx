@@ -215,17 +215,15 @@ export default function Music() {
           </div>
 
                     <a
-            href="https://youtube.com/@jonnarincon?si=zp6ECLUFUSCXIhhn"
+            href="https://youtube.com"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-6 w-full inline-block text-center py-3 bg-purple-600 hover:bg-purple-700 rounded-xl font-semibold transition-all neon-border-subtle hover:scale-105"
           >
             Visit Channel
           </a>
-        </div> {/* Sluit de YouTube box */}
-      </div> {/* Sluit de inner container div */}
-    </section> /* Sluit de hoofdsectie van de component */
+        </div>
+      </div>
+    </section>
   );
-};
-
-export default Music;
+}
