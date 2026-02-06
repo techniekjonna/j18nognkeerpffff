@@ -326,8 +326,8 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
   
-  // Lijst: 6 beats, Grid: 12 beats
-  const BEATS_PER_PAGE = viewMode === 'list' ? 6 : 12;
+  // Lijst: 7 beats, Grid: 12 beats
+  const BEATS_PER_PAGE = viewMode === 'list' ? 7 : 12;
 
   useEffect(() => {
     filterBeats();
