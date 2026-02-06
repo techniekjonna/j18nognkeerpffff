@@ -37,7 +37,7 @@ export default function About() {
                     src={img}
                     alt={`Jonna Rincon ${idx + 1}`}
                     className="w-full h-auto object-cover"
-                    style={{ minHeight: '700px', maxHeight: '800px' }}
+                    style={{ minHeight: '300px', maxHeight: '500px' }}
                   />
                 </div>
               ))}
@@ -47,10 +47,10 @@ export default function About() {
             <div className="flex items-center justify-center gap-6 mt-6">
               <button
                 onClick={prevImage}
-                className="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-purple-500/30 flex items-center justify-center hover:bg-purple-600/80 hover:scale-110 transition-all"
+                className="w-10 h-10 lg:w-14 lg:h-14 rounded-full bg-black/60 backdrop-blur-md border border-purple-500/30 flex items-center justify-center hover:bg-purple-600/80 hover:scale-110 transition-all"
                 aria-label="Previous image"
               >
-                <ChevronUp className="w-7 h-7 rotate-[-90deg]" />
+                <ChevronUp className="w-5 h-5 lg:w-7 lg:h-7 rotate-[-90deg]" />
               </button>
 
               <div className="flex gap-2">
@@ -68,18 +68,18 @@ export default function About() {
 
               <button
                 onClick={nextImage}
-                className="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-purple-500/30 flex items-center justify-center hover:bg-purple-600/80 hover:scale-110 transition-all"
+                className="w-10 h-10 lg:w-14 lg:h-14 rounded-full bg-black/60 backdrop-blur-md border border-purple-500/30 flex items-center justify-center hover:bg-purple-600/80 hover:scale-110 transition-all"
                 aria-label="Next image"
               >
-                <ChevronDown className="w-7 h-7 rotate-[-90deg]" />
+                <ChevronDown className="w-5 h-5 lg:w-7 lg:h-7 rotate-[-90deg]" />
               </button>
             </div>
           </div>
 
           {/* BIO - Rechts */}
           <div>
-            <h3 className="text-4xl font-bold mb-8 neon-glow">About Jonna</h3>
-            <div className="space-y-6 text-gray-300 text-lg leading-relaxed">
+            <h3 className="text-3xl lg:text-4xl font-bold mb-8 neon-glow">About Jonna</h3>
+            <div className="space-y-6 text-gray-300 text-base lg:text-lg leading-relaxed">
               <p>
                 Jonathan aka <span className="text-purple-400 font-semibold">j18</span> is a human being with a creative mind which is described by many people as <span className="italic">"not from this world"</span>. You may already recognize his J18 tag at the beginning and/or end of every track, or by the clock sound in his work.
               </p>
@@ -92,10 +92,10 @@ export default function About() {
               <p>
                 10+ Years later and the stuff what he can do with a creative program like that is absolute crazy. From the most little things and the most weird noises....never-mind, Jonna Rincon is able to make something out of it... And you can hear that on songs like <span className="text-purple-400">___</span> and <span className="text-purple-400">___</span> which have been played on MTV and the Dutch Radio. Not there yet, but on the way. J18
               </p>
-              <p className="text-purple-300 font-semibold text-xl italic">
+              <p className="text-purple-300 font-semibold text-lg lg:text-xl italic">
                 (J18=Jeighteen) (Jeighteen=his tag & clothing/brand & nickname)
               </p>
-              <p className="text-purple-300 font-semibold text-xl">
+              <p className="text-purple-300 font-semibold text-lg lg:text-xl">
                 Based in the Netherlands, working with artists worldwide.
               </p>
             </div>
