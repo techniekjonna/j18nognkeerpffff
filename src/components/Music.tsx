@@ -214,7 +214,7 @@ export default function Music() {
             ></iframe>
           </div>
 
-          <a
+                    <a
             href="https://youtube.com/@jonnarincon?si=zp6ECLUFUSCXIhhn"
             target="_blank"
             rel="noopener noreferrer"
@@ -222,10 +222,9 @@ export default function Music() {
           >
             Visit Channel
           </a>
-        </div> 
-
-      </div> 
-    </section> 
+        </div> {/* Sluit de YouTube box */}
+      </div> {/* Sluit de inner container div */}
+    </section> /* Sluit de hoofdsectie van de component */
   );
 };
 
