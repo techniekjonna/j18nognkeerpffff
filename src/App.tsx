@@ -16,6 +16,7 @@ function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [currentSection, setCurrentSection] = useState(0);
+  const [aboutScrollStep, setAboutScrollStep] = useState(0); // Track about sub-sections
 
   const sections = ['hero', 'about', 'beats', 'music', 'socials', 'live-studio', 'contact'];
 
@@ -53,34 +54,49 @@ function App() {
   };
 
   const scrollToNext = () => {
-    // Speciaal voor About sectie op mobile: eerst galerij, dan biografie
-    if (currentSection === 1 && window.innerWidth < 768) {
-      const aboutSection = document.getElementById('about');
-      const bioSection = aboutSection?.querySelector('div:last-child'); // Bio is laatste div
-      
-      // Check of we bij galerij zijn of verder moeten naar bio
-      const scrollPosition = window.scrollY;
-      const aboutTop = aboutSection?.offsetTop || 0;
-      
-      if (scrollPosition < aboutTop + 400) {
-        // We zijn nog bovenaan About, scroll naar galerij (center)
-        if (aboutSection) {
-          const targetScroll = aboutTop + (aboutSection.offsetHeight * 0.25);
-          window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+    const isMobile = window.innerWidth < 768;
+    
+    // ALLEEN voor About sectie op mobile: 3 stappen
+    if (currentSection === 1 && isMobile) {
+      if (aboutScrollStep === 0) {
+        // STAP 1: Scroll naar galerij GECENTREERD
+        const gallery = document.getElementById('about-gallery');
+        if (gallery) {
+          const galleryRect = gallery.getBoundingClientRect();
+          const galleryAbsoluteTop = window.scrollY + galleryRect.top;
+          const galleryHeight = galleryRect.height;
+          const windowHeight = window.innerHeight;
+          
+          // Center de galerij: top van galerij + (hoogte galerij / 2) - (window hoogte / 2)
+          const centerPosition = galleryAbsoluteTop + (galleryHeight / 2) - (windowHeight / 2);
+          
+          window.scrollTo({ top: centerPosition, behavior: 'smooth' });
+          setAboutScrollStep(1);
+        }
+      } else if (aboutScrollStep === 1) {
+        // STAP 2: Scroll naar biografie TOP
+        const bio = document.getElementById('about-bio');
+        if (bio) {
+          bio.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setAboutScrollStep(2);
         }
       } else {
-        // We zijn bij galerij, scroll naar biografie
-        if (bioSection) {
-          (bioSection as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // STAP 3: Ga naar beats
+        const beatsSection = document.getElementById('beats');
+        if (beatsSection) {
+          beatsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setCurrentSection(2);
+          setAboutScrollStep(0); // Reset
         }
       }
     } else {
-      // Normale scroll functionaliteit voor andere secties
+      // Normale scroll voor andere secties
       const nextIndex = Math.min(currentSection + 1, sections.length - 1);
       const nextSection = document.getElementById(sections[nextIndex]);
       if (nextSection) {
         nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         setCurrentSection(nextIndex);
+        setAboutScrollStep(0); // Reset about steps
       }
     }
   };
@@ -93,7 +109,13 @@ function App() {
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = document.getElementById(sections[i]);
         if (section && section.offsetTop <= scrollPosition) {
-          setCurrentSection(i);
+          if (currentSection !== i) {
+            setCurrentSection(i);
+            // Reset about step when leaving about section
+            if (i !== 1) {
+              setAboutScrollStep(0);
+            }
+          }
           break;
         }
       }
@@ -101,7 +123,7 @@ function App() {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [currentSection]);
 
   return (
     <div className="min-h-screen">
