@@ -21,7 +21,7 @@ export default function About() {
   return (
     <section id="about" className="py-24 pb-49 px-4 bg-transparent">
       <div className="max-w-[1600px] mx-auto">
-        <div className="grid grid-cols-2 gap-32">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-32">
           {/* GALERIJ - Links met carousel */}
           <div>
             {/* Main Image carousel */}
