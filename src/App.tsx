@@ -53,11 +53,35 @@ function App() {
   };
 
   const scrollToNext = () => {
-    const nextIndex = Math.min(currentSection + 1, sections.length - 1);
-    const nextSection = document.getElementById(sections[nextIndex]);
-    if (nextSection) {
-      nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setCurrentSection(nextIndex);
+    // Speciaal voor About sectie op mobile: eerst galerij, dan biografie
+    if (currentSection === 1 && window.innerWidth < 768) {
+      const aboutSection = document.getElementById('about');
+      const bioSection = aboutSection?.querySelector('div:last-child'); // Bio is laatste div
+      
+      // Check of we bij galerij zijn of verder moeten naar bio
+      const scrollPosition = window.scrollY;
+      const aboutTop = aboutSection?.offsetTop || 0;
+      
+      if (scrollPosition < aboutTop + 400) {
+        // We zijn nog bovenaan About, scroll naar galerij (center)
+        if (aboutSection) {
+          const targetScroll = aboutTop + (aboutSection.offsetHeight * 0.25);
+          window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+        }
+      } else {
+        // We zijn bij galerij, scroll naar biografie
+        if (bioSection) {
+          (bioSection as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    } else {
+      // Normale scroll functionaliteit voor andere secties
+      const nextIndex = Math.min(currentSection + 1, sections.length - 1);
+      const nextSection = document.getElementById(sections[nextIndex]);
+      if (nextSection) {
+        nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setCurrentSection(nextIndex);
+      }
     }
   };
 
