@@ -1,4 +1,4 @@
-import { Music2, ListMusic } from 'lucide-react';
+import { Music2, ListMusic, Youtube, Instagram, Music as MusicIcon } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Music() {
@@ -61,6 +61,34 @@ export default function Music() {
       cover: 'Vlog Foto.png',
       isYoutube: true
     }
+  ];
+
+  // Social media links
+  const socials = [
+    {
+      name: 'Instagram',
+      icon: Instagram,
+      url: 'https://www.instagram.com/jonnarincon/',
+      color: 'from-pink-500 to-purple-500'
+    },
+    {
+      name: 'TikTok',
+      icon: MusicIcon,
+      url: 'https://www.tiktok.com/@jonnarincon',
+      color: 'from-teal-500 to-cyan-500'
+    },
+    {
+      name: 'Apple Music',
+      icon: MusicIcon,
+      url: 'https://music.apple.com/artist/jonna-rincon',
+      color: 'from-red-500 to-pink-500'
+    },
+    {
+      name: 'YouTube Music',
+      icon: Youtube,
+      url: 'https://music.youtube.com/channel/UCxxxxxxx',
+      color: 'from-red-600 to-orange-600'
+    },
   ];
 
   return (
@@ -133,7 +161,7 @@ export default function Music() {
         </div>
 
         {/* COMPILATIONS TAB - GEEN header, direct de covers MET NEON-BORDER */}
-        <div className="glass rounded-2xl p-8 neon-border-subtle">
+        <div className="mb-12 glass rounded-2xl p-8 neon-border-subtle">
           {/* Grid met covers + naam ERBOVEN - 5 kolommen - GECENTREERD */}
           <div className="flex justify-center">
             <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-5 gap-3 max-w-5xl">
@@ -162,6 +190,66 @@ export default function Music() {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* SOCIALS - Kleine boxjes zoals Instagram, TikTok, etc */}
+        <div className="text-center mb-8">
+          <h2 className="text-6xl font-bold mb-4 neon-glow">Socials</h2>
+          <p className="text-xl text-gray-400">Follow me on all platforms</p>
+        </div>
+
+        {/* YouTube als groot featured box */}
+        <div className="mb-8 glass rounded-2xl p-8 neon-border-subtle">
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <Youtube className="w-8 h-8 text-purple-400" />
+            <h3 className="text-3xl font-bold neon-glow">YouTube</h3>
+          </div>
+
+          {/* YouTube Embed */}
+          <div className="rounded-xl overflow-hidden">
+            <iframe
+              width="100%"
+              height="400"
+              src="https://www.youtube.com/embed/videoseries?si=-lcpC5aW0SSgSOXa&amp;list=PLgWPe6V88vwBmK5X5WCsj5kvvCb4IXjkM"
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              style={{ borderRadius: '12px' }}
+            ></iframe>
+          </div>
+
+          <a
+            href="https://youtube.com/@jonnarincon?si=zp6ECLUFUSCXIhhn"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 w-full inline-block text-center py-3 bg-purple-600 hover:bg-purple-700 rounded-xl font-semibold transition-all neon-border-subtle hover:scale-105"
+          >
+            Visit Channel
+          </a>
+        </div>
+
+        {/* Kleine social media boxjes - 4 kolommen grid */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {socials.map((social) => {
+            const Icon = social.icon;
+            return (
+              <a
+                key={social.name}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass rounded-xl p-6 neon-border-subtle hover:neon-border transition-all hover:scale-105 text-center group"
+              >
+                <div className={`w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-br ${social.color} flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                  <Icon className="w-8 h-8 text-white" />
+                </div>
+                <h4 className="font-bold text-white mb-1">{social.name}</h4>
+                <p className="text-sm text-gray-400">Follow me</p>
+              </a>
+            );
+          })}
         </div>
       </div>
     </section>
