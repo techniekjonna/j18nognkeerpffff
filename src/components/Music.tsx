@@ -74,37 +74,35 @@ export default function Music() {
 
         {/* SPOTIFY TAB - Embedded playlisten met switcher */}
         <div className="mb-8 glass rounded-2xl p-8 neon-border-subtle">
-          {/* B: Koptekst linksboven + subtekst gecentreerd */}
-          <div className="mb-6">
-            <div className="flex items-center justify-between mb-4">
-              {/* Links - Logo + Titel */}
-              <div className="flex items-center gap-3">
-                <Music2 className="w-8 h-8 text-purple-400" />
-                <h3 className="text-3xl font-bold neon-glow">Spotify</h3>
-              </div>
-
-              {/* Rechts - Playlist Switcher Bolletjes */}
-              <div className="flex gap-3">
-                {spotifyPlaylists.map((playlist, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setCurrentPlaylist(index)}
-                    className={`w-4 h-4 rounded-full transition-all ${
-                      currentPlaylist === index
-                        ? 'bg-purple-500 w-8'
-                        : 'bg-gray-600 hover:bg-gray-500'
-                    }`}
-                    title={playlist.name}
-                    aria-label={`Switch to ${playlist.name}`}
-                  />
-                ))}
-              </div>
+          {/* AANGEPAST: Koptekst + subtekst op DEZELFDE LIJN */}
+          <div className="flex items-center justify-between mb-6">
+            {/* Links - Logo + Titel */}
+            <div className="flex items-center gap-3">
+              <Music2 className="w-8 h-8 text-purple-400" />
+              <h3 className="text-3xl font-bold neon-glow">Spotify</h3>
             </div>
-            
-            {/* B: Subtekst gecentreerd, text-xl */}
-            <p className="text-xl text-gray-400 text-center">
+
+            {/* Midden - Subtekst (Top Tracks) */}
+            <p className="text-xl text-gray-400">
               {spotifyPlaylists[currentPlaylist].name}
             </p>
+
+            {/* Rechts - Playlist Switcher Bolletjes */}
+            <div className="flex gap-3">
+              {spotifyPlaylists.map((playlist, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentPlaylist(index)}
+                  className={`w-4 h-4 rounded-full transition-all ${
+                    currentPlaylist === index
+                      ? 'bg-purple-500 w-8'
+                      : 'bg-gray-600 hover:bg-gray-500'
+                  }`}
+                  title={playlist.name}
+                  aria-label={`Switch to ${playlist.name}`}
+                />
+              ))}
+            </div>
           </div>
 
           {/* Spotify Embed met fade transition */}
@@ -142,43 +140,47 @@ export default function Music() {
 
         {/* COMPILATIONS TAB - Alleen covers met naam */}
         <div className="glass rounded-2xl p-8 neon-border-subtle">
-          {/* C: Koptekst linksboven + subtekst gecentreerd */}
-          <div className="mb-6">
-            <div className="flex items-center gap-3 mb-4">
+          {/* AANGEPAST: Koptekst + subtekst op DEZELFDE LIJN */}
+          <div className="flex items-center justify-between mb-6">
+            {/* Links - Logo + Titel */}
+            <div className="flex items-center gap-3">
               <ListMusic className="w-8 h-8 text-purple-400" />
               <h3 className="text-3xl font-bold neon-glow">Compilations</h3>
             </div>
-            {/* C: Subtekst gecentreerd, text-xl */}
-            <p className="text-xl text-gray-400 text-center">
+
+            {/* Rechts - Subtekst */}
+            <p className="text-xl text-gray-400">
               Curated playlists for every mood
             </p>
           </div>
 
-          {/* Grid met covers + naam ERBOVEN - 6 kolommen */}
-          <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3">
-            {compilations.map((compilation) => (
-              <a
-                key={compilation.id}
-                href={compilation.url.replace('/embed/', '/')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group text-center"
-              >
-                {/* Naam BOVEN cover */}
-                <h4 className="text-sm font-bold mb-2 text-purple-300 truncate">
-                  {compilation.name}
-                </h4>
-                
-                {/* Cover - aspect square */}
-                <div className="aspect-square rounded-lg overflow-hidden hover:scale-105 transition-all glass">
-                  <img
-                    src={compilation.cover}
-                    alt={compilation.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </a>
-            ))}
+          {/* Grid met covers + naam ERBOVEN - 6 kolommen - GECENTREERD */}
+          <div className="flex justify-center">
+            <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-5 gap-3 max-w-5xl">
+              {compilations.map((compilation) => (
+                <a
+                  key={compilation.id}
+                  href={compilation.url.replace('/embed/', '/')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group text-center"
+                >
+                  {/* Naam BOVEN cover */}
+                  <h4 className="text-sm font-bold mb-2 text-purple-300 truncate">
+                    {compilation.name}
+                  </h4>
+                  
+                  {/* Cover - aspect square */}
+                  <div className="aspect-square rounded-lg overflow-hidden hover:scale-105 transition-all glass">
+                    <img
+                      src={compilation.cover}
+                      alt={compilation.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
