@@ -1,4 +1,4 @@
-import { Music2, ListMusic } from 'lucide-react';
+import { Music2, ListMusic, Youtube } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Music() {
@@ -139,7 +139,7 @@ export default function Music() {
         </div>
 
         {/* COMPILATIONS TAB - Alleen covers met naam */}
-        <div className="glass rounded-2xl p-8 neon-border-subtle">
+        <div className="mb-8 glass rounded-2xl p-8 neon-border-subtle">
           {/* AANGEPAST: Koptekst + subtekst op DEZELFDE LIJN */}
           <div className="flex items-center justify-between mb-6">
             {/* Links - Logo + Titel */}
@@ -182,6 +182,38 @@ export default function Music() {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* YOUTUBE SECTIE - NIEUW TOEGEVOEGD */}
+        <div className="glass rounded-2xl p-8 neon-border-subtle">
+          <div className="flex items-center gap-3 mb-6">
+            <Youtube className="w-8 h-8 text-purple-400" />
+            <h3 className="text-3xl font-bold neon-glow">YouTube</h3>
+          </div>
+
+          {/* YouTube Embed */}
+          <div className="rounded-xl overflow-hidden">
+            <iframe
+              width="100%"
+              height="400"
+              src="https://www.youtube.com/embed/videoseries?si=-lcpC5aW0SSgSOXa&amp;list=PLgWPe6V88vwBmK5X5WCsj5kvvCb4IXjkM"
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              style={{ borderRadius: '12px' }}
+            ></iframe>
+          </div>
+
+          <a
+            href="https://youtube.com/@jonnarincon?si=zp6ECLUFUSCXIhhn"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 w-full inline-block text-center py-3 bg-purple-600 hover:bg-purple-700 rounded-xl font-semibold transition-all neon-border-subtle hover:scale-105"
+          >
+            Visit Channel
+          </a>
         </div>
       </div>
     </section>
