@@ -203,7 +203,7 @@ export default function Music() {
           <div className="rounded-xl overflow-hidden">
             <iframe
               width="100%"
-              height="900"
+              height="500"
               src="https://www.youtube.com/embed/videoseries?si=-lcpC5aW0SSgSOXa&amp;list=PLgWPe6V88vwBmK5X5WCsj5kvvCb4IXjkM"
               title="YouTube video player"
               frameBorder="0"
