@@ -192,12 +192,6 @@ export default function Music() {
           </div>
         </div>
 
-        {/* SOCIALS - Kleine boxjes zoals Instagram, TikTok, etc */}
-        <div className="text-center mb-8">
-          <h2 className="text-6xl font-bold mb-4 neon-glow">Socials</h2>
-          <p className="text-xl text-gray-400">Follow me on all platforms</p>
-        </div>
-
         {/* YouTube als groot featured box */}
         <div className="mb-8 glass rounded-2xl p-8 neon-border-subtle">
           <div className="flex items-center justify-center gap-3 mb-6">
@@ -229,4 +223,3 @@ export default function Music() {
             Visit Channel
           </a>
         </div>
-}
