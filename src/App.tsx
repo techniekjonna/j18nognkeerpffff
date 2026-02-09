@@ -56,32 +56,22 @@ function App() {
   const scrollToNext = () => {
     const isMobile = window.innerWidth < 768;
     
-    // ALLEEN voor About sectie op mobile: 3 stappen
+    // ALLEEN voor About sectie op mobile: 2 stappen (galerij step verwijderd)
     if (currentSection === 1 && isMobile) {
       if (aboutScrollStep === 0) {
-        // STAP 1: Scroll naar galerij GECENTREERD
-        const gallery = document.getElementById('about-gallery');
-        if (gallery) {
-          const galleryRect = gallery.getBoundingClientRect();
-          const galleryAbsoluteTop = window.scrollY + galleryRect.top;
-          const galleryHeight = galleryRect.height;
-          const windowHeight = window.innerHeight;
-          
-          // Center de galerij: top van galerij + (hoogte galerij / 2) - (window hoogte / 2)
-          const centerPosition = galleryAbsoluteTop + (galleryHeight / 2) - (windowHeight / 2);
-          
-          window.scrollTo({ top: centerPosition, behavior: 'smooth' });
-          setAboutScrollStep(1);
-        }
-      } else if (aboutScrollStep === 1) {
-        // STAP 2: Scroll naar biografie TOP
+        // STAP 1: Scroll naar biografie met OFFSET (logo + scroll button ruimte)
         const bio = document.getElementById('about-bio');
         if (bio) {
-          bio.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          setAboutScrollStep(2);
+          const bioRect = bio.getBoundingClientRect();
+          const bioAbsoluteTop = window.scrollY + bioRect.top;
+          // Offset: 100px voor logo bovenaan + extra ruimte
+          const offsetPosition = bioAbsoluteTop - 120;
+          
+          window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+          setAboutScrollStep(1);
         }
       } else {
-        // STAP 3: Ga naar beats
+        // STAP 2: Ga naar beats
         const beatsSection = document.getElementById('beats');
         if (beatsSection) {
           beatsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
