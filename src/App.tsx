@@ -18,14 +18,16 @@ function App() {
   const [currentSection, setCurrentSection] = useState(0);
   const [aboutScrollStep, setAboutScrollStep] = useState(0);
   const [scrollDirection, setScrollDirection] = useState<'down' | 'up'>('down');
+  const [hasClickedButton, setHasClickedButton] = useState(false);
 
-  // Dynamische sections: mobile heeft compilations + youtube, desktop niet
+  // Dynamische sections: mobile heeft compilations + youtube apart, desktop heeft youtube ook
   const getSections = () => {
     const isMobile = window.innerWidth < 768;
     if (isMobile) {
       return ['hero', 'about', 'beats', 'music', 'compilations', 'youtube', 'socials', 'live-studio', 'contact'];
     }
-    return ['hero', 'about', 'beats', 'music', 'socials', 'live-studio', 'contact'];
+    // Desktop: youtube is ook aparte sectie (niet overslaan)
+    return ['hero', 'about', 'beats', 'music', 'youtube', 'socials', 'live-studio', 'contact'];
   };
 
   const [sections, setSections] = useState(getSections());
@@ -74,6 +76,11 @@ function App() {
 
   const scrollToNext = () => {
     const isMobile = window.innerWidth < 768;
+    
+    // Mark button as clicked
+    if (!hasClickedButton) {
+      setHasClickedButton(true);
+    }
     
     if (scrollDirection === 'down') {
       // SCROLL NAAR BENEDEN
@@ -158,7 +165,9 @@ function App() {
   // Bepaal button content
   const isAtEnd = currentSection === sections.length - 1;
   const isAtStart = currentSection === 0;
-  const showText = isAtStart || isAtEnd;
+  
+  // Tekst tonen: (1) niet geklikt OF (2) helemaal onderaan
+  const showText = !hasClickedButton || isAtEnd;
   const buttonText = scrollDirection === 'up' ? 'Back' : 'Click Me!';
 
   return (
@@ -179,11 +188,12 @@ function App() {
         <div className="hidden md:block fixed bottom-8 left-8 z-50">
           <button
             onClick={scrollToNext}
-            className="animate-bounce cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300 w-[80px]"
+            className="animate-bounce cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300"
+            style={{ width: showText ? '80px' : '56px' }}
             aria-label="Scroll to next section"
           >
             <div className="flex flex-col items-center justify-center gap-2 min-h-[44px]">
-              {showText && <span className="text-sm text-purple-300 font-light">{buttonText}</span>}
+              {showText && <span className="text-sm text-purple-300 font-light whitespace-nowrap">{buttonText}</span>}
               <svg 
                 className={`w-5 h-5 text-purple-400 transition-transform duration-300 ${scrollDirection === 'up' ? 'rotate-180' : ''}`} 
                 fill="none" 
@@ -196,15 +206,16 @@ function App() {
           </button>
         </div>
 
-        {/* MOBILE - ALTIJD linksonder, GEEN bounce, GEEN fade transitions */}
+        {/* MOBILE - linksonder, GEEN bounce */}
         <div className="md:hidden fixed bottom-8 left-8 z-50">
           <button
             onClick={scrollToNext}
-            className="cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300 w-[100px]"
+            className="cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300"
+            style={{ width: showText ? '100px' : '56px' }}
             aria-label="Scroll to next section"
           >
             <div className="flex flex-col items-center justify-center gap-2 min-h-[44px]">
-              {showText && <span className="text-xs text-purple-300 font-light">{buttonText}</span>}
+              {showText && <span className="text-xs text-purple-300 font-light whitespace-nowrap">{buttonText}</span>}
               <svg 
                 className={`w-5 h-5 text-purple-400 transition-transform duration-300 ${scrollDirection === 'up' ? 'rotate-180' : ''}`} 
                 fill="none" 
