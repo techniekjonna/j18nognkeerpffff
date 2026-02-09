@@ -32,7 +32,7 @@ export default function Socials() {
     <section id="socials" className="py-64 pb-64 px-4 bg-transparent">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-6xl font-bold mb-4 neon-glow">Socials</h2>
+          <h2 className="text-3xl font-bold mb-4 neon-glow">Socials</h2>
           <p className="text-xl text-gray-400">Follow me on all platforms</p>
         </div>
 
