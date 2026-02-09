@@ -165,7 +165,7 @@ export default function Music() {
         </div>
 
         {/* YOUTUBE SECTIE HEADER - Net als Music */}
-        <div className="text-center mb-16 mt-96">
+        <div className="text-center mb-32 mt-96">
           <h2 className="text-6xl font-bold mb-4 neon-glow">YouTube</h2>
           <p className="text-xl text-gray-400">Watch my latest DJ sets and vlogs</p>
         </div>
