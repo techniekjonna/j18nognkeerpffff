@@ -63,9 +63,9 @@ export default function Music() {
 
   return (
     <>
-      {/* MUSIC SECTIE - Desktop: normaal, Mobile: min-h-screen centered */}
+      {/* MUSIC SECTIE - Desktop: normaal, Mobile: min-h-screen centered + 15% kleiner */}
       <section id="music" className="py-12 md:py-24 px-4 bg-transparent md:min-h-0 min-h-screen flex items-center">
-        <div className="max-w-7xl mx-auto w-full">
+        <div className="max-w-7xl mx-auto w-full scale-85 md:scale-100 origin-center">
           {/* Header - GEEN subtekst, minder margin */}
           <div className="text-center mb-8">
             <h2 className="text-3xl md:text-6xl font-bold neon-glow">Music</h2>
