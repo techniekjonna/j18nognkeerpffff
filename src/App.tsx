@@ -159,7 +159,7 @@ function App() {
   const isAtEnd = currentSection === sections.length - 1;
   const isAtStart = currentSection === 0;
   const showText = isAtStart || isAtEnd;
-  const buttonText = scrollDirection === 'up' ? 'Back' : 'Scroll';
+  const buttonText = scrollDirection === 'up' ? 'Back' : 'Click Me!';
 
   return (
     <div className="min-h-screen">
@@ -173,9 +173,9 @@ function App() {
         onCheckout={handleCheckout}
       />
 
-      {/* Scroll Button */}
+      {/* Scroll Button - ALTIJD LINKSONDER */}
       <>
-        {/* DESKTOP */}
+        {/* DESKTOP - linksonder met bounce */}
         <div className="hidden md:block fixed bottom-8 left-8 z-50">
           <button
             onClick={scrollToNext}
@@ -196,35 +196,15 @@ function App() {
           </button>
         </div>
 
-        {/* MOBILE - Midden met bounce */}
-        <div className={`md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-50 transition-opacity duration-500 ${
-          currentSection === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}>
+        {/* MOBILE - ALTIJD linksonder, GEEN bounce, GEEN fade transitions */}
+        <div className="md:hidden fixed bottom-8 left-8 z-50">
           <button
             onClick={scrollToNext}
-            className="animate-bounce cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300"
-            aria-label="Scroll to next section"
-          >
-            <div className="flex flex-col items-center gap-2">
-              <span className="text-sm text-purple-300 font-light">Scroll</span>
-              <svg className="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-              </svg>
-            </div>
-          </button>
-        </div>
-
-        {/* MOBILE - Linksonder zonder bounce */}
-        <div className={`md:hidden fixed bottom-8 left-8 z-50 transition-opacity duration-500 ${
-          currentSection > 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}>
-          <button
-            onClick={scrollToNext}
-            className="cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300 w-[80px]"
+            className="cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300 w-[100px]"
             aria-label="Scroll to next section"
           >
             <div className="flex flex-col items-center justify-center gap-2 min-h-[44px]">
-              {showText && <span className="text-sm text-purple-300 font-light">{buttonText}</span>}
+              {showText && <span className="text-xs text-purple-300 font-light">{buttonText}</span>}
               <svg 
                 className={`w-5 h-5 text-purple-400 transition-transform duration-300 ${scrollDirection === 'up' ? 'rotate-180' : ''}`} 
                 fill="none" 

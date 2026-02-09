@@ -63,21 +63,27 @@ export default function Music() {
 
   return (
     <>
-      {/* MUSIC SECTIE - Desktop: normaal, Mobile: min-h-screen centered + 15% kleiner */}
+      {/* MUSIC SECTIE */}
       <section id="music" className="py-12 md:py-24 px-4 bg-transparent md:min-h-0 min-h-screen flex items-center">
         <div className="max-w-7xl mx-auto w-full scale-85 md:scale-100 origin-center">
-          {/* Header - GEEN subtekst, minder margin */}
+          {/* Header - Mobile: playlist naam, Desktop: "Music" */}
           <div className="text-center mb-8">
-            <h2 className="text-3xl md:text-6xl font-bold neon-glow">Music</h2>
+            <h2 className="text-3xl md:text-6xl font-bold neon-glow">
+              <span className="md:hidden">{spotifyPlaylists[currentPlaylist].name}</span>
+              <span className="hidden md:block">Music</span>
+            </h2>
           </div>
 
           {/* Spotify Player */}
           <div className="glass rounded-2xl p-8 neon-border-subtle">
+            {/* Switcher bolletjes - Mobile: gecentreerd, Desktop: met playlist naam */}
             <div className="flex items-center justify-center gap-6 mb-6">
-              <p className="text-2xl md:text-3xl font-bold neon-glow">
+              {/* Desktop: playlist naam links van bolletjes */}
+              <p className="hidden md:block text-2xl md:text-3xl font-bold neon-glow">
                 {spotifyPlaylists[currentPlaylist].name}
               </p>
 
+              {/* Bolletjes - altijd gecentreerd */}
               <div className="flex gap-3">
                 {spotifyPlaylists.map((playlist, index) => (
                   <button
@@ -129,9 +135,14 @@ export default function Music() {
         </div>
       </section>
 
-      {/* COMPILATIONS - Desktop: direct onder Spotify, Mobile: eigen fullscreen sectie */}
+      {/* COMPILATIONS - Mobile: header "Playlists", Desktop: geen header */}
       <section id="compilations" className="py-12 md:py-0 px-4 bg-transparent md:min-h-0 min-h-screen flex items-center">
         <div className="max-w-7xl mx-auto w-full">
+          {/* Header - ALLEEN MOBILE */}
+          <div className="text-center mb-8 md:hidden">
+            <h2 className="text-3xl font-bold neon-glow">Playlists</h2>
+          </div>
+
           <div className="glass rounded-2xl p-8 neon-border-subtle">
             <div className="flex justify-center">
               <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-5 gap-3 max-w-5xl">
@@ -162,10 +173,10 @@ export default function Music() {
         </div>
       </section>
 
-      {/* YOUTUBE - Desktop: direct onder Compilations, Mobile: eigen fullscreen sectie */}
+      {/* YOUTUBE - Mobile: scale 85% (zelfde als Music), Desktop: normaal */}
       <section id="youtube" className="py-12 md:py-24 md:mt-96 px-4 bg-transparent md:min-h-0 min-h-screen flex items-center">
-        <div className="max-w-7xl mx-auto w-full">
-          {/* Header - Desktop: grote margin top, Mobile: geen */}
+        <div className="max-w-7xl mx-auto w-full scale-85 md:scale-100 origin-center">
+          {/* Header */}
           <div className="text-center mb-12 md:mb-16">
             <h2 className="text-3xl md:text-6xl font-bold mb-4 neon-glow">YouTube</h2>
             <p className="text-base md:text-xl text-gray-400">Watch my latest DJ sets and vlogs</p>
