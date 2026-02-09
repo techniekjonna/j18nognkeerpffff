@@ -67,8 +67,13 @@ function App() {
           if (bio) {
             const bioRect = bio.getBoundingClientRect();
             const bioAbsoluteTop = window.scrollY + bioRect.top;
-            const offsetPosition = bioAbsoluteTop - 120;
-            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+            const bioHeight = bioRect.height;
+            const windowHeight = window.innerHeight;
+            
+            // Center biografie: top + (hoogte / 2) - (window / 2)
+            const centerPosition = bioAbsoluteTop + (bioHeight / 2) - (windowHeight / 2);
+            
+            window.scrollTo({ top: centerPosition, behavior: 'smooth' });
             setAboutScrollStep(1);
           }
         } else {
