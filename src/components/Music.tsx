@@ -231,25 +231,29 @@ export default function Music() {
     </div>
 
     {/* YouTube Embed */}
-    <iframe
-      width="100%"
-      height="500"
-      src="https://www.youtube.com/embed/videoseries?si=-lcpC5aW0SSgSOXa&amp;list=PLgWPe6V88vwBmK5X5WCsj5kvvCb4IXjkM"
-      title="YouTube video player"
-      frameBorder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerPolicy="strict-origin-when-cross-origin"
-      allowFullScreen
-      style={{ borderRadius: '12px' }}
-    ></iframe>
-  </div>
+            <iframe
+              width="100%"
+              height="500"
+              src="https://www.youtube.com/embed/videoseries?si=-lcpC5aW0SSgSOXa&amp;list=PLgWPe6V88vwBmK5X5WCsj5kvvCb4IXjkM"
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              style={{ borderRadius: '12px' }}
+            ></iframe>
+          </div>
 
-
-    href="https://youtube.com"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="mt-6 w-full inline-block text-center py-3 bg-purple-600 hover:bg-purple-700 rounded-xl font-semibold transition-all neon-border-subtle hover:scale-105"
-  >
-    Visit Channel
-  </a>
-</div>
+          <a
+            href="https://youtube.com/@jonnarincon?si=zp6ECLUFUSCXIhhn"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 w-full inline-block text-center py-3 bg-purple-600 hover:bg-purple-700 rounded-xl font-semibold transition-all neon-border-subtle hover:scale-105"
+          >
+            Visit Channel
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
