@@ -19,9 +19,9 @@ export default function About() {
   };
 
   return (
-    <section id="about" className="py-24 pb-49 px-4 bg-transparent">
+    <section id="about" className="py-8 md:py-24 pb-49 px-4 bg-transparent">
       <div className="max-w-[1600px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-32">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-32">
           {/* GALERIJ - Met ID en extra spacing op mobile */}
           <div id="about-gallery" className="py-12 md:py-0">
             {/* Main Image carousel */}
@@ -76,9 +76,9 @@ export default function About() {
             </div>
           </div>
 
-          {/* BIO - Met ID en VEEL KLEINERE TEKST + EXTRA PADDING TOP MOBILE */}
-          <div id="about-bio" className="pt-24 md:pt-0">
-            <h3 className="text-2xl lg:text-4xl font-bold mb-4 neon-glow">About Jonna</h3>
+          {/* BIO - Met ID en VEEL KLEINERE TEKST + MINDER PADDING TOP MOBILE */}
+          <div id="about-bio" className="pt-4 md:pt-0">
+            <h3 className="text-2xl lg:text-4xl font-bold mb-2 md:mb-4 neon-glow">About Jonna</h3>
             <div className="space-y-2 text-gray-300 text-xs lg:text-lg leading-relaxed">
               <p>
                 Jonathan aka <span className="text-purple-400 font-semibold">j18</span> is a human being with a creative mind which is described by many people as <span className="italic">"not from this world"</span>. You may already recognize his J18 tag at the beginning and/or end of every track, or by the clock sound in his work.
