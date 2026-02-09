@@ -112,9 +112,17 @@ function App() {
         const targetElement = document.getElementById(sections[nextIndex]);
         
         if (targetElement) {
-          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          setCurrentSection(nextIndex);
-          setAboutScrollStep(0);
+          // Music sectie op desktop: scroll hoger (met offset)
+          if (sections[nextIndex] === 'music' && !isMobile) {
+            const elementTop = targetElement.offsetTop;
+            window.scrollTo({ top: elementTop - 80, behavior: 'smooth' });
+            setCurrentSection(nextIndex);
+            setAboutScrollStep(0);
+          } else {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setCurrentSection(nextIndex);
+            setAboutScrollStep(0);
+          }
         }
         
         // Als we bij laatste sectie zijn, wissel richting
@@ -128,8 +136,15 @@ function App() {
       const targetElement = document.getElementById(sections[prevIndex]);
       
       if (targetElement) {
-        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setCurrentSection(prevIndex);
+        // Music sectie op desktop: scroll hoger (met offset)
+        if (sections[prevIndex] === 'music' && !isMobile) {
+          const elementTop = targetElement.offsetTop;
+          window.scrollTo({ top: elementTop - 80, behavior: 'smooth' });
+          setCurrentSection(prevIndex);
+        } else {
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setCurrentSection(prevIndex);
+        }
       }
       
       // Als we terug bij hero zijn, wissel richting
