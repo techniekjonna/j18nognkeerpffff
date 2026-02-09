@@ -382,7 +382,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
     <section id="beats" className="min-h-screen py-24 px-4 bg-transparent flex flex-col">
       <div className="max-w-7xl mx-auto w-full flex-1 flex flex-col">
         <div className="text-center mb-12">
-          <h2 className="text-6xl font-bold mb-4 neon-glow">Beat Store</h2>
+          <h2 className="text-3xl md:text-6xl font-bold mb-4 neon-glow">Beat Store</h2>
           <p className="text-xl text-gray-400">Premium beats ready for your next hit</p>
         </div>
 
@@ -447,11 +447,11 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             <p className="text-2xl text-gray-400">No beats found</p>
           </div>
         ) : viewMode === 'list' ? (
-          <div className="space-y-2 flex-1">
+          <div className="space-y-2">
             {currentBeats.map((beat, index) => (
               <div
                 key={beat.id}
-                className="glass hover:bg-purple-900/20 rounded-xl p-4 transition-all hover:scale-[1.02] group"
+                className="glass hover:bg-purple-900/20 rounded-xl p-4 transition-all hover:scale-[1.02] group scale-75 md:scale-100 origin-left"
               >
                 <div className="grid grid-cols-12 gap-4 items-center">
                   <div className="col-span-1 text-gray-400 text-sm font-semibold">
@@ -506,11 +506,11 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3 flex-1 content-start">
+          <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3">
             {currentBeats.map((beat) => (
               <div
                 key={beat.id}
-                className="glass rounded-xl overflow-hidden hover:scale-[1.02] transition-all group flex flex-col"
+                className="glass rounded-xl overflow-hidden hover:scale-[1.02] transition-all group flex flex-col scale-75 md:scale-100"
                 style={{ minHeight: '240px' }}
               >
                 <div className="relative aspect-square">
@@ -562,7 +562,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
           </div>
         )}
 
-        {/* Pagination - Pijlen + Nummer */}
+        {/* Pagination - Pijlen + Nummer - HOGER GEPLAATST */}
         {filteredBeats.length > BEATS_PER_PAGE && (
           <div className="mt-2 flex items-center justify-center gap-4">
             <button
