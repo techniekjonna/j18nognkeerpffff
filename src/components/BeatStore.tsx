@@ -326,8 +326,12 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
   
-  // Lijst: 7 beats, Grid: 12 beats
-  const BEATS_PER_PAGE = viewMode === 'list' ? 7 : 12;
+  // Mobile list: 5, Desktop list: 7, Grid: 12
+  const getBeatsPerPage = () => {
+    if (viewMode === 'grid') return 12;
+    return window.innerWidth < 768 ? 5 : 7;
+  };
+  const BEATS_PER_PAGE = getBeatsPerPage();
 
   useEffect(() => {
     filterBeats();
@@ -381,9 +385,8 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
   return (
     <section id="beats" className="min-h-screen py-24 px-4 bg-transparent flex flex-col">
       <div className="max-w-7xl mx-auto w-full flex-1 flex flex-col">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-6xl font-bold mb-4 neon-glow">Beat Store</h2>
-          <p className="text-xl text-gray-400"></p>
+        <div className="text-center mb-6">
+          <h2 className="text-3xl md:text-6xl font-bold neon-glow">Beat Store</h2>
         </div>
 
         {/* Search + Filters */}
@@ -447,19 +450,19 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             <p className="text-2xl text-gray-400">No beats found</p>
           </div>
         ) : viewMode === 'list' ? (
-          <div className="space-y-2">
+          <div className="space-y-1 md:space-y-2">
             {currentBeats.map((beat, index) => (
               <div
                 key={beat.id}
-                className="glass hover:bg-purple-900/20 rounded-xl p-4 transition-all hover:scale-[1.02] group scale-75 md:scale-100 origin-left"
+                className="glass hover:bg-purple-900/20 rounded-xl p-2 md:p-4 transition-all hover:scale-[1.02] group"
               >
-                <div className="grid grid-cols-12 gap-4 items-center">
-                  <div className="col-span-1 text-gray-400 text-sm font-semibold">
+                <div className="grid grid-cols-12 gap-2 md:gap-4 items-center">
+                  <div className="col-span-1 text-gray-400 text-xs md:text-sm font-semibold">
                     {currentPage * BEATS_PER_PAGE + index + 1}
                   </div>
 
-                  <div className="col-span-5 flex items-center gap-4">
-                    <div className="relative w-16 h-16 flex-shrink-0">
+                  <div className="col-span-5 flex items-center gap-2 md:gap-4">
+                    <div className="relative w-10 h-10 md:w-16 md:h-16 flex-shrink-0">
                       <img
                         src={beat.artwork_url}
                         alt={beat.title}
@@ -470,35 +473,35 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
                         className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg"
                       >
                         {playingId === beat.id ? (
-                          <Pause className="w-6 h-6 text-white" fill="currentColor" />
+                          <Pause className="w-4 h-4 md:w-6 md:h-6 text-white" fill="currentColor" />
                         ) : (
-                          <Play className="w-6 h-6 text-white ml-1" fill="currentColor" />
+                          <Play className="w-4 h-4 md:w-6 md:h-6 text-white ml-1" fill="currentColor" />
                         )}
                       </button>
                     </div>
                     <div className="min-w-0">
-                      <p className="text-white font-semibold truncate">{beat.title}</p>
-                      <p className="text-gray-400 text-sm truncate">{beat.artist}</p>
+                      <p className="text-white text-xs md:text-base font-semibold truncate">{beat.title}</p>
+                      <p className="text-gray-400 text-xs md:text-sm truncate">{beat.artist}</p>
                     </div>
                   </div>
 
-                  <div className="col-span-2 text-gray-400 text-sm truncate">
+                  <div className="col-span-2 text-gray-400 text-xs md:text-sm truncate">
                     {beat.genre}
                   </div>
 
-                  <div className="col-span-2 text-gray-400 text-sm">
+                  <div className="col-span-2 text-gray-400 text-xs md:text-sm">
                     {beat.bpm} BPM • {beat.key}
                   </div>
 
-                  <div className="col-span-2 flex items-center justify-end gap-3">
-                    <span className="text-xl font-bold text-purple-400">
+                  <div className="col-span-2 flex items-center justify-end gap-2 md:gap-3">
+                    <span className="text-sm md:text-xl font-bold text-purple-400">
                       €{beat.price.toFixed(2)}
                     </span>
                     <button
                       onClick={() => onAddToCart(beat, 'basic')}
-                      className="p-2 bg-purple-600 hover:bg-purple-700 rounded-full transition-all hover:scale-110"
+                      className="p-1.5 md:p-2 bg-purple-600 hover:bg-purple-700 rounded-full transition-all hover:scale-110"
                     >
-                      <ShoppingCart className="w-5 h-5" />
+                      <ShoppingCart className="w-4 h-4 md:w-5 md:h-5" />
                     </button>
                   </div>
                 </div>
@@ -506,12 +509,12 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-1.5 md:gap-3">
             {currentBeats.map((beat) => (
               <div
                 key={beat.id}
-                className="glass rounded-xl overflow-hidden hover:scale-[1.02] transition-all group flex flex-col scale-75 md:scale-100"
-                style={{ minHeight: '240px' }}
+                className="glass rounded-xl overflow-hidden hover:scale-[1.02] transition-all group flex flex-col"
+                style={{ minHeight: '180px' }}
               >
                 <div className="relative aspect-square">
                   <img
@@ -524,29 +527,29 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
                     className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     {playingId === beat.id ? (
-                      <Pause className="w-8 h-8 text-white" fill="currentColor" />
+                      <Pause className="w-6 h-6 md:w-8 md:h-8 text-white" fill="currentColor" />
                     ) : (
-                      <Play className="w-8 h-8 text-white ml-1" fill="currentColor" />
+                      <Play className="w-6 h-6 md:w-8 md:h-8 text-white ml-1" fill="currentColor" />
                     )}
                   </button>
                   {beat.featured && (
-                    <div className="absolute top-2 right-2 bg-purple-600 text-white px-2 py-1 rounded text-xs font-bold">
+                    <div className="absolute top-1 right-1 md:top-2 md:right-2 bg-purple-600 text-white px-1.5 py-0.5 md:px-2 md:py-1 rounded text-xs font-bold">
                       ⭐
                     </div>
                   )}
                 </div>
 
-                <div className="p-3 flex-1 flex flex-col">
-                  <h3 className="text-sm font-bold mb-1 truncate">{beat.title}</h3>
-                  <p className="text-xs text-gray-400 mb-2 truncate">{beat.genre}</p>
+                <div className="p-2 md:p-3 flex-1 flex flex-col">
+                  <h3 className="text-xs md:text-sm font-bold mb-1 truncate">{beat.title}</h3>
+                  <p className="text-xs text-gray-400 mb-1 md:mb-2 truncate">{beat.genre}</p>
 
-                  <div className="flex gap-1 mb-2">
-                    <span className="px-2 py-0.5 bg-purple-900/30 rounded text-xs">{beat.bpm}</span>
-                    <span className="px-2 py-0.5 bg-purple-900/30 rounded text-xs">{beat.key}</span>
+                  <div className="flex gap-1 mb-1 md:mb-2">
+                    <span className="px-1.5 md:px-2 py-0.5 bg-purple-900/30 rounded text-xs">{beat.bpm}</span>
+                    <span className="px-1.5 md:px-2 py-0.5 bg-purple-900/30 rounded text-xs">{beat.key}</span>
                   </div>
 
                   <div className="mt-auto flex items-center justify-between">
-                    <span className="text-base font-black text-purple-400">
+                    <span className="text-sm md:text-base font-black text-purple-400">
                       €{beat.price.toFixed(0)}
                     </span>
                     <button
