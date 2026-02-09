@@ -210,7 +210,7 @@ function App() {
         <div className="hidden md:block fixed bottom-8 left-8 z-50">
           <button
             onClick={scrollToNext}
-            className="animate-bounce cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300"
+            className="animate-bounce cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300 w-[80px]"
             aria-label="Scroll to next section"
           >
             <div className="flex flex-col items-center justify-center gap-2 min-h-[44px]">
@@ -252,7 +252,7 @@ function App() {
         }`}>
           <button
             onClick={scrollToNext}
-            className="cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300"
+            className="cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300 w-[80px]"
             aria-label="Scroll to next section"
           >
             <div className="flex flex-col items-center justify-center gap-2 min-h-[44px]">
