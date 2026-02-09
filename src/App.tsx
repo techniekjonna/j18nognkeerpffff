@@ -19,8 +19,25 @@ function App() {
   const [aboutScrollStep, setAboutScrollStep] = useState(0);
   const [scrollDirection, setScrollDirection] = useState<'down' | 'up'>('down');
 
-  // YouTube is nu een aparte sectie binnen Music
-  const sections = ['hero', 'about', 'beats', 'music', 'youtube', 'socials', 'live-studio', 'contact'];
+  // Dynamische sections: mobile heeft compilations + youtube, desktop niet
+  const getSections = () => {
+    const isMobile = window.innerWidth < 768;
+    if (isMobile) {
+      return ['hero', 'about', 'beats', 'music', 'compilations', 'youtube', 'socials', 'live-studio', 'contact'];
+    }
+    return ['hero', 'about', 'beats', 'music', 'socials', 'live-studio', 'contact'];
+  };
+
+  const [sections, setSections] = useState(getSections());
+
+  // Update sections bij window resize
+  useEffect(() => {
+    const handleResize = () => {
+      setSections(getSections());
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const handleAddToCart = (beat: Beat, license: 'basic' | 'premium' | 'exclusive') => {
     let price = beat.price;
@@ -70,9 +87,7 @@ function App() {
             const bioHeight = bioRect.height;
             const windowHeight = window.innerHeight;
             
-            // Center biografie: top + (hoogte / 2) - (window / 2)
             const centerPosition = bioAbsoluteTop + (bioHeight / 2) - (windowHeight / 2);
-            
             window.scrollTo({ top: centerPosition, behavior: 'smooth' });
             setAboutScrollStep(1);
           }
@@ -87,29 +102,12 @@ function App() {
       } else {
         // Normale scroll
         const nextIndex = Math.min(currentSection + 1, sections.length - 1);
+        const targetElement = document.getElementById(sections[nextIndex]);
         
-        // YouTube is onderdeel van Music, scroll naar YouTube header
-        let targetElement;
-        if (sections[nextIndex] === 'youtube') {
-          // Scroll naar YouTube header binnen Music sectie
-          const musicSection = document.getElementById('music');
-          if (musicSection) {
-            const youtubeHeaders = musicSection.querySelectorAll('h2');
-            // Tweede h2 is YouTube (eerste is Music)
-            const youtubeHeader = youtubeHeaders[1];
-            if (youtubeHeader) {
-              const headerTop = youtubeHeader.getBoundingClientRect().top + window.scrollY;
-              window.scrollTo({ top: headerTop - 100, behavior: 'smooth' });
-              setCurrentSection(nextIndex);
-            }
-          }
-        } else {
-          targetElement = document.getElementById(sections[nextIndex]);
-          if (targetElement) {
-            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            setCurrentSection(nextIndex);
-            setAboutScrollStep(0);
-          }
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setCurrentSection(nextIndex);
+          setAboutScrollStep(0);
         }
         
         // Als we bij laatste sectie zijn, wissel richting
@@ -120,26 +118,11 @@ function App() {
     } else {
       // SCROLL NAAR BOVEN
       const prevIndex = Math.max(currentSection - 1, 0);
+      const targetElement = document.getElementById(sections[prevIndex]);
       
-      // YouTube terugwaarts
-      let targetElement;
-      if (sections[prevIndex] === 'youtube') {
-        const musicSection = document.getElementById('music');
-        if (musicSection) {
-          const youtubeHeaders = musicSection.querySelectorAll('h2');
-          const youtubeHeader = youtubeHeaders[1];
-          if (youtubeHeader) {
-            const headerTop = youtubeHeader.getBoundingClientRect().top + window.scrollY;
-            window.scrollTo({ top: headerTop - 100, behavior: 'smooth' });
-            setCurrentSection(prevIndex);
-          }
-        }
-      } else {
-        targetElement = document.getElementById(sections[prevIndex]);
-        if (targetElement) {
-          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          setCurrentSection(prevIndex);
-        }
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setCurrentSection(prevIndex);
       }
       
       // Als we terug bij hero zijn, wissel richting
@@ -154,26 +137,7 @@ function App() {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + window.innerHeight / 2;
       
-      // Check voor YouTube sectie (binnen Music)
-      const musicSection = document.getElementById('music');
-      if (musicSection) {
-        const youtubeHeaders = musicSection.querySelectorAll('h2');
-        const youtubeHeader = youtubeHeaders[1];
-        if (youtubeHeader) {
-          const youtubeTop = youtubeHeader.getBoundingClientRect().top + window.scrollY;
-          if (scrollPosition >= youtubeTop && scrollPosition < (musicSection.offsetTop + musicSection.offsetHeight)) {
-            if (currentSection !== 4) {
-              setCurrentSection(4); // youtube index
-            }
-            return;
-          }
-        }
-      }
-      
-      // Normale sectie detectie
       for (let i = sections.length - 1; i >= 0; i--) {
-        if (sections[i] === 'youtube') continue; // Skip youtube, wordt apart afgehandeld
-        
         const section = document.getElementById(sections[i]);
         if (section && section.offsetTop <= scrollPosition) {
           if (currentSection !== i) {
@@ -189,7 +153,7 @@ function App() {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [currentSection]);
+  }, [currentSection, sections]);
 
   // Bepaal button content
   const isAtEnd = currentSection === sections.length - 1;
@@ -209,9 +173,9 @@ function App() {
         onCheckout={handleCheckout}
       />
 
-      {/* Scroll Button - Altijd zichtbaar, verandert richting en tekst */}
+      {/* Scroll Button */}
       <>
-        {/* DESKTOP - Altijd linksonder met BOUNCE */}
+        {/* DESKTOP */}
         <div className="hidden md:block fixed bottom-8 left-8 z-50">
           <button
             onClick={scrollToNext}
@@ -232,8 +196,7 @@ function App() {
           </button>
         </div>
 
-        {/* MOBILE - Midden (bounce) → Linksonder (geen bounce) */}
-        {/* Positie 1: Midden met bounce - fade out */}
+        {/* MOBILE - Midden met bounce */}
         <div className={`md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-50 transition-opacity duration-500 ${
           currentSection === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}>
@@ -251,7 +214,7 @@ function App() {
           </button>
         </div>
 
-        {/* Positie 2: Linksonder zonder bounce - fade in */}
+        {/* MOBILE - Linksonder zonder bounce */}
         <div className={`md:hidden fixed bottom-8 left-8 z-50 transition-opacity duration-500 ${
           currentSection > 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}>
