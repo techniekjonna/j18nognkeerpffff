@@ -63,34 +63,6 @@ export default function Music() {
     }
   ];
 
-  // Social media links
-  const socials = [
-    {
-      name: 'Instagram',
-      icon: Instagram,
-      url: 'https://www.instagram.com/jonnarincon/',
-      color: 'from-pink-500 to-purple-500'
-    },
-    {
-      name: 'TikTok',
-      icon: MusicIcon,
-      url: 'https://www.tiktok.com/@jonnarincon',
-      color: 'from-teal-500 to-cyan-500'
-    },
-    {
-      name: 'Apple Music',
-      icon: MusicIcon,
-      url: 'https://music.apple.com/artist/jonna-rincon',
-      color: 'from-red-500 to-pink-500'
-    },
-    {
-      name: 'YouTube Music',
-      icon: Youtube,
-      url: 'https://music.youtube.com/channel/UCxxxxxxx',
-      color: 'from-red-600 to-orange-600'
-    },
-  ];
-
   return (
     <section id="music" className="py-12 pb-24 px-4 bg-transparent">
       <div className="max-w-7xl mx-auto">
@@ -192,45 +164,45 @@ export default function Music() {
           </div>
         </div>
 
-       {/* YouTube als groot featured box met CUSTOM THUMBNAIL */}
-<div className="mt-96 mb-16 glass rounded-2xl p-8 neon-border-subtle">
-  <div className="flex items-center justify-center gap-3 mb-6">
-    <Youtube className="w-8 h-8 text-purple-400" />
-    <h3 className="text-3xl font-bold neon-glow">YouTube</h3>
-  </div>
-
-  {/* YouTube Player met Custom Thumbnail */}
-  <div className="relative rounded-xl overflow-hidden group cursor-pointer">
-    {/* Thumbnail foto - verdwijnt bij klik */}
-    <div 
-      className="absolute inset-0 z-10 transition-opacity duration-500 group-[.playing]:opacity-0 group-[.playing]:pointer-events-none"
-      onClick={(e) => {
-        const container = e.currentTarget.closest('.relative');
-        container?.classList.add('playing');
-        const iframe = container?.querySelector('iframe') as HTMLIFrameElement;
-        if (iframe) {
-          // Autoplay trigger door src aan te passen
-          const currentSrc = iframe.src;
-          iframe.src = currentSrc + (currentSrc.includes('?') ? '&' : '?') + 'autoplay=1';
-        }
-      }}
-    >
-      <img 
-        src="DJI_20251017150728_0019_D.JPG" 
-        alt="YouTube thumbnail"
-        className="w-full h-full object-cover"
-      />
-      {/* Play button overlay */}
-      <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition-all">
-        <div className="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-          <svg className="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
+        {/* YOUTUBE SECTIE HEADER - Net als Music */}
+        <div className="text-center mb-16 mt-96">
+          <h2 className="text-6xl font-bold mb-4 neon-glow">YouTube</h2>
+          <p className="text-xl text-gray-400">Watch my latest DJ sets and vlogs</p>
         </div>
-      </div>
-    </div>
 
-    {/* YouTube Embed */}
+        {/* YouTube Player met Custom Thumbnail */}
+        <div className="mb-16 glass rounded-2xl p-8 neon-border-subtle">
+          <div className="relative rounded-xl overflow-hidden group cursor-pointer">
+            {/* Thumbnail foto - verdwijnt bij klik */}
+            <div 
+              className="absolute inset-0 z-10 transition-opacity duration-500 group-[.playing]:opacity-0 group-[.playing]:pointer-events-none"
+              onClick={(e) => {
+                const container = e.currentTarget.closest('.relative');
+                container?.classList.add('playing');
+                const iframe = container?.querySelector('iframe') as HTMLIFrameElement;
+                if (iframe) {
+                  // Autoplay trigger door src aan te passen
+                  const currentSrc = iframe.src;
+                  iframe.src = currentSrc + (currentSrc.includes('?') ? '&' : '?') + 'autoplay=1';
+                }
+              }}
+            >
+              <img 
+                src="DJI_20251017150728_0019_D.JPG" 
+                alt="YouTube thumbnail"
+                className="w-full h-full object-cover"
+              />
+              {/* Play button overlay */}
+              <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition-all">
+                <div className="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <svg className="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            {/* YouTube Embed */}
             <iframe
               width="100%"
               height="500"
