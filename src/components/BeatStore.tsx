@@ -385,7 +385,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
   };
 
   return (
-    <section id="beats" className="min-h-screen py-42 px-4 bg-transparent flex flex-col">
+    <section id="beats" className="min-h-screen py-40 px-4 bg-transparent flex flex-col">
       <div className="max-w-7xl mx-auto w-full flex-1 flex flex-col">
         <div className="text-center mb-6 md:mb-12">
           <h2 className="text-3xl md:text-6xl font-bold neon-glow">Instrumentals</h2>
