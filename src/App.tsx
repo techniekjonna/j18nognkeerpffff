@@ -115,7 +115,7 @@ function App() {
           // Music sectie op desktop: scroll hoger (met offset)
           if (sections[nextIndex] === 'music' && !isMobile) {
             const elementTop = targetElement.offsetTop;
-            window.scrollTo({ top: elementTop - 150, behavior: 'smooth' });
+            window.scrollTo({ top: elementTop - 50, behavior: 'smooth' });
             setCurrentSection(nextIndex);
             setAboutScrollStep(0);
           } else {
@@ -139,7 +139,7 @@ function App() {
         // Music sectie op desktop: scroll hoger (met offset)
         if (sections[prevIndex] === 'music' && !isMobile) {
           const elementTop = targetElement.offsetTop;
-          window.scrollTo({ top: elementTop - 150, behavior: 'smooth' });
+          window.scrollTo({ top: elementTop - 50, behavior: 'smooth' });
           setCurrentSection(prevIndex);
         } else {
           targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
