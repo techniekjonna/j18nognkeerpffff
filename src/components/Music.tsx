@@ -68,7 +68,7 @@ export default function Music() {
       <div className="max-w-7xl mx-auto">
         {/* Koptekst GECENTREERD */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold mb-4 neon-glow">Music</h2>
+          <h2 className="text-3xl md:text-6xl font-bold mb-4 neon-glow">Music</h2>
           <p className="text-xl text-gray-400">Stream my latest tracks on Spotify</p>
         </div>
 
@@ -166,7 +166,7 @@ export default function Music() {
 
         {/* YOUTUBE SECTIE HEADER - Net als Music */}
         <div className="text-center mb-32 mt-96">
-          <h2 className="text-3xl font-bold mb-4 neon-glow">YouTube</h2>
+          <h2 className="text-3xl md:text-6xl font-bold mb-4 neon-glow">YouTube</h2>
           <p className="text-xl text-gray-400">Watch my latest DJ sets and vlogs</p>
         </div>
 
