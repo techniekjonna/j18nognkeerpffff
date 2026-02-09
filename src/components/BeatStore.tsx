@@ -326,9 +326,11 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
   
-  // Mobile list: 5, Desktop list: 7, Grid: 12
+  // Mobile list: 5, Desktop list: 7, Mobile grid: 6 (2 rows x 3), Desktop grid: 12
   const getBeatsPerPage = () => {
-    if (viewMode === 'grid') return 12;
+    if (viewMode === 'grid') {
+      return window.innerWidth < 768 ? 6 : 12;
+    }
     return window.innerWidth < 768 ? 5 : 7;
   };
   const BEATS_PER_PAGE = getBeatsPerPage();
@@ -389,25 +391,27 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
           <h2 className="text-3xl md:text-6xl font-bold neon-glow">Beat Store</h2>
         </div>
 
-        {/* Search + Filters */}
-        <div className="mb-8 grid grid-cols-12 gap-3 items-center">
-          <div className="col-span-6 relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-purple-400" />
+        {/* Search + Filters - COMPACTER */}
+        <div className="mb-6 flex gap-2 items-center">
+          {/* Search bar */}
+          <div className="flex-1 relative">
+            <Search className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-4 h-4 md:w-5 md:h-5 text-purple-400" />
             <input
               type="text"
               placeholder="Search beats..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 glass rounded-xl text-white placeholder-gray-500 focus:outline-none focus:neon-border transition-all"
+              className="w-full pl-10 md:pl-12 pr-3 md:pr-4 py-2.5 md:py-4 glass rounded-xl text-white text-sm md:text-base placeholder-gray-500 focus:outline-none focus:neon-border transition-all"
             />
           </div>
 
-          <div className="col-span-4 relative">
-            <Filter className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-purple-400" />
+          {/* Genre filter - KLEIN */}
+          <div className="relative w-24 md:w-auto">
+            <Filter className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 md:w-4 md:h-4 text-purple-400" />
             <select
               value={selectedGenre}
               onChange={(e) => setSelectedGenre(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 glass rounded-xl text-white focus:outline-none focus:neon-border transition-all appearance-none cursor-pointer"
+              className="w-full pl-7 md:pl-10 pr-2 md:pr-3 py-2.5 md:py-3 glass rounded-xl text-white text-xs md:text-sm focus:outline-none focus:neon-border transition-all appearance-none cursor-pointer"
             >
               {genres.map((genre) => (
                 <option key={genre} value={genre} className="bg-gray-900">
@@ -417,28 +421,17 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             </select>
           </div>
 
-          <div className="col-span-2 flex gap-2 justify-end">
-            <button
-              onClick={() => setViewMode('list')}
-              className={`flex-1 p-4 rounded-xl transition-all ${
-                viewMode === 'list'
-                  ? 'bg-purple-600 text-white neon-border'
-                  : 'glass text-gray-400 hover:text-white'
-              }`}
-            >
-              <List className="w-5 h-5 mx-auto" />
-            </button>
-            <button
-              onClick={() => setViewMode('grid')}
-              className={`flex-1 p-4 rounded-xl transition-all ${
-                viewMode === 'grid'
-                  ? 'bg-purple-600 text-white neon-border'
-                  : 'glass text-gray-400 hover:text-white'
-              }`}
-            >
-              <Grid3x3 className="w-5 h-5 mx-auto" />
-            </button>
-          </div>
+          {/* Toggle view button - KLEIN */}
+          <button
+            onClick={() => setViewMode(viewMode === 'list' ? 'grid' : 'list')}
+            className="p-2.5 md:p-3 glass rounded-xl text-white hover:bg-purple-600/30 transition-all neon-border-subtle"
+          >
+            {viewMode === 'list' ? (
+              <Grid3x3 className="w-4 h-4 md:w-5 md:h-5" />
+            ) : (
+              <List className="w-4 h-4 md:w-5 md:h-5" />
+            )}
+          </button>
         </div>
 
         {loading ? (
@@ -514,7 +507,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
               <div
                 key={beat.id}
                 className="glass rounded-xl overflow-hidden hover:scale-[1.02] transition-all group flex flex-col"
-                style={{ minHeight: '180px' }}
+                style={{ minHeight: window.innerWidth < 768 ? '130px' : '180px' }}
               >
                 <div className="relative aspect-square">
                   <img
@@ -527,36 +520,36 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
                     className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     {playingId === beat.id ? (
-                      <Pause className="w-6 h-6 md:w-8 md:h-8 text-white" fill="currentColor" />
+                      <Pause className="w-5 h-5 md:w-8 md:h-8 text-white" fill="currentColor" />
                     ) : (
-                      <Play className="w-6 h-6 md:w-8 md:h-8 text-white ml-1" fill="currentColor" />
+                      <Play className="w-5 h-5 md:w-8 md:h-8 text-white ml-1" fill="currentColor" />
                     )}
                   </button>
                   {beat.featured && (
-                    <div className="absolute top-1 right-1 md:top-2 md:right-2 bg-purple-600 text-white px-1.5 py-0.5 md:px-2 md:py-1 rounded text-xs font-bold">
+                    <div className="absolute top-0.5 right-0.5 md:top-2 md:right-2 bg-purple-600 text-white px-1 py-0.5 md:px-2 md:py-1 rounded text-xs font-bold">
                       ⭐
                     </div>
                   )}
                 </div>
 
-                <div className="p-2 md:p-3 flex-1 flex flex-col">
-                  <h3 className="text-xs md:text-sm font-bold mb-1 truncate">{beat.title}</h3>
-                  <p className="text-xs text-gray-400 mb-1 md:mb-2 truncate">{beat.genre}</p>
+                <div className="p-1.5 md:p-3 flex-1 flex flex-col">
+                  <h3 className="text-xs md:text-sm font-bold mb-0.5 md:mb-1 truncate leading-tight">{beat.title}</h3>
+                  <p className="text-xs text-gray-400 mb-0.5 md:mb-2 truncate">{beat.genre}</p>
 
-                  <div className="flex gap-1 mb-1 md:mb-2">
-                    <span className="px-1.5 md:px-2 py-0.5 bg-purple-900/30 rounded text-xs">{beat.bpm}</span>
-                    <span className="px-1.5 md:px-2 py-0.5 bg-purple-900/30 rounded text-xs">{beat.key}</span>
+                  <div className="flex gap-0.5 md:gap-1 mb-0.5 md:mb-1">
+                    <span className="px-1 md:px-2 py-0.5 bg-purple-900/30 rounded text-xs leading-none">{beat.bpm}</span>
+                    <span className="px-1 md:px-2 py-0.5 bg-purple-900/30 rounded text-xs leading-none">{beat.key}</span>
                   </div>
 
                   <div className="mt-auto flex items-center justify-between">
-                    <span className="text-sm md:text-base font-black text-purple-400">
+                    <span className="text-xs md:text-base font-black text-purple-400">
                       €{beat.price.toFixed(0)}
                     </span>
                     <button
                       onClick={() => onAddToCart(beat, 'basic')}
-                      className="p-2 bg-purple-600 hover:bg-purple-700 rounded-full transition-all hover:scale-110"
+                      className="p-1.5 md:p-2 bg-purple-600 hover:bg-purple-700 rounded-full transition-all hover:scale-110"
                     >
-                      <ShoppingCart className="w-4 h-4" />
+                      <ShoppingCart className="w-3 h-3 md:w-4 md:h-4" />
                     </button>
                   </div>
                 </div>
@@ -565,29 +558,29 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
           </div>
         )}
 
-        {/* Pagination - Pijlen + Nummer - HOGER GEPLAATST */}
+        {/* Pagination - COMPACT */}
         {filteredBeats.length > BEATS_PER_PAGE && (
-          <div className="mt-2 flex items-center justify-center gap-4">
+          <div className="mt-3 md:mt-4 flex items-center justify-center gap-3 md:gap-4">
             <button
               onClick={goToPrevPage}
               disabled={currentPage === 0}
-              className="p-3 glass rounded-xl hover:bg-purple-600/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+              className="p-2 md:p-3 glass rounded-xl hover:bg-purple-600/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
               title="Previous page"
             >
-              <ChevronLeft className="w-6 h-6" />
+              <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
             </button>
             
-            <span className="text-2xl font-bold text-purple-400 px-4 min-w-[50px] text-center">
+            <span className="text-xl md:text-2xl font-bold text-purple-400 px-3 md:px-4 min-w-[40px] md:min-w-[50px] text-center">
               {currentPage + 1}
             </span>
 
             <button
               onClick={goToNextPage}
               disabled={currentPage >= totalPages - 1}
-              className="p-3 glass rounded-xl hover:bg-purple-600/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+              className="p-2 md:p-3 glass rounded-xl hover:bg-purple-600/30 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
               title="Next page"
             >
-              <ChevronRight className="w-6 h-6" />
+              <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
             </button>
           </div>
         )}
