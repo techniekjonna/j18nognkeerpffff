@@ -18,7 +18,7 @@ export default function Contact() {
    <section id="contact" className="py-24 pb-32 px-4 bg-transparent">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-6xl font-bold mb-4 neon-glow">Get In Touch</h2>
+          <h2 className="text-3xl md:text-6xl font-bold mb-4 neon-glow">Get In Touch</h2>
           <p className="text-xl text-gray-400">Let's create something amazing together</p>
         </div>
 
