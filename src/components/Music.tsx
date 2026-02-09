@@ -216,7 +216,7 @@ export default function Music() {
       }}
     >
       <img 
-        src="/DJI_20251017150728_0019_D.JPG" 
+        src="DJI_20251017150728_0019_D.JPG" 
         alt="YouTube thumbnail"
         className="w-full h-full object-cover"
       />
@@ -244,7 +244,7 @@ export default function Music() {
     ></iframe>
   </div>
 
-  
+
     href="https://youtube.com"
     target="_blank"
     rel="noopener noreferrer"
