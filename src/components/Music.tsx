@@ -192,38 +192,64 @@ export default function Music() {
           </div>
         </div>
 
-        {/* YouTube als groot featured box */}
-       <div className="mt-96 mb-16 glass rounded-2xl p-8 neon-border-subtle">
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <Youtube className="w-8 h-8 text-purple-400" />
-            <h3 className="text-3xl font-bold neon-glow">YouTube</h3>
-          </div>
+       {/* YouTube als groot featured box met CUSTOM THUMBNAIL */}
+<div className="mt-96 mb-16 glass rounded-2xl p-8 neon-border-subtle">
+  <div className="flex items-center justify-center gap-3 mb-6">
+    <Youtube className="w-8 h-8 text-purple-400" />
+    <h3 className="text-3xl font-bold neon-glow">YouTube</h3>
+  </div>
 
-          {/* YouTube Embed */}
-          <div className="rounded-xl overflow-hidden">
-            <iframe
-              width="100%"
-              height="500"
-              src="https://www.youtube.com/embed/videoseries?si=-lcpC5aW0SSgSOXa&amp;list=PLgWPe6V88vwBmK5X5WCsj5kvvCb4IXjkM"
-              title="YouTube video player"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-              style={{ borderRadius: '12px' }}
-            ></iframe>
-          </div>
-
-                    <a
-            href="https://youtube.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 w-full inline-block text-center py-3 bg-purple-600 hover:bg-purple-700 rounded-xl font-semibold transition-all neon-border-subtle hover:scale-105"
-          >
-            Visit Channel
-          </a>
+  {/* YouTube Player met Custom Thumbnail */}
+  <div className="relative rounded-xl overflow-hidden group cursor-pointer">
+    {/* Thumbnail foto - verdwijnt bij klik */}
+    <div 
+      className="absolute inset-0 z-10 transition-opacity duration-500 group-[.playing]:opacity-0 group-[.playing]:pointer-events-none"
+      onClick={(e) => {
+        const container = e.currentTarget.closest('.relative');
+        container?.classList.add('playing');
+        const iframe = container?.querySelector('iframe') as HTMLIFrameElement;
+        if (iframe) {
+          // Autoplay trigger door src aan te passen
+          const currentSrc = iframe.src;
+          iframe.src = currentSrc + (currentSrc.includes('?') ? '&' : '?') + 'autoplay=1';
+        }
+      }}
+    >
+      <img 
+        src="/DJI_20251017150728_0019_D.JPG" 
+        alt="YouTube thumbnail"
+        className="w-full h-full object-cover"
+      />
+      {/* Play button overlay */}
+      <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition-all">
+        <div className="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+          <svg className="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
         </div>
       </div>
-    </section>
-  );
-}
+    </div>
+
+    {/* YouTube Embed */}
+    <iframe
+      width="100%"
+      height="500"
+      src="https://www.youtube.com/embed/videoseries?si=-lcpC5aW0SSgSOXa&amp;list=PLgWPe6V88vwBmK5X5WCsj5kvvCb4IXjkM"
+      title="YouTube video player"
+      frameBorder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerPolicy="strict-origin-when-cross-origin"
+      allowFullScreen
+      style={{ borderRadius: '12px' }}
+    ></iframe>
+  </div>
+
+  
+    href="https://youtube.com"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="mt-6 w-full inline-block text-center py-3 bg-purple-600 hover:bg-purple-700 rounded-xl font-semibold transition-all neon-border-subtle hover:scale-105"
+  >
+    Visit Channel
+  </a>
+</div>
