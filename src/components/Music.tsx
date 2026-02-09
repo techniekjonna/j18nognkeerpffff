@@ -64,7 +64,7 @@ export default function Music() {
   return (
     <>
       {/* MUSIC SECTIE */}
-      <section id="music" className="py-24 md:py-24 px-4 bg-transparent md:min-h-0 min-h-screen flex items-center">
+      <section id="music" className="py-12 md:py-24 px-4 bg-transparent md:min-h-0 min-h-screen flex items-center">
         <div className="max-w-7xl mx-auto w-full scale-85 md:scale-100 origin-center">
           {/* Header - Mobile: playlist naam, Desktop: "Music" */}
           <div className="text-center mb-8 md:mb-16">
@@ -136,7 +136,7 @@ export default function Music() {
       </section>
 
       {/* COMPILATIONS - Mobile: header "Playlists", Desktop: geen header */}
-      <section id="compilations" className="py-2 md:py-0 px-4 bg-transparent md:min-h-0 min-h-screen flex items-center">
+      <section id="compilations" className="py-12 md:py-0 px-4 bg-transparent md:min-h-0 min-h-screen flex items-center">
         <div className="max-w-7xl mx-auto w-full">
           {/* Header - ALLEEN MOBILE */}
           <div className="text-center mb-8 md:hidden">
@@ -179,7 +179,7 @@ export default function Music() {
           {/* Header */}
           <div className="text-center mb-12 md:mb-16">
             <h2 className="text-3xl md:text-6xl font-bold mb-4 neon-glow">YouTube</h2>
-            <p className="text-base md:text-xl text-gray-400"></p>
+            <p className="text-base md:text-xl text-gray-400">Watch my latest DJ sets and vlogs</p>
           </div>
 
           <div className="glass rounded-2xl p-8 neon-border-subtle">
