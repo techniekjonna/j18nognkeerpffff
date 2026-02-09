@@ -179,7 +179,7 @@ export default function Music() {
           {/* Header */}
           <div className="text-center mb-12 md:mb-16">
             <h2 className="text-3xl md:text-6xl font-bold mb-4 neon-glow">YouTube</h2>
-            <p className="text-base md:text-xl text-gray-400">Watch my latest DJ sets and vlogs</p>
+            <p className="text-base md:text-xl text-gray-400"></p>
           </div>
 
           <div className="glass rounded-2xl p-8 neon-border-subtle">
