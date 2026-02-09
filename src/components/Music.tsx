@@ -193,7 +193,7 @@ export default function Music() {
         </div>
 
         {/* YouTube als groot featured box */}
-       <div className="mt-64 mb-8 glass rounded-2xl p-8 neon-border-subtle">
+       <div className="mt-128 mb-8 glass rounded-2xl p-8 neon-border-subtle">
           <div className="flex items-center justify-center gap-3 mb-6">
             <Youtube className="w-8 h-8 text-purple-400" />
             <h3 className="text-3xl font-bold neon-glow">YouTube</h3>
