@@ -383,7 +383,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
       <div className="max-w-7xl mx-auto w-full flex-1 flex flex-col">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-6xl font-bold mb-4 neon-glow">Beat Store</h2>
-          <p className="text-xl text-gray-400">Premium beats ready for your next hit</p>
+          <p className="text-xl text-gray-400"></p>
         </div>
 
         {/* Search + Filters */}
