@@ -136,7 +136,7 @@ export default function Music() {
       </section>
 
       {/* COMPILATIONS - Mobile: header "Playlists", Desktop: geen header */}
-      <section id="compilations" className="py-12 md:py-0 px-4 bg-transparent md:min-h-0 min-h-screen flex items-center">
+      <section id="compilations" className="py-2 md:py-0 px-4 bg-transparent md:min-h-0 min-h-screen flex items-center">
         <div className="max-w-7xl mx-auto w-full">
           {/* Header - ALLEEN MOBILE */}
           <div className="text-center mb-8 md:hidden">
