@@ -387,7 +387,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
   return (
     <section id="beats" className="min-h-screen py-24 px-4 bg-transparent flex flex-col">
       <div className="max-w-7xl mx-auto w-full flex-1 flex flex-col">
-        <div className="text-center mb-6">
+        <div className="text-center mb-6 md:mb-12">
           <h2 className="text-3xl md:text-6xl font-bold neon-glow">Beat Store</h2>
         </div>
 
@@ -411,7 +411,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             <select
               value={selectedGenre}
               onChange={(e) => setSelectedGenre(e.target.value)}
-              className="w-full pl-7 md:pl-10 pr-2 md:pr-3 py-2.5 md:py-3 glass rounded-xl text-white text-xs md:text-sm focus:outline-none focus:neon-border transition-all appearance-none cursor-pointer"
+              className="w-full pl-7 md:pl-10 pr-2 md:pr-3 py-2.5 md:py-4 glass rounded-xl text-white text-xs md:text-sm focus:outline-none focus:neon-border transition-all appearance-none cursor-pointer"
             >
               {genres.map((genre) => (
                 <option key={genre} value={genre} className="bg-gray-900">
@@ -424,7 +424,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
           {/* Toggle view button - KLEIN */}
           <button
             onClick={() => setViewMode(viewMode === 'list' ? 'grid' : 'list')}
-            className="p-2.5 md:p-3 glass rounded-xl text-white hover:bg-purple-600/30 transition-all neon-border-subtle"
+            className="p-2.5 md:p-4 glass rounded-xl text-white hover:bg-purple-600/30 transition-all neon-border-subtle"
           >
             {viewMode === 'list' ? (
               <Grid3x3 className="w-4 h-4 md:w-5 md:h-5" />

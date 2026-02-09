@@ -67,7 +67,7 @@ export default function Music() {
       <section id="music" className="py-12 md:py-24 px-4 bg-transparent md:min-h-0 min-h-screen flex items-center">
         <div className="max-w-7xl mx-auto w-full scale-85 md:scale-100 origin-center">
           {/* Header - Mobile: playlist naam, Desktop: "Music" */}
-          <div className="text-center mb-8">
+          <div className="text-center mb-8 md:mb-16">
             <h2 className="text-3xl md:text-6xl font-bold neon-glow">
               <span className="md:hidden">{spotifyPlaylists[currentPlaylist].name}</span>
               <span className="hidden md:block">Music</span>
