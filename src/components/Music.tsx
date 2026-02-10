@@ -174,7 +174,7 @@ export default function Music() {
       </section>
 
       {/* YOUTUBE - Mobile: scale 70% (30% kleiner), Desktop: normaal */}
-      <section id="youtube" className="py-12 md:py-24 md:mt-96 px-4 bg-transparent md:min-h-0 min-h-screen flex items-center">
+      <section id="youtube" className="py-12 md:py-44 md:mt-96 px-4 bg-transparent md:min-h-0 min-h-screen flex items-center">
         <div className="max-w-7xl mx-auto w-full scale-[0.70] md:scale-100 origin-center">
           {/* Header */}
           <div className="text-center mb-12 md:mb-16">
