@@ -25,6 +25,26 @@ import { authService } from './authService';
 class BeatService {
   private collectionName = 'beats';
 
+  // ✅ NIEUWE FUNCTIE - getPublishedBeats()
+  async getPublishedBeats(): Promise<Beat[]> {
+    try {
+      const q = query(
+        collection(db, this.collectionName),
+        where('status', '==', 'published'),
+        orderBy('createdAt', 'desc')
+      );
+      const querySnapshot = await getDocs(q);
+      const beats: Beat[] = [];
+      querySnapshot.forEach((doc) => {
+        beats.push({ id: doc.id, ...doc.data() } as Beat);
+      });
+      return beats;
+    } catch (error) {
+      console.error('Get published beats error:', error);
+      return [];
+    }
+  }
+
   async createBeat(beatData: Omit<Beat, 'id' | 'createdAt' | 'updatedAt' | 'createdBy' | 'lastUpdatedBy'>): Promise<Beat> {
     const user = authService.getCurrentUser();
     if (!user || user.role !== 'admin') {
@@ -70,34 +90,12 @@ class BeatService {
     }
   }
 
-  async getBeatBySlug(slug: string): Promise<Beat | null> {
-    try {
-      const q = query(
-        collection(db, this.collectionName),
-        where('slug', '==', slug),
-        limit(1)
-      );
-      const querySnapshot = await getDocs(q);
-
-      if (!querySnapshot.empty) {
-        const doc = querySnapshot.docs[0];
-        return { id: doc.id, ...doc.data() } as Beat;
-      }
-      return null;
-    } catch (error) {
-      console.error('Get beat by slug error:', error);
-      return null;
-    }
-  }
-
   async getAllBeats(options?: {
     pageSize?: number;
     lastDoc?: DocumentSnapshot;
     status?: Beat['status'];
     genre?: string;
     featured?: boolean;
-    orderByField?: keyof Beat;
-    orderDirection?: 'asc' | 'desc';
   }): Promise<PaginatedResponse<Beat>> {
     try {
       const constraints: QueryConstraint[] = [];
@@ -114,9 +112,7 @@ class BeatService {
         constraints.push(where('featured', '==', options.featured));
       }
 
-      const orderField = options?.orderByField || 'createdAt';
-      const orderDirection = options?.orderDirection || 'desc';
-      constraints.push(orderBy(orderField, orderDirection));
+      constraints.push(orderBy('createdAt', 'desc'));
 
       const pageSize = options?.pageSize || 20;
       constraints.push(limit(pageSize + 1));
@@ -129,8 +125,8 @@ class BeatService {
       const querySnapshot = await getDocs(q);
 
       const beats: Beat[] = [];
-      querySnapshot.docs.forEach((doc, index) => {
-        if (index < pageSize) {
+      querySnapshot.forEach((doc) => {
+        if (beats.length < pageSize) {
           beats.push({ id: doc.id, ...doc.data() } as Beat);
         }
       });
@@ -140,64 +136,34 @@ class BeatService {
       return {
         data: beats,
         total: beats.length,
-        page: 1,
+        page: 0,
         pageSize,
         hasMore,
       };
     } catch (error) {
       console.error('Get all beats error:', error);
-      throw new Error('Failed to fetch beats');
+      return {
+        data: [],
+        total: 0,
+        page: 0,
+        pageSize: options?.pageSize || 20,
+        hasMore: false,
+      };
     }
   }
 
-  async searchBeats(searchTerm: string): Promise<Beat[]> {
-    try {
-      const allBeatsQuery = query(
-        collection(db, this.collectionName),
-        where('status', '==', 'published')
-      );
-      const querySnapshot = await getDocs(allBeatsQuery);
-
-      const beats: Beat[] = [];
-      querySnapshot.forEach((doc) => {
-        const beat = { id: doc.id, ...doc.data() } as Beat;
-        const searchLower = searchTerm.toLowerCase();
-
-        const matchesTitle = beat.title.toLowerCase().includes(searchLower);
-        const matchesGenre = beat.genre.toLowerCase().includes(searchLower);
-        const matchesArtist = beat.artist.toLowerCase().includes(searchLower);
-        const matchesTags = beat.tags.some(tag => tag.toLowerCase().includes(searchLower));
-
-        if (matchesTitle || matchesGenre || matchesArtist || matchesTags) {
-          beats.push(beat);
-        }
-      });
-
-      return beats;
-    } catch (error) {
-      console.error('Search beats error:', error);
-      throw new Error('Failed to search beats');
-    }
-  }
-
-  async updateBeat(id: string, data: Partial<Beat>): Promise<void> {
+  async updateBeat(id: string, updates: Partial<Beat>): Promise<void> {
     const user = authService.getCurrentUser();
     if (!user || user.role !== 'admin') {
-      throw new Error('Unauthorized: Only admins can update beats');
+      throw new Error('Unauthorized');
     }
 
     try {
-      const updateData = {
-        ...data,
+      await updateDoc(doc(db, this.collectionName, id), {
+        ...updates,
         lastUpdatedBy: user.uid,
         updatedAt: serverTimestamp(),
-      };
-
-      delete (updateData as any).id;
-      delete (updateData as any).createdAt;
-      delete (updateData as any).createdBy;
-
-      await updateDoc(doc(db, this.collectionName, id), updateData);
+      });
     } catch (error: any) {
       console.error('Update beat error:', error);
       throw new Error(error.message || 'Failed to update beat');
@@ -207,7 +173,7 @@ class BeatService {
   async deleteBeat(id: string): Promise<void> {
     const user = authService.getCurrentUser();
     if (!user || user.role !== 'admin') {
-      throw new Error('Unauthorized: Only admins can delete beats');
+      throw new Error('Unauthorized');
     }
 
     try {
@@ -215,40 +181,6 @@ class BeatService {
     } catch (error: any) {
       console.error('Delete beat error:', error);
       throw new Error(error.message || 'Failed to delete beat');
-    }
-  }
-
-  async incrementPlays(id: string): Promise<void> {
-    try {
-      await updateDoc(doc(db, this.collectionName, id), {
-        plays: increment(1),
-      });
-    } catch (error) {
-      console.error('Increment plays error:', error);
-    }
-  }
-
-  async incrementDownloads(id: string): Promise<void> {
-    try {
-      await updateDoc(doc(db, this.collectionName, id), {
-        downloads: increment(1),
-      });
-    } catch (error) {
-      console.error('Increment downloads error:', error);
-    }
-  }
-
-  async toggleLike(id: string): Promise<void> {
-    try {
-      const beat = await this.getBeatById(id);
-      if (!beat) throw new Error('Beat not found');
-
-      await updateDoc(doc(db, this.collectionName, id), {
-        likes: increment(1),
-      });
-    } catch (error) {
-      console.error('Toggle like error:', error);
-      throw new Error('Failed to update like');
     }
   }
 
@@ -356,21 +288,24 @@ class BeatService {
     );
   }
 
-  subscribeToBeat(id: string, callback: (beat: Beat | null) => void): Unsubscribe {
-    return onSnapshot(
-      doc(db, this.collectionName, id),
-      (doc) => {
-        if (doc.exists()) {
-          callback({ id: doc.id, ...doc.data() } as Beat);
-        } else {
-          callback(null);
-        }
-      },
-      (error) => {
-        console.error('Subscribe to beat error:', error);
-        callback(null);
-      }
-    );
+  async incrementPlays(id: string): Promise<void> {
+    try {
+      await updateDoc(doc(db, this.collectionName, id), {
+        plays: increment(1),
+      });
+    } catch (error) {
+      console.error('Increment plays error:', error);
+    }
+  }
+
+  async incrementDownloads(id: string): Promise<void> {
+    try {
+      await updateDoc(doc(db, this.collectionName, id), {
+        downloads: increment(1),
+      });
+    } catch (error) {
+      console.error('Increment downloads error:', error);
+    }
   }
 }
 

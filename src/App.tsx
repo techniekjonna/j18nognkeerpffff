@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -10,7 +10,10 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ShoppingCart from './components/ShoppingCart';
 import { Beat, CartItem } from './lib/types';
-import { database } from './lib/database';
+
+// FIREBASE IMPORTS - NO MORE database.ts
+import { collection, addDoc } from 'firebase/firestore';
+import { db } from './lib/firebase/config';
 
 function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
@@ -20,26 +23,16 @@ function App() {
   const [scrollDirection, setScrollDirection] = useState<'down' | 'up'>('down');
   const [hasClickedButton, setHasClickedButton] = useState(false);
 
-  // Dynamische sections: mobile heeft compilations + youtube apart, desktop heeft youtube ook
+  // Dynamische sections
   const getSections = () => {
     const isMobile = window.innerWidth < 768;
     if (isMobile) {
       return ['hero', 'about', 'beats', 'music', 'compilations', 'youtube', 'socials', 'live-studio', 'contact'];
     }
-    // Desktop: youtube is ook aparte sectie (niet overslaan)
     return ['hero', 'about', 'beats', 'music', 'youtube', 'socials', 'live-studio', 'contact'];
   };
 
   const [sections, setSections] = useState(getSections());
-
-  // Update sections bij window resize
-  useEffect(() => {
-    const handleResize = () => {
-      setSections(getSections());
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   const handleAddToCart = (beat: Beat, license: 'basic' | 'premium' | 'exclusive') => {
     let price = beat.price;
@@ -55,37 +48,40 @@ function App() {
     setCartItems(cartItems.filter((item) => item.beat.id !== beatId));
   };
 
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
+    // REAL FIREBASE ORDER CREATION
     const order = {
-      email: 'customer@example.com',
-      beat_ids: cartItems.map(item => item.beat.id),
-      total_amount: cartItems.reduce((sum, item) => sum + item.price, 0),
-      license_types: cartItems.reduce((acc, item) => {
-        acc[item.beat.id] = item.license;
-        return acc;
-      }, {} as Record<string, string>),
+      customerEmail: 'customer@example.com',
+      items: cartItems.map(item => ({
+        beatId: item.beat.id,
+        beatTitle: item.beat.title,
+        licenseType: item.license,
+        price: item.price
+      })),
+      total: cartItems.reduce((sum, item) => sum + item.price, 0),
       status: 'pending',
+      createdAt: new Date(),
     };
     
-    database.orders.create(order).then(() => {
-      alert('Order created successfully! Check console for details.');
-      console.log('Order created:', order);
+    try {
+      await addDoc(collection(db, 'orders'), order);
+      alert('Order created successfully!');
       setCartItems([]);
-    });
+    } catch (error) {
+      console.error('Order creation failed:', error);
+      alert('Failed to create order');
+    }
   };
 
   const scrollToNext = () => {
     const isMobile = window.innerWidth < 768;
     
-    // Mark button as clicked
     if (!hasClickedButton) {
       setHasClickedButton(true);
     }
     
     if (scrollDirection === 'down') {
-      // SCROLL NAAR BENEDEN
       if (currentSection === 1 && isMobile) {
-        // About sectie speciale logica
         if (aboutScrollStep === 0) {
           const bio = document.getElementById('about-bio');
           if (bio) {
@@ -107,12 +103,10 @@ function App() {
           }
         }
       } else {
-        // Normale scroll
         const nextIndex = Math.min(currentSection + 1, sections.length - 1);
         const targetElement = document.getElementById(sections[nextIndex]);
         
         if (targetElement) {
-          // Music sectie op desktop: scroll hoger (met offset)
           if (sections[nextIndex] === 'music' && !isMobile) {
             const elementTop = targetElement.offsetTop;
             window.scrollTo({ top: elementTop - 50, behavior: 'smooth' });
@@ -125,18 +119,15 @@ function App() {
           }
         }
         
-        // Als we bij laatste sectie zijn, wissel richting
         if (nextIndex === sections.length - 1) {
           setScrollDirection('up');
         }
       }
     } else {
-      // SCROLL NAAR BOVEN
       const prevIndex = Math.max(currentSection - 1, 0);
       const targetElement = document.getElementById(sections[prevIndex]);
       
       if (targetElement) {
-        // Music sectie op desktop: scroll hoger (met offset)
         if (sections[prevIndex] === 'music' && !isMobile) {
           const elementTop = targetElement.offsetTop;
           window.scrollTo({ top: elementTop - 50, behavior: 'smooth' });
@@ -147,41 +138,13 @@ function App() {
         }
       }
       
-      // Als we terug bij hero zijn, wissel richting
       if (prevIndex === 0) {
         setScrollDirection('down');
       }
     }
   };
 
-  // Detect current section on scroll
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + window.innerHeight / 2;
-      
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
-        if (section && section.offsetTop <= scrollPosition) {
-          if (currentSection !== i) {
-            setCurrentSection(i);
-            if (i !== 1) {
-              setAboutScrollStep(0);
-            }
-          }
-          break;
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [currentSection, sections]);
-
-  // Bepaal button content
   const isAtEnd = currentSection === sections.length - 1;
-  const isAtStart = currentSection === 0;
-  
-  // Tekst tonen: (1) niet geklikt OF (2) helemaal onderaan
   const showText = !hasClickedButton || isAtEnd;
   const buttonText = scrollDirection === 'up' ? 'Back' : 'Click Me!';
 
@@ -197,15 +160,13 @@ function App() {
         onCheckout={handleCheckout}
       />
 
-      {/* Scroll Button - ALTIJD LINKSONDER */}
+      {/* Scroll Button */}
       <>
-        {/* DESKTOP - linksonder met bounce */}
         <div className="hidden md:block fixed bottom-8 left-8 z-50">
           <button
             onClick={scrollToNext}
             className="animate-bounce cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300"
             style={{ width: showText ? '80px' : '56px' }}
-            aria-label="Scroll to next section"
           >
             <div className="flex flex-col items-center justify-center gap-2 min-h-[44px]">
               {showText && <span className="text-sm text-purple-300 font-light whitespace-nowrap">{buttonText}</span>}
@@ -221,13 +182,11 @@ function App() {
           </button>
         </div>
 
-        {/* MOBILE - linksonder, GEEN bounce */}
         <div className="md:hidden fixed bottom-8 left-8 z-50">
           <button
             onClick={scrollToNext}
             className="cursor-pointer hover:scale-110 transition-all focus:outline-none backdrop-blur-md bg-purple-900/20 px-4 py-3 rounded-full border-2 border-purple-500/50 hover:border-purple-400 hover:bg-purple-600/30 duration-300"
             style={{ width: showText ? '100px' : '56px' }}
-            aria-label="Scroll to next section"
           >
             <div className="flex flex-col items-center justify-center gap-2 min-h-[44px]">
               {showText && <span className="text-xs text-purple-300 font-light whitespace-nowrap">{buttonText}</span>}
@@ -245,27 +204,13 @@ function App() {
       </>
 
       <main className="pt-20">
-        <div id="hero">
-          <Hero />
-        </div>
-        <div id="about">
-          <About />
-        </div>
-        <div id="beats">
-          <BeatStore onAddToCart={handleAddToCart} />
-        </div>
-        <div id="music">
-          <Music />
-        </div>
-        <div id="socials">
-          <Socials />
-        </div>
-        <div id="live-studio">
-          <LiveStudio />
-        </div>
-        <div id="contact">
-          <Contact />
-        </div>
+        <div id="hero"><Hero /></div>
+        <div id="about"><About /></div>
+        <div id="beats"><BeatStore onAddToCart={handleAddToCart} /></div>
+        <div id="music"><Music /></div>
+        <div id="socials"><Socials /></div>
+        <div id="live-studio"><LiveStudio /></div>
+        <div id="contact"><Contact /></div>
       </main>
 
       <Footer />
