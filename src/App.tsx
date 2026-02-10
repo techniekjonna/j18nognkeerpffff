@@ -143,21 +143,31 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [currentSection, sections]);
 
-  // Lock section during resize
+  // Lock section during resize - PREVENT SCROLL JUMP
   useEffect(() => {
-    let resizeTimeout: NodeJS.Timeout;
+    let savedScrollPosition = 0;
+    let isResizing = false;
     
-    const handleResize = () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        // Scroll terug naar huidige sectie na resize
-        const currentElement = document.getElementById(sections[currentSection]);
-        if (currentElement) {
-          const elementTop = currentElement.offsetTop;
-          window.scrollTo({ top: elementTop, behavior: 'auto' });
-        }
+    const handleResizeStart = () => {
+      if (!isResizing) {
+        isResizing = true;
+        savedScrollPosition = window.scrollY;
+      }
+    };
+    
+    const handleResizeEnd = () => {
+      if (isResizing) {
+        window.scrollTo({ top: savedScrollPosition, behavior: 'auto' });
         setSections(getSections());
-      }, 150);
+        isResizing = false;
+      }
+    };
+
+    let resizeTimeout: NodeJS.Timeout;
+    const handleResize = () => {
+      handleResizeStart();
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(handleResizeEnd, 200);
     };
 
     window.addEventListener('resize', handleResize);
@@ -165,7 +175,7 @@ function App() {
       window.removeEventListener('resize', handleResize);
       clearTimeout(resizeTimeout);
     };
-  }, [currentSection, sections]);
+  }, []);
 
   const isAtEnd = currentSection === sections.length - 1;
   const showText = !hasClickedButton || isAtEnd;
