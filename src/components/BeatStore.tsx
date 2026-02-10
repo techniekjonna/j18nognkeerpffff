@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Search, Filter, Grid3x3, List, Play, Pause, ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-react';
 
+// Firebase imports
+import { collection, query, where, onSnapshot, orderBy } from 'firebase/firestore';
+import { db } from '../lib/firebase/config';
+
 interface Beat {
   id: string;
   title: string;
@@ -24,322 +28,62 @@ interface BeatStoreProps {
   onAddToCart: (beat: Beat, license: 'basic' | 'premium' | 'exclusive') => void;
 }
 
-// MOCK DATA - DIRECT IN COMPONENT
-const MOCK_BEATS: Beat[] = [
-  {
-    id: '1',
-    title: 'Midnight Dreams',
-    artist: 'Jonna Rincon',
-    bpm: 140,
-    key: 'Am',
-    genre: 'Trap',
-    price: 29.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
-    artwork_url: 'https://images.pexels.com/photos/114820/pexels-photo-114820.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['dark', 'trap', 'atmospheric'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: true,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '2',
-    title: 'Purple Haze',
-    artist: 'Jonna Rincon',
-    bpm: 128,
-    key: 'Gm',
-    genre: 'Hip Hop',
-    price: 39.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['chill', 'smooth', 'purple'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: true,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '3',
-    title: 'Neon Nights',
-    artist: 'Jonna Rincon',
-    bpm: 150,
-    key: 'F#m',
-    genre: 'Drill',
-    price: 49.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['hard', 'drill', 'uk'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: false,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '4',
-    title: 'Studio Sessions',
-    artist: 'Jonna Rincon',
-    bpm: 90,
-    key: 'Dm',
-    genre: 'R&B',
-    price: 35.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1933900/pexels-photo-1933900.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['smooth', 'rnb', 'melodic'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: false,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '5',
-    title: 'Bassline Theory',
-    artist: 'Jonna Rincon',
-    bpm: 174,
-    key: 'Em',
-    genre: 'Drum & Bass',
-    price: 45.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['dnb', 'liquid', 'fast'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: false,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '6',
-    title: 'Lost in Tokyo',
-    artist: 'Jonna Rincon',
-    bpm: 120,
-    key: 'Cm',
-    genre: 'Lo-Fi',
-    price: 25.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1123262/pexels-photo-1123262.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['lofi', 'chill', 'study'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: true,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '7',
-    title: 'Urban Jungle',
-    artist: 'Jonna Rincon',
-    bpm: 135,
-    key: 'Bm',
-    genre: 'Trap',
-    price: 32.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1729951/pexels-photo-1729951.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['urban', 'street', 'hard'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: false,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '8',
-    title: 'Skyline Dreams',
-    artist: 'Jonna Rincon',
-    bpm: 110,
-    key: 'E',
-    genre: 'R&B',
-    price: 38.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1089440/pexels-photo-1089440.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['smooth', 'melodic', 'romantic'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: false,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '9',
-    title: 'Digital Waves',
-    artist: 'Jonna Rincon',
-    bpm: 145,
-    key: 'A#m',
-    genre: 'Trap',
-    price: 42.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1047442/pexels-photo-1047442.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['digital', 'futuristic', 'bass'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: false,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '10',
-    title: 'Moonlight Vibes',
-    artist: 'Jonna Rincon',
-    bpm: 95,
-    key: 'F',
-    genre: 'Lo-Fi',
-    price: 28.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1820563/pexels-photo-1820563.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['chill', 'night', 'ambient'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: false,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '11',
-    title: 'Fire & Ice',
-    artist: 'Jonna Rincon',
-    bpm: 160,
-    key: 'C#m',
-    genre: 'Drill',
-    price: 46.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1629239/pexels-photo-1629239.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['hard', 'energetic', 'intense'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: false,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '12',
-    title: 'Golden Hour',
-    artist: 'Jonna Rincon',
-    bpm: 85,
-    key: 'G',
-    genre: 'R&B',
-    price: 36.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1144176/pexels-photo-1144176.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['warm', 'sunset', 'smooth'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: false,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '13',
-    title: 'Cosmic Flow',
-    artist: 'Jonna Rincon',
-    bpm: 132,
-    key: 'Bb',
-    genre: 'Hip Hop',
-    price: 40.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1169754/pexels-photo-1169754.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['space', 'ambient', 'hip hop'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: false,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '14',
-    title: 'Velocity Rush',
-    artist: 'Jonna Rincon',
-    bpm: 170,
-    key: 'D#m',
-    genre: 'Drum & Bass',
-    price: 44.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1190298/pexels-photo-1190298.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['fast', 'energy', 'dnb'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: false,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '15',
-    title: 'Café Dreams',
-    artist: 'Jonna Rincon',
-    bpm: 100,
-    key: 'Am',
-    genre: 'Lo-Fi',
-    price: 26.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1123262/pexels-photo-1123262.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['lofi', 'coffee', 'relax'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: false,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: '16',
-    title: 'Street Lights',
-    artist: 'Jonna Rincon',
-    bpm: 138,
-    key: 'Fm',
-    genre: 'Hip Hop',
-    price: 37.00,
-    audio_url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3',
-    artwork_url: 'https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg?auto=compress&cs=tinysrgb&w=400',
-    tags: ['street', 'urban', 'night'],
-    license_basic: true,
-    license_premium: true,
-    license_exclusive: true,
-    featured: false,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-];
-
 export default function BeatStore({ onAddToCart }: BeatStoreProps) {
-  const [beats] = useState<Beat[]>(MOCK_BEATS);
-  const [filteredBeats, setFilteredBeats] = useState<Beat[]>(MOCK_BEATS);
+  // STATE - REAL DATA FROM FIREBASE
+  const [beats, setBeats] = useState<Beat[]>([]);
+  const [filteredBeats, setFilteredBeats] = useState<Beat[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('All');
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
   
-  // Mobile list: 5, Desktop list: 7, Mobile grid: 6 (2 rows x 3), Desktop grid: 12
-  const getBeatsPerPage = () => {
-    if (viewMode === 'grid') {
-      return window.innerWidth < 768 ? 6 : 12;
-    }
-    return window.innerWidth < 768 ? 5 : 7;
-  };
-  const BEATS_PER_PAGE = getBeatsPerPage();
+  // FIREBASE REAL-TIME LISTENER
+  useEffect(() => {
+    setLoading(true);
+    setError(null);
 
+    // Query Firestore beats collection
+    const beatsQuery = query(
+      collection(db, 'beats'),
+      where('status', '==', 'published'), // Alleen gepubliceerde beats
+      orderBy('createdAt', 'desc')
+    );
+
+    // Real-time listener
+    const unsubscribe = onSnapshot(
+      beatsQuery,
+      (snapshot) => {
+        const beatsData = snapshot.docs.map(doc => ({
+          id: doc.id,
+          ...doc.data(),
+          created_at: doc.data().createdAt?.toDate().toISOString() || new Date().toISOString(),
+          updated_at: doc.data().updatedAt?.toDate().toISOString() || new Date().toISOString(),
+        })) as Beat[];
+
+        setBeats(beatsData);
+        setFilteredBeats(beatsData);
+        setLoading(false);
+      },
+      (err) => {
+        console.error('Firebase error:', err);
+        setError('Failed to load beats. Please try again.');
+        setLoading(false);
+      }
+    );
+
+    // Cleanup listener on unmount
+    return () => unsubscribe();
+  }, []);
+
+  // Filter beats wanneer search/genre wijzigt
   useEffect(() => {
     filterBeats();
-  }, [searchTerm, selectedGenre]);
+  }, [searchTerm, selectedGenre, beats]);
 
-  // Reset page when switching view mode
+  // Reset page bij view mode wijziging
   useEffect(() => {
     setCurrentPage(0);
   }, [viewMode]);
@@ -364,7 +108,17 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
     setCurrentPage(0);
   };
 
+  // Extract genres from real data
   const genres = ['All', ...Array.from(new Set(beats.map(b => b.genre)))];
+
+  // Pagination
+  const getBeatsPerPage = () => {
+    if (viewMode === 'grid') {
+      return window.innerWidth < 768 ? 6 : 12;
+    }
+    return window.innerWidth < 768 ? 5 : 7;
+  };
+  const BEATS_PER_PAGE = getBeatsPerPage();
 
   const totalPages = Math.ceil(filteredBeats.length / BEATS_PER_PAGE);
   const currentBeats = filteredBeats.slice(
@@ -385,15 +139,14 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
   };
 
   return (
-    <section id="beats" className="min-h-screen py-40 px-4 bg-transparent flex flex-col">
+    <section id="beats" className="min-h-screen py-24 px-4 bg-transparent flex flex-col">
       <div className="max-w-7xl mx-auto w-full flex-1 flex flex-col">
         <div className="text-center mb-6 md:mb-12">
-          <h2 className="text-3xl md:text-6xl font-bold neon-glow">Instrumentals</h2>
+          <h2 className="text-3xl md:text-6xl font-bold neon-glow">Beat Store</h2>
         </div>
 
-        {/* Search + Filters - COMPACTER */}
+        {/* Search + Filters */}
         <div className="mb-6 flex gap-2 items-center">
-          {/* Search bar */}
           <div className="flex-1 relative">
             <Search className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-4 h-4 md:w-5 md:h-5 text-purple-400" />
             <input
@@ -405,7 +158,6 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             />
           </div>
 
-          {/* Genre filter - KLEIN */}
           <div className="relative w-24 md:w-auto">
             <Filter className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 md:w-4 md:h-4 text-purple-400" />
             <select
@@ -421,7 +173,6 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             </select>
           </div>
 
-          {/* Toggle view button - KLEIN */}
           <button
             onClick={() => setViewMode(viewMode === 'list' ? 'grid' : 'list')}
             className="p-2.5 md:p-4 glass rounded-xl text-white hover:bg-purple-600/30 transition-all neon-border-subtle"
@@ -434,15 +185,38 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
           </button>
         </div>
 
+        {/* LOADING STATE */}
         {loading ? (
           <div className="flex justify-center items-center flex-1">
             <div className="w-16 h-16 border-4 border-purple-600 border-t-transparent rounded-full animate-spin neon-border"></div>
           </div>
-        ) : filteredBeats.length === 0 ? (
+        ) : error ? (
+          /* ERROR STATE */
           <div className="text-center flex-1 flex items-center justify-center">
-            <p className="text-2xl text-gray-400">No beats found</p>
+            <div className="glass p-8 rounded-xl neon-border max-w-md">
+              <p className="text-2xl text-red-400 mb-4">⚠️ {error}</p>
+              <button
+                onClick={() => window.location.reload()}
+                className="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-xl font-semibold transition-all"
+              >
+                Retry
+              </button>
+            </div>
+          </div>
+        ) : filteredBeats.length === 0 ? (
+          /* NO RESULTS */
+          <div className="text-center flex-1 flex items-center justify-center">
+            <div className="glass p-8 rounded-xl neon-border max-w-md">
+              <p className="text-2xl text-gray-400 mb-4">No beats found</p>
+              {beats.length === 0 ? (
+                <p className="text-gray-500">Add beats via the admin dashboard</p>
+              ) : (
+                <p className="text-gray-500">Try adjusting your search filters</p>
+              )}
+            </div>
           </div>
         ) : viewMode === 'list' ? (
+          /* LIST VIEW */
           <div className="space-y-1 md:space-y-2">
             {currentBeats.map((beat, index) => (
               <div
@@ -502,6 +276,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
             ))}
           </div>
         ) : (
+          /* GRID VIEW */
           <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-1.5 md:gap-3">
             {currentBeats.map((beat) => (
               <div
@@ -558,7 +333,7 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
           </div>
         )}
 
-        {/* Pagination - COMPACT */}
+        {/* Pagination */}
         {filteredBeats.length > BEATS_PER_PAGE && (
           <div className="mt-3 md:mt-4 flex items-center justify-center gap-3 md:gap-4">
             <button
