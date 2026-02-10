@@ -6,7 +6,7 @@ import BeatStore from './components/BeatStore';
 import Music from './components/Music';
 import Socials from './components/Socials';
 import LiveStudio from './components/LiveStudio';
-import Contact from './components/Contact';
+importa Contact from './components/Contact';
 import Footer from './components/Footer';
 import ShoppingCart from './components/ShoppingCart';
 import { Beat, CartItem } from './lib/types';
