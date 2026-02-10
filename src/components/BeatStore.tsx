@@ -56,12 +56,16 @@ export default function BeatStore({ onAddToCart }: BeatStoreProps) {
     const unsubscribe = onSnapshot(
       beatsQuery,
       (snapshot) => {
-        const beatsData = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data(),
-          created_at: doc.data().createdAt?.toDate().toISOString() || new Date().toISOString(),
-          updated_at: doc.data().updatedAt?.toDate().toISOString() || new Date().toISOString(),
-        })) as Beat[];
+        const beatsData = snapshot.docs.map(doc => {
+          const data = doc.data();
+          return {
+            id: doc.id,
+            ...data,
+            price: data.licenses?.basic?.price || data.price || 29,
+            created_at: data.createdAt?.toDate().toISOString() || new Date().toISOString(),
+            updated_at: data.updatedAt?.toDate().toISOString() || new Date().toISOString(),
+          };
+        }) as Beat[];
 
         setBeats(beatsData);
         setFilteredBeats(beatsData);
