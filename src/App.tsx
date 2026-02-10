@@ -143,6 +143,30 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [currentSection, sections]);
 
+  // Lock section during resize
+  useEffect(() => {
+    let resizeTimeout: NodeJS.Timeout;
+    
+    const handleResize = () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        // Scroll terug naar huidige sectie na resize
+        const currentElement = document.getElementById(sections[currentSection]);
+        if (currentElement) {
+          const elementTop = currentElement.offsetTop;
+          window.scrollTo({ top: elementTop, behavior: 'auto' });
+        }
+        setSections(getSections());
+      }, 150);
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      clearTimeout(resizeTimeout);
+    };
+  }, [currentSection, sections]);
+
   const isAtEnd = currentSection === sections.length - 1;
   const showText = !hasClickedButton || isAtEnd;
   const buttonText = scrollDirection === 'up' ? 'Back' : 'Click Me!';
