@@ -19,7 +19,6 @@ function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [currentSection, setCurrentSection] = useState(0);
-  const [aboutScrollStep, setAboutScrollStep] = useState(0);
   const [scrollDirection, setScrollDirection] = useState<'down' | 'up'>('down');
   const [hasClickedButton, setHasClickedButton] = useState(false);
 
@@ -81,47 +80,23 @@ function App() {
     }
     
     if (scrollDirection === 'down') {
-      if (currentSection === 1 && isMobile) {
-        if (aboutScrollStep === 0) {
-          const bio = document.getElementById('about-bio');
-          if (bio) {
-            const bioRect = bio.getBoundingClientRect();
-            const bioAbsoluteTop = window.scrollY + bioRect.top;
-            const bioHeight = bioRect.height;
-            const windowHeight = window.innerHeight;
-            
-            const centerPosition = bioAbsoluteTop + (bioHeight / 2) - (windowHeight / 2);
-            window.scrollTo({ top: centerPosition, behavior: 'smooth' });
-            setAboutScrollStep(1);
-          }
+      // Normale scroll - GEEN speciale About logica meer
+      const nextIndex = Math.min(currentSection + 1, sections.length - 1);
+      const targetElement = document.getElementById(sections[nextIndex]);
+      
+      if (targetElement) {
+        if (sections[nextIndex] === 'music' && !isMobile) {
+          const elementTop = targetElement.offsetTop;
+          window.scrollTo({ top: elementTop - 50, behavior: 'smooth' });
+          setCurrentSection(nextIndex);
         } else {
-          const beatsSection = document.getElementById('beats');
-          if (beatsSection) {
-            beatsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            setCurrentSection(2);
-            setAboutScrollStep(0);
-          }
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setCurrentSection(nextIndex);
         }
-      } else {
-        const nextIndex = Math.min(currentSection + 1, sections.length - 1);
-        const targetElement = document.getElementById(sections[nextIndex]);
-        
-        if (targetElement) {
-          if (sections[nextIndex] === 'music' && !isMobile) {
-            const elementTop = targetElement.offsetTop;
-            window.scrollTo({ top: elementTop - 50, behavior: 'smooth' });
-            setCurrentSection(nextIndex);
-            setAboutScrollStep(0);
-          } else {
-            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            setCurrentSection(nextIndex);
-            setAboutScrollStep(0);
-          }
-        }
-        
-        if (nextIndex === sections.length - 1) {
-          setScrollDirection('up');
-        }
+      }
+      
+      if (nextIndex === sections.length - 1) {
+        setScrollDirection('up');
       }
     } else {
       const prevIndex = Math.max(currentSection - 1, 0);
@@ -143,6 +118,30 @@ function App() {
       }
     }
   };
+
+  // Detect current section on scroll - REAL-TIME SYNC
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + window.innerHeight / 2;
+      
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = document.getElementById(sections[i]);
+        if (section && section.offsetTop <= scrollPosition) {
+          if (currentSection !== i) {
+            setCurrentSection(i);
+            // Reset scroll direction based on position
+            if (i === 0) setScrollDirection('down');
+            if (i === sections.length - 1) setScrollDirection('up');
+          }
+          break;
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Direct checken bij mount
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [currentSection, sections]);
 
   const isAtEnd = currentSection === sections.length - 1;
   const showText = !hasClickedButton || isAtEnd;
