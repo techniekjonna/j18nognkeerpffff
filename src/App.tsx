@@ -204,13 +204,13 @@ function App() {
       </>
 
       <main className="pt-20">
-        <div id="hero"><Hero /></div>
-        <div id="about"><About /></div>
-        <div id="beats"><BeatStore onAddToCart={handleAddToCart} /></div>
-        <div id="music"><Music /></div>
-        <div id="socials"><Socials /></div>
-        <div id="live-studio"><LiveStudio /></div>
-        <div id="contact"><Contact /></div>
+        <div id="hero" className="min-h-screen"><Hero /></div>
+        <div id="about" className="min-h-screen"><About /></div>
+        <div id="beats" className="min-h-screen"><BeatStore onAddToCart={handleAddToCart} /></div>
+        <div id="music" className="min-h-screen"><Music /></div>
+        <div id="socials" className="min-h-screen"><Socials /></div>
+        <div id="live-studio" className="min-h-screen"><LiveStudio /></div>
+        <div id="contact" className="min-h-screen"><Contact /></div>
       </main>
 
       <Footer />
