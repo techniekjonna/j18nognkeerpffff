@@ -202,14 +202,14 @@ function App() {
         </div>
       </>
 
-      <main className="pt-20">
-        <div id="hero" className="min-h-screen"><Hero /></div>
-        <div id="about" className="min-h-screen"><About /></div>
-        <div id="beats" className="min-h-screen"><BeatStore onAddToCart={handleAddToCart} /></div>
-        <div id="music" className="min-h-screen"><Music /></div>
-        <div id="socials" className="min-h-screen"><Socials /></div>
-        <div id="live-studio" className="min-h-screen"><LiveStudio /></div>
-        <div id="contact" className="min-h-screen"><Contact /></div>
+      <main className="pt-20 h-screen overflow-y-scroll snap-y snap-mandatory">
+        <div id="hero" className="h-screen snap-start snap-always overflow-hidden"><Hero /></div>
+        <div id="about" className="h-screen snap-start snap-always overflow-y-auto"><About /></div>
+        <div id="beats" className="h-screen snap-start snap-always overflow-y-auto"><BeatStore onAddToCart={handleAddToCart} /></div>
+        <div id="music" className="h-screen snap-start snap-always overflow-y-auto"><Music /></div>
+        <div id="socials" className="h-screen snap-start snap-always overflow-hidden"><Socials /></div>
+        <div id="live-studio" className="h-screen snap-start snap-always overflow-hidden"><LiveStudio /></div>
+        <div id="contact" className="h-screen snap-start snap-always overflow-y-auto"><Contact /></div>
       </main>
 
       <Footer />
