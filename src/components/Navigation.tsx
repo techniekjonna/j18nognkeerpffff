@@ -13,8 +13,41 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
   const [scrolled, setScrolled] = useState(false);
-  const { user, signOut } = useAuth();
+  const [authEmail, setAuthEmail] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authName, setAuthName] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
+  const { user, signIn, signUp, signOut } = useAuth();
   const navigate = useNavigate();
+
+  const handleAuthSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError('');
+    setAuthLoading(true);
+
+    try {
+      if (authMode === 'login') {
+        await signIn(authEmail, authPassword);
+      } else {
+        if (authPassword.length < 6) {
+          setAuthError('Password must be at least 6 characters');
+          setAuthLoading(false);
+          return;
+        }
+        await signUp(authEmail, authPassword, authName || undefined);
+      }
+      setIsAuthModalOpen(false);
+      setAuthEmail('');
+      setAuthPassword('');
+      setAuthName('');
+      navigate('/customer/dashboard');
+    } catch (err: any) {
+      setAuthError(err.message || 'Something went wrong');
+    } finally {
+      setAuthLoading(false);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -64,6 +97,7 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
 
   const toggleAuthMode = () => {
     setAuthMode(authMode === 'login' ? 'signup' : 'login');
+    setAuthError('');
   };
 
   return (
@@ -290,12 +324,20 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                     {authMode === 'login' ? 'Welcome Back' : 'Create Account'}
                   </h2>
 
-                  <form className="flex flex-col gap-5">
+                  <form onSubmit={handleAuthSubmit} className="flex flex-col gap-5">
+                    {authError && (
+                      <div className="bg-red-500/10 border border-red-500 text-red-400 px-4 py-3 rounded-xl text-sm">
+                        {authError}
+                      </div>
+                    )}
+
                     {authMode === 'signup' && (
                       <div>
                         <label className="block text-sm font-semibold text-gray-300 mb-2">Full Name</label>
                         <input
                           type="text"
+                          value={authName}
+                          onChange={(e) => setAuthName(e.target.value)}
                           className="w-full px-4 py-3 bg-white/5 border-2 border-purple-500/30 rounded-xl text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-all"
                           placeholder="Your name"
                         />
@@ -306,6 +348,9 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                       <label className="block text-sm font-semibold text-gray-300 mb-2">Email</label>
                       <input
                         type="email"
+                        value={authEmail}
+                        onChange={(e) => setAuthEmail(e.target.value)}
+                        required
                         className="w-full px-4 py-3 bg-white/5 border-2 border-purple-500/30 rounded-xl text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-all"
                         placeholder="your@email.com"
                       />
@@ -315,6 +360,9 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
                       <label className="block text-sm font-semibold text-gray-300 mb-2">Password</label>
                       <input
                         type="password"
+                        value={authPassword}
+                        onChange={(e) => setAuthPassword(e.target.value)}
+                        required
                         className="w-full px-4 py-3 bg-white/5 border-2 border-purple-500/30 rounded-xl text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none transition-all"
                         placeholder="••••••••"
                       />
@@ -330,9 +378,10 @@ export default function Navigation({ cartItemCount = 0, onCartClick }: Navigatio
 
                     <button
                       type="submit"
-                      className="w-full py-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 rounded-xl font-bold text-lg transition-all hover:scale-105 active:scale-95 shadow-xl"
+                      disabled={authLoading}
+                      className="w-full py-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 rounded-xl font-bold text-lg transition-all hover:scale-105 active:scale-95 shadow-xl disabled:opacity-50"
                     >
-                      {authMode === 'login' ? 'Sign In' : 'Create Account'}
+                      {authLoading ? 'Loading...' : (authMode === 'login' ? 'Sign In' : 'Create Account')}
                     </button>
                   </form>
 
