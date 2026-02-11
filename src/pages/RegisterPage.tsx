@@ -29,19 +29,11 @@ const RegisterPage: React.FC = () => {
     setLoading(true);
 
     try {
-      console.log('🔵 Starting registration for:', email);
       const user = await signUp(email, password, displayName);
-      console.log('✅ User created successfully:', user);
-      
-      // Wait for Firestore document to be created
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      console.log('🔵 Navigating to customer dashboard...');
+
+      // All new registrations are customers by default, redirect to customer dashboard
       navigate('/customer/dashboard');
     } catch (err: any) {
-      console.error('❌ Registration error:', err);
-      console.error('Error message:', err.message);
-      console.error('Error code:', err.code);
       setError(err.message || 'Failed to create account');
     } finally {
       setLoading(false);
@@ -54,19 +46,19 @@ const RegisterPage: React.FC = () => {
         <div className="bg-gray-800 rounded-2xl shadow-2xl p-8 border border-purple-500/20">
           <div className="text-center mb-8">
             <h1 className="text-4xl font-bold text-white mb-2">Create Account</h1>
-            <p className="text-gray-400">Join Jonna Rincon's Beat Store</p>
+            <p className="text-gray-400">Join Jonna Rincon's beat store</p>
           </div>
 
-          {error && (
-            <div className="mb-6 p-4 bg-red-500/10 border border-red-500/50 rounded-lg">
-              <p className="text-red-400 text-sm">{error}</p>
-            </div>
-          )}
-
           <form onSubmit={handleSubmit} className="space-y-6">
+            {error && (
+              <div className="bg-red-500/10 border border-red-500 text-red-500 px-4 py-3 rounded-lg">
+                {error}
+              </div>
+            )}
+
             <div>
               <label htmlFor="displayName" className="block text-sm font-medium text-gray-300 mb-2">
-                Full Name
+                Display Name
               </label>
               <input
                 id="displayName"
@@ -75,7 +67,7 @@ const RegisterPage: React.FC = () => {
                 onChange={(e) => setDisplayName(e.target.value)}
                 required
                 className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
-                placeholder="Enter your name"
+                placeholder="Your name"
               />
             </div>
 
@@ -148,3 +140,4 @@ const RegisterPage: React.FC = () => {
 };
 
 export default RegisterPage;
+
