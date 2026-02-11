@@ -31,7 +31,7 @@ const ArtistLayout: React.FC<ArtistLayoutProps> = ({ children }) => {
     { name: 'Dashboard', href: '/artist/dashboard', icon: LayoutDashboard },
     { name: 'Collaborations', href: '/artist/collaborations', icon: Handshake },
     { name: 'Shop Beats', href: '/artist/beats', icon: Music },
-    { name: 'My Purchases', href: '/customer/orders', icon: ShoppingCart },
+    { name: 'My Purchases', href: '/artist/orders', icon: ShoppingCart },
     { name: 'Profile', href: '/artist/profile', icon: User },
   ];
 

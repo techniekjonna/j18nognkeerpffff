@@ -209,7 +209,7 @@ const ArtistDashboard: React.FC = () => {
           </Link>
 
           <Link
-            to="/customer/orders"
+            to="/artist/orders"
             className="bg-gradient-to-r from-green-600 to-teal-600 p-6 rounded-xl hover:from-green-700 hover:to-teal-700 transition-all"
           >
             <DollarSign size={32} className="text-white mb-3" />
