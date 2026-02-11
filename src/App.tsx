@@ -123,25 +123,27 @@ function App() {
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + window.innerHeight / 2;
-      
+
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = document.getElementById(sections[i]);
         if (section && section.offsetTop <= scrollPosition) {
-          if (currentSection !== i) {
-            setCurrentSection(i);
-            // Reset scroll direction based on position
-            if (i === 0) setScrollDirection('down');
-            if (i === sections.length - 1) setScrollDirection('up');
-          }
+          setCurrentSection(prev => {
+            if (prev !== i) {
+              if (i === 0) setScrollDirection('down');
+              if (i === sections.length - 1) setScrollDirection('up');
+              return i;
+            }
+            return prev;
+          });
           break;
         }
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Direct checken bij mount
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [currentSection, sections]);
+  }, [sections]);
 
   // Lock section during resize - PREVENT SCROLL JUMP
   useEffect(() => {
@@ -240,7 +242,7 @@ function App() {
         <div id="hero" className="h-screen overflow-hidden"><Hero /></div>
         <div id="about" className="h-screen overflow-y-auto"><About /></div>
         <div id="beats" className="h-screen overflow-y-auto"><BeatStore onAddToCart={handleAddToCart} /></div>
-        <div id="music" className="h-screen overflow-y-auto"><Music /></div>
+        <Music />
         <div id="socials" className="h-screen overflow-hidden"><Socials /></div>
         <div id="live-studio" className="h-screen overflow-hidden"><LiveStudio /></div>
         <div id="contact" className="h-screen overflow-y-auto"><Contact /></div>
