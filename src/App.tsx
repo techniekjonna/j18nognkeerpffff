@@ -240,12 +240,12 @@ function App() {
 
       <main className="pt-20">
         <div id="hero" className="h-screen overflow-hidden"><Hero /></div>
-        <div id="about" className="h-screen overflow-y-auto"><About /></div>
-        <div id="beats" className="h-screen overflow-y-auto"><BeatStore onAddToCart={handleAddToCart} /></div>
+        <About />
+        <BeatStore onAddToCart={handleAddToCart} />
         <Music />
-        <div id="socials" className="h-screen overflow-hidden"><Socials /></div>
-        <div id="live-studio" className="h-screen overflow-hidden"><LiveStudio /></div>
-        <div id="contact" className="h-screen overflow-y-auto"><Contact /></div>
+        <Socials />
+        <div id="live-studio"><LiveStudio /></div>
+        <Contact />
       </main>
 
       <Footer />
