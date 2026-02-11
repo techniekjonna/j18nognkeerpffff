@@ -22,6 +22,8 @@ import CustomerShop from './pages/customer/ShopPage';
 import ArtistDashboard from './pages/artist/DashboardPage';
 import ArtistCollaborations from './pages/artist/CollaborationsPage';
 import ArtistShop from './pages/artist/ShopPage';
+import ArtistOrders from './pages/artist/OrdersPage';
+import ArtistProfile from './pages/artist/ProfilePage';
 
 // Admin pages (protected - admin role)
 import AdminDashboard from './pages/admin/DashboardPage';
@@ -43,11 +45,11 @@ const MainApp: React.FC = () => {
           {/* Shop Routes (public) */}
           <Route path="/shop/beats" element={<BeatsShop />} />
 
-          {/* Customer Routes (protected - user role) */}
+          {/* Customer Routes (protected - user role only) */}
           <Route
             path="/customer/dashboard"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={['user']}>
                 <CustomerDashboard />
               </ProtectedRoute>
             }
@@ -55,7 +57,7 @@ const MainApp: React.FC = () => {
           <Route
             path="/customer/shop"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={['user']}>
                 <CustomerShop />
               </ProtectedRoute>
             }
@@ -63,7 +65,7 @@ const MainApp: React.FC = () => {
           <Route
             path="/customer/orders"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={['user']}>
                 <CustomerOrders />
               </ProtectedRoute>
             }
@@ -71,7 +73,7 @@ const MainApp: React.FC = () => {
           <Route
             path="/customer/downloads"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={['user']}>
                 <CustomerDownloads />
               </ProtectedRoute>
             }
@@ -79,17 +81,17 @@ const MainApp: React.FC = () => {
           <Route
             path="/customer/profile"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={['user']}>
                 <CustomerProfile />
               </ProtectedRoute>
             }
           />
 
-          {/* Artist Routes (protected - artist role) */}
+          {/* Artist Routes (protected - artist role only) */}
           <Route
             path="/artist/dashboard"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={['artist']}>
                 <ArtistDashboard />
               </ProtectedRoute>
             }
@@ -97,7 +99,7 @@ const MainApp: React.FC = () => {
           <Route
             path="/artist/collaborations"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={['artist']}>
                 <ArtistCollaborations />
               </ProtectedRoute>
             }
@@ -105,25 +107,33 @@ const MainApp: React.FC = () => {
           <Route
             path="/artist/beats"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={['artist']}>
                 <ArtistShop />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/artist/orders"
+            element={
+              <ProtectedRoute allowedRoles={['artist']}>
+                <ArtistOrders />
               </ProtectedRoute>
             }
           />
           <Route
             path="/artist/profile"
             element={
-              <ProtectedRoute>
-                <CustomerProfile />
+              <ProtectedRoute allowedRoles={['artist']}>
+                <ArtistProfile />
               </ProtectedRoute>
             }
           />
 
-          {/* Admin Routes (protected - admin role) */}
+          {/* Admin Routes (protected - admin role only) */}
           <Route
             path="/admin/dashboard"
             element={
-              <ProtectedRoute requireAdmin={true}>
+              <ProtectedRoute allowedRoles={['admin']}>
                 <AdminDashboard />
               </ProtectedRoute>
             }
@@ -131,7 +141,7 @@ const MainApp: React.FC = () => {
           <Route
             path="/admin/beats"
             element={
-              <ProtectedRoute requireAdmin={true}>
+              <ProtectedRoute allowedRoles={['admin']}>
                 <AdminBeats />
               </ProtectedRoute>
             }
@@ -139,7 +149,7 @@ const MainApp: React.FC = () => {
           <Route
             path="/admin/orders"
             element={
-              <ProtectedRoute requireAdmin={true}>
+              <ProtectedRoute allowedRoles={['admin']}>
                 <AdminOrders />
               </ProtectedRoute>
             }
@@ -147,7 +157,7 @@ const MainApp: React.FC = () => {
           <Route
             path="/admin/collaborations"
             element={
-              <ProtectedRoute requireAdmin={true}>
+              <ProtectedRoute allowedRoles={['admin']}>
                 <AdminCollaborations />
               </ProtectedRoute>
             }
@@ -155,7 +165,7 @@ const MainApp: React.FC = () => {
           <Route
             path="/admin/settings"
             element={
-              <ProtectedRoute requireAdmin={true}>
+              <ProtectedRoute allowedRoles={['admin']}>
                 <AdminSettings />
               </ProtectedRoute>
             }
