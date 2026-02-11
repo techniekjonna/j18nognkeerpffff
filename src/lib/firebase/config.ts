@@ -4,12 +4,12 @@ import { getFirestore, Firestore } from 'firebase/firestore';
 import { getStorage, FirebaseStorage } from 'firebase/storage';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDTgym192TZLd5JgF2rzV8ElXK0oB8zpbs",
-  authDomain: "jonnarincon-d5650.firebaseapp.com",
-  projectId: "jonnarincon-d5650",
-  storageBucket: "jonnarincon-d5650.firebasestorage.app",
-  messagingSenderId: "433504539892",
-  appId: "1:433504539892:web:24745d134e41e8751d7aa1"
+  apiKey: "AIzaSyBbTfR42ZW61pY4x2_3YYsqZyPv5I6tFoU",
+  authDomain: "jonna-8cd90.firebaseapp.com",
+  projectId: "jonna-8cd90",
+  storageBucket: "jonna-8cd90.firebasestorage.app",
+  messagingSenderId: "152710460832",
+  appId: "1:152710460832:web:74928c608ca5c55b71e0c5"
 };
 
 let app: FirebaseApp;
