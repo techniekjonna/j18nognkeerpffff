@@ -1,47 +1,44 @@
 import { Music, Sparkles, Play } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 
 export default function Hero() {
-  const [scrollOpacity, setScrollOpacity] = useState(0);
-  const [scrollBlur, setScrollBlur] = useState(0);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const gradientRef = useRef<HTMLDivElement>(null);
+
+  const handleScroll = useCallback(() => {
+    const scrollPosition = window.scrollY;
+    const windowHeight = window.innerHeight;
+
+    const scrollPercent = (scrollPosition / windowHeight) * 100;
+
+    // Opacity curve
+    let opacity: number;
+    if (scrollPercent < 10) {
+      opacity = (scrollPercent / 10) * 0.3;
+    } else if (scrollPercent < 70) {
+      opacity = 0.3 + ((scrollPercent - 10) / 60) * 0.5;
+    } else {
+      opacity = 0.8;
+    }
+
+    const blur = Math.min((scrollPosition / windowHeight) * 10, 10);
+
+    // Direct DOM update — no React re-render
+    if (overlayRef.current) {
+      overlayRef.current.style.opacity = String(opacity);
+      overlayRef.current.style.backdropFilter = `blur(${blur}px)`;
+      overlayRef.current.style.webkitBackdropFilter = `blur(${blur}px)`;
+    }
+    if (gradientRef.current) {
+      gradientRef.current.style.opacity = String(opacity);
+    }
+  }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const windowHeight = window.innerHeight;
-      
-      const scrollPercent = (scrollPosition / windowHeight) * 100;
-      
-      // AGRESSIEVE opacity curve - direct zichtbaar
-      let opacity = 0;
-      if (scrollPercent >= 0 && scrollPercent < 10) {
-        opacity = (scrollPercent / 10) * 0.3; // 0% -> 10% = 0 -> 0.3
-      } else if (scrollPercent >= 10 && scrollPercent < 20) {
-        opacity = 0.3 + ((scrollPercent - 10) / 10) * 0.1; // 10% -> 20% = 0.3 -> 0.4
-      } else if (scrollPercent >= 20 && scrollPercent < 30) {
-        opacity = 0.4 + ((scrollPercent - 20) / 10) * 0.1; // 20% -> 30% = 0.4 -> 0.5
-      } else if (scrollPercent >= 30 && scrollPercent < 40) {
-        opacity = 0.5 + ((scrollPercent - 30) / 10) * 0.1; // 30% -> 40% = 0.5 -> 0.6
-      } else if (scrollPercent >= 40 && scrollPercent < 50) {
-        opacity = 0.6 + ((scrollPercent - 40) / 10) * 0.1; // 40% -> 50% = 0.6 -> 0.7
-      } else if (scrollPercent >= 50 && scrollPercent < 60) {
-        opacity = 0.7 + ((scrollPercent - 50) / 10) * 0.05; // 50% -> 60% = 0.7 -> 0.75
-      } else if (scrollPercent >= 60 && scrollPercent < 70) {
-        opacity = 0.75 + ((scrollPercent - 60) / 10) * 0.05; // 60% -> 70% = 0.75 -> 0.8
-      } else if (scrollPercent >= 70) {
-        opacity = 0.8; // 70%+ = 0.8 max
-      }
-      
-      // Blur: 0px tot 10px bij 100% scroll
-      const blur = Math.min((scrollPosition / windowHeight) * 10, 10);
-      
-      setScrollOpacity(opacity);
-      setScrollBlur(blur);
-    };
-
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // initial call
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [handleScroll]);
 
   const scrollToNextSection = () => {
     const aboutSection = document.getElementById('about');
@@ -61,17 +58,15 @@ export default function Hero() {
           style={{objectFit: 'cover', objectPosition: 'center'}}
         />
         {/* Dynamische Overlay - wordt donkerder + blurred bij scrollen */}
-        <div 
-          className="absolute inset-0 bg-black transition-all duration-300"
-          style={{ 
-            opacity: scrollOpacity,
-            backdropFilter: `blur(${scrollBlur}px)`,
-            WebkitBackdropFilter: `blur(${scrollBlur}px)`
-          }}
+        <div
+          ref={overlayRef}
+          className="absolute inset-0 bg-black"
+          style={{ opacity: 0 }}
         ></div>
-        <div 
-          className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40 transition-opacity duration-300"
-          style={{ opacity: scrollOpacity }}
+        <div
+          ref={gradientRef}
+          className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40"
+          style={{ opacity: 0 }}
         ></div>
       </div>
 
